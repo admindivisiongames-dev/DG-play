@@ -4764,3 +4764,43 @@ html[data-theme="dark"] body[data-page="home"] .home-discovery textarea::placeho
   .all-games-section #gameGrid .explore-card .game-name{font-size:13px!important;min-height:44px!important}
   .home-discovery .game-rail .game-card{flex-basis:78%!important;width:78%!important;max-width:270px!important;height:190px!important;min-height:190px!important}
 }
+
+
+/* Homepage category identity colors — distinct bands per game category */
+body[data-page="home"] .home-discovery > .category-game-section[data-category-section]{
+  padding:20px 22px!important;
+  margin:18px 0 24px!important;
+  border-radius:24px!important;
+  border:1px solid transparent!important;
+  box-shadow:0 8px 24px rgba(16,27,73,.07)!important;
+  color:#17213b!important;
+}
+body[data-page="home"] .home-discovery > .category-game-section[data-category-section="action"]{background:#ffd9dc!important;border-color:#f5b8bf!important}
+body[data-page="home"] .home-discovery > .category-game-section[data-category-section="shooting"]{background:#ffdfd1!important;border-color:#f5c0a8!important}
+body[data-page="home"] .home-discovery > .category-game-section[data-category-section="driving"]{background:#ffe2c2!important;border-color:#f4c99c!important}
+body[data-page="home"] .home-discovery > .category-game-section[data-category-section="racing"]{background:#ffedbd!important;border-color:#f1d98b!important}
+body[data-page="home"] .home-discovery > .category-game-section[data-category-section="simulation"]{background:#d5e8ff!important;border-color:#b8d2f5!important}
+body[data-page="home"] .home-discovery > .category-game-section[data-category-section="adventure"]{background:#e6d9ff!important;border-color:#cbb8f2!important}
+body[data-page="home"] .home-discovery > .category-game-section[data-category-section="sports"]{background:#d4f2d9!important;border-color:#b5dfbd!important}
+body[data-page="home"] .home-discovery > .category-game-section[data-category-section="puzzle"]{background:#fff4b8!important;border-color:#ecdf8b!important}
+body[data-page="home"] .home-discovery > .category-game-section[data-category-section="multiplayer"]{background:#d2f1ed!important;border-color:#afe0d8!important}
+body[data-page="home"] .home-discovery > .category-game-section .category-game-head h2{color:#17213b!important}
+body[data-page="home"] .home-discovery > .category-game-section .see-all-category{background:rgba(255,255,255,.68)!important;color:#17213b!important;border:1px solid rgba(23,33,59,.12)!important}
+body[data-page="home"] .home-discovery > .category-game-section .game-card{border-color:rgba(23,33,59,.12)!important}
+html[data-theme="dark"] body[data-page="home"] .home-discovery > .category-game-section[data-category-section]{
+  box-shadow:0 10px 28px rgba(0,0,0,.2)!important;
+}
+html[data-theme="dark"] body[data-page="home"] .home-discovery > .category-game-section[data-category-section="action"]{background:#542b36!important;border-color:#75404c!important}
+html[data-theme="dark"] body[data-page="home"] .home-discovery > .category-game-section[data-category-section="shooting"]{background:#583829!important;border-color:#754b39!important}
+html[data-theme="dark"] body[data-page="home"] .home-discovery > .category-game-section[data-category-section="driving"]{background:#59402b!important;border-color:#765537!important}
+html[data-theme="dark"] body[data-page="home"] .home-discovery > .category-game-section[data-category-section="racing"]{background:#594b27!important;border-color:#766432!important}
+html[data-theme="dark"] body[data-page="home"] .home-discovery > .category-game-section[data-category-section="simulation"]{background:#293e5a!important;border-color:#3c5879!important}
+html[data-theme="dark"] body[data-page="home"] .home-discovery > .category-game-section[data-category-section="adventure"]{background:#423454!important;border-color:#5a4772!important}
+html[data-theme="dark"] body[data-page="home"] .home-discovery > .category-game-section[data-category-section="sports"]{background:#294a38!important;border-color:#3c654d!important}
+html[data-theme="dark"] body[data-page="home"] .home-discovery > .category-game-section[data-category-section="puzzle"]{background:#554d27!important;border-color:#756a36!important}
+html[data-theme="dark"] body[data-page="home"] .home-discovery > .category-game-section[data-category-section="multiplayer"]{background:#254b4a!important;border-color:#376b69!important}
+html[data-theme="dark"] body[data-page="home"] .home-discovery > .category-game-section .category-game-head h2{color:#fff!important}
+html[data-theme="dark"] body[data-page="home"] .home-discovery > .category-game-section .see-all-category{background:rgba(10,17,24,.48)!important;color:#fff!important;border-color:rgba(255,255,255,.16)!important}
+@media(max-width:600px){
+ body[data-page="home"] .home-discovery > .category-game-section[data-category-section]{padding:13px!important;border-radius:18px!important;margin:13px 0 18px!important}
+}
