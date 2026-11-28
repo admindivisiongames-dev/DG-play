@@ -5061,3 +5061,111 @@ body[data-page="game"] .game-recommendations-grid>a.related-game-card:focus-visi
   body[data-page="game"] .game-recommendations-grid>a.related-game-card{transition:none}
   .all-games-section #gameGrid .explore-card{transition:none}
 }
+
+
+/* Screenshot fixes: clear Explore hierarchy, full-height related cards, readable auth page. */
+
+/* Explore: reserve a consistent masonry-like grid so featured cards are visibly larger. */
+@media(min-width:901px){
+  body[data-page="home"] .all-games-section #gameGrid{
+    display:grid!important;
+    grid-template-columns:repeat(6,minmax(0,1fr))!important;
+    grid-auto-rows:clamp(54px,5.2vw,78px)!important;
+    grid-auto-flow:dense!important;
+    align-items:stretch!important;
+    gap:14px!important;
+  }
+  body[data-page="home"] .all-games-section #gameGrid>a.explore-card{
+    grid-column:span 2!important;
+    grid-row:span 2!important;
+    min-width:0!important;
+    min-height:0!important;
+    height:100%!important;
+  }
+  body[data-page="home"] .all-games-section #gameGrid>a.explore-card.explore-rank-1{
+    grid-column:span 3!important;
+    grid-row:span 4!important;
+  }
+  body[data-page="home"] .all-games-section #gameGrid>a.explore-card.explore-rank-2,
+  body[data-page="home"] .all-games-section #gameGrid>a.explore-card.explore-rank-3{
+    grid-column:span 3!important;
+    grid-row:span 3!important;
+  }
+}
+@media(min-width:561px) and (max-width:900px){
+  body[data-page="home"] .all-games-section #gameGrid{
+    display:grid!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    grid-auto-rows:clamp(55px,8vw,76px)!important;
+    grid-auto-flow:dense!important;
+    gap:11px!important;
+  }
+  body[data-page="home"] .all-games-section #gameGrid>a.explore-card{grid-column:span 2!important;grid-row:span 2!important;height:100%!important;min-height:0!important}
+  body[data-page="home"] .all-games-section #gameGrid>a.explore-card.explore-rank-1{grid-column:span 4!important;grid-row:span 3!important}
+  body[data-page="home"] .all-games-section #gameGrid>a.explore-card.explore-rank-2,
+  body[data-page="home"] .all-games-section #gameGrid>a.explore-card.explore-rank-3{grid-column:span 2!important;grid-row:span 3!important}
+}
+@media(max-width:560px){
+  body[data-page="home"] .all-games-section #gameGrid{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-auto-rows:82px!important;
+    grid-auto-flow:dense!important;
+    gap:10px!important;
+  }
+  body[data-page="home"] .all-games-section #gameGrid>a.explore-card{grid-column:span 1!important;grid-row:span 2!important;height:100%!important;min-height:0!important}
+  body[data-page="home"] .all-games-section #gameGrid>a.explore-card.explore-rank-1{grid-column:span 2!important;grid-row:span 3!important}
+  body[data-page="home"] .all-games-section #gameGrid>a.explore-card.explore-rank-2,
+  body[data-page="home"] .all-games-section #gameGrid>a.explore-card.explore-rank-3{grid-column:span 1!important;grid-row:span 2!important}
+}
+
+/* Recommendations: override generic game-rail/card heights that were flattening thumbnails. */
+body[data-page="game"] .game-recommendations-grid>a.related-game-card{
+  display:flex!important;
+  flex-direction:column!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:auto!important;
+  align-self:stretch!important;
+}
+body[data-page="game"] .game-recommendations-grid>a.related-game-card .game-thumb{
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:16/10!important;
+  flex:0 0 auto!important;
+  object-fit:cover!important;
+}
+body[data-page="game"] .game-recommendations-grid>a.related-game-card .game-name{
+  min-height:42px!important;
+  flex:1 0 auto!important;
+}
+
+/* Login/signup contrast: don't let dark-mode text tokens wash out on the pale auth panel. */
+body[data-page="login"] .auth-wrap,
+body[data-page="signup"] .auth-wrap{background:#fff7fb!important}
+body[data-page="login"] .auth-main,
+body[data-page="signup"] .auth-main{background:#fff7fb!important;color:#101b49!important}
+body[data-page="login"] .auth-box h2,
+body[data-page="signup"] .auth-box h2{color:#101b49!important}
+body[data-page="login"] .auth-box>p,
+body[data-page="signup"] .auth-box>p,
+body[data-page="login"] .auth-box>a,
+body[data-page="signup"] .auth-box>a{color:#526b72!important}
+body[data-page="login"] .form-stack label,
+body[data-page="signup"] .form-stack label{color:#263f55!important}
+body[data-page="login"] .form-stack input,
+body[data-page="signup"] .form-stack input{
+  color:#f3f7f8!important;
+  background:#101b20!important;
+  border:1px solid #33474e!important;
+}
+body[data-page="login"] .form-stack input::placeholder,
+body[data-page="signup"] .form-stack input::placeholder{color:#aab8bd!important;opacity:1}
+body[data-page="login"] .auth-side .muted,
+body[data-page="signup"] .auth-side .muted{color:#526b72!important}
+body[data-page="login"] .auth-box a[style],
+body[data-page="signup"] .auth-box a[style]{color:#c52d61!important}
