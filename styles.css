@@ -4949,3 +4949,74 @@ body[data-page="home"] .all-games-section #gameGrid>a.explore-card:hover .game-t
   border-color:#2c414a!important;
   box-shadow:0 7px 20px rgba(0,0,0,.25)!important;
 }
+
+/* Related games on the play page */
+body[data-page="game"] .game-recommendations{
+  margin-top:22px;
+  padding:22px;
+  min-width:0;
+}
+body[data-page="game"] .game-recommendations-heading{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:17px;
+}
+body[data-page="game"] .game-recommendations-heading h2{
+  margin:4px 0 3px;
+  font:700 clamp(21px,2.4vw,28px)/1.15 'Space Grotesk',sans-serif;
+}
+body[data-page="game"] .game-recommendations-heading p{
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+}
+body[data-page="game"] .game-recommendations-grid{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:13px;
+}
+body[data-page="game"] .game-recommendations-grid>a.related-game-card{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  overflow:hidden;
+  padding:0;
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:var(--surface-2);
+  color:var(--text);
+  text-decoration:none;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+body[data-page="game"] .game-recommendations-grid>a.related-game-card .game-thumb{
+  display:block;
+  width:100%;
+  aspect-ratio:16/10;
+  object-fit:cover;
+  border-radius:0;
+}
+body[data-page="game"] .game-recommendations-grid>a.related-game-card .game-name{
+  display:block;
+  padding:9px 10px 11px;
+  color:var(--text);
+  font-size:13px;
+  font-weight:650;
+  line-height:1.3;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+body[data-page="game"] .game-recommendations-grid>a.related-game-card:hover{
+  transform:translateY(-3px);
+  border-color:#74ead5;
+  box-shadow:0 8px 22px rgba(0,0,0,.12);
+}
+@media(max-width:900px){
+  body[data-page="game"] .game-recommendations-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+}
+@media(max-width:600px){
+  body[data-page="game"] .game-recommendations{padding:15px;margin-top:16px}
+  body[data-page="game"] .game-recommendations-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  body[data-page="game"] .game-recommendations-grid>a.related-game-card .game-name{font-size:12px;padding:8px}
+}
