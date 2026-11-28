@@ -164,7 +164,7 @@ const values={
 'GAME_INSTRUCTIONS':esc(g.instructions||'Follow the in-game instructions.'),
 'GAME_CONTROLS':esc(g.controls||'Controls are provided in the game.'),
 'GAME_DEVELOPER':esc(g.developer_name||'Division'),
-'YOU_MAY_ALSO_LIKE':(()=>{const category=String(g.category||'').trim();const related=games.filter(x=>String(x.id)!==String(g.id)&&String(x.category||'').trim().toLowerCase()===category.toLowerCase()).sort((x,y)=>Number(y.play_count||0)-Number(x.play_count||0)).slice(0,10);return related.length?'<section class="panel game-recommendations" aria-label="You may also like"><div class="game-recommendations-heading"><div><span class="eyebrow">KEEP PLAYING</span><h2>You May Also Like</h2><p>More '+esc(category||'games')+' games to try</p></div></div><div class="game-recommendations-grid">'+gameCards(related,\'related-game-card\')+'</div></section>':''})()
+'YOU_MAY_ALSO_LIKE':(()=>{const category=String(g.category||'').trim();const related=games.filter(x=>String(x.id)!==String(g.id)&&String(x.category||'').trim().toLowerCase()===category.toLowerCase()).sort((x,y)=>Number(y.play_count||0)-Number(x.play_count||0)).slice(0,10);return related.length?'<section class="panel game-recommendations" aria-label="You may also like"><div class="game-recommendations-heading"><div><span class="eyebrow">KEEP PLAYING</span><h2>You May Also Like</h2><p>More '+esc(category||'games')+' games to try</p></div></div><div class="game-recommendations-grid">'+gameCards(related,'related-game-card')+'</div></section>':''})()
 };
 for(const [key,value] of Object.entries(values))markup=markup.replace('<!-- '+key+' -->',value);
 return shell(markup);
