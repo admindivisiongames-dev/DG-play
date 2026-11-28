@@ -196,6 +196,8 @@ sb.rpc('get_public_game_play_counts').then(({data,error})=>{
 if(error||!Array.isArray(data))return;
 const counts={};data.forEach(row=>{counts[row.game_id]=(counts[row.game_id]||0)+1});
 games.forEach(g=>g.play_count=counts[g.id]||0);
+const exploreGrid=document.getElementById('gameGrid');
+if(exploreGrid){const activeQuery=document.getElementById('gameSearch')?.value||'';exploreGrid.innerHTML=gameCards(activeQuery?games.filter(g=>gameMatchesSearch(g,activeQuery)):games,'explore-card')}
 }).catch(error=>console.info('Division play counts unavailable:',error?.message||error));
 return true;
 }catch(error){gamesLoadState='error';console.error('Division public games query failed:',error?.message||error);render();return false}
