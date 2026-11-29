@@ -16478,3 +16478,120 @@ body[data-page="game"] .game-loading-state {
 @media (prefers-reduced-motion: reduce) {
   .game-loading-spinner { animation: none; }
 }
+
+
+/* Daily discovery features and category recommendations */
+.division-game-of-day,
+.division-daily-challenge,
+.division-recommendations {
+  margin: 20px 0;
+  border: 1px solid var(--border, #d5e8e1);
+  border-radius: 20px;
+  background: var(--surface, #f7fffd);
+  color: var(--ink, #101b49);
+  box-shadow: 0 8px 24px rgba(16,27,73,.06);
+}
+.division-game-of-day {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 18px;
+}
+.division-feature-copy { flex: 1 1 auto; min-width: 0; }
+.division-feature-copy .eyebrow,
+.division-daily-challenge .eyebrow {
+  color: #087e69;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+.division-feature-copy h2,
+.division-daily-challenge h2 { margin: 6px 0; color: inherit; }
+.division-feature-copy p,
+.division-daily-challenge p { margin: 0; color: var(--muted-ink, #617873); }
+.division-game-of-day-card {
+  flex: 0 0 clamp(190px, 28%, 270px)!important;
+  width: clamp(190px, 28%, 270px)!important;
+  height: 170px!important;
+  min-height: 170px!important;
+}
+.division-game-of-day-card .game-thumb { height: 100%!important; object-fit: cover!important; }
+.division-daily-challenge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px;
+}
+.division-challenge-progress { flex: 0 0 min(280px, 42%); }
+.division-challenge-progress>strong { display: block; font-size: 28px; line-height: 1.1; }
+.division-challenge-progress>strong span { color: var(--muted-ink, #617873); font-size: 17px; }
+.division-challenge-track {
+  height: 9px;
+  margin: 10px 0 7px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--surface-3, #e4f1ed);
+}
+.division-challenge-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #087e69;
+  transition: width .25s ease;
+}
+.division-challenge-progress small { color: var(--muted-ink, #617873); }
+.division-recommendations { padding: 18px; }
+.division-recommendations .section-head { margin-bottom: 14px; }
+.division-recommendation-rail {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 2px 2px 12px;
+}
+.division-recommendation-card {
+  flex: 0 0 clamp(170px, 22vw, 230px)!important;
+  width: clamp(170px, 22vw, 230px)!important;
+  min-height: 170px!important;
+}
+.division-recommendation-card .game-thumb {
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+}
+:root[data-theme="dark"] .division-game-of-day,
+:root[data-theme="dark"] .division-daily-challenge,
+:root[data-theme="dark"] .division-recommendations {
+  background: #151e24;
+  color: #f2f7f8;
+  border-color: #30414a;
+  box-shadow: 0 8px 24px #0003;
+}
+:root[data-theme="dark"] .division-feature-copy p,
+:root[data-theme="dark"] .division-daily-challenge p,
+:root[data-theme="dark"] .division-challenge-progress small,
+:root[data-theme="dark"] .division-challenge-progress>strong span {
+  color: #b8c7cc;
+}
+:root[data-theme="dark"] .division-feature-copy .eyebrow,
+:root[data-theme="dark"] .division-daily-challenge .eyebrow { color: #74ead5; }
+:root[data-theme="dark"] .division-challenge-track { background: #263740; }
+@media(max-width:600px) {
+  .division-game-of-day,
+  .division-daily-challenge { align-items: stretch; flex-direction: column; gap: 14px; }
+  .division-game-of-day-card {
+    flex: 0 0 auto!important;
+    width: 100%!important;
+    max-width: none!important;
+    height: 190px!important;
+    min-height: 190px!important;
+  }
+  .division-challenge-progress { flex-basis: auto; width: 100%; }
+  .division-recommendations { padding: 14px; }
+  .division-recommendation-card {
+    flex-basis: 72vw!important;
+    width: 72vw!important;
+    max-width: 230px!important;
+  }
+}
