@@ -60,14 +60,6 @@ function addHomeFeatures() {
   ])].slice(0, 12);
   const recent = recentIds
     .map(id => cards.find(link => idOf(link) === String(id))).filter(Boolean).slice(0, 8);
-  const trending = [...cards].sort((a, b) =>
-    (stored.plays?.[idOf(b)] || 0) - (stored.plays?.[idOf(a)] || 0)
-  ).slice(0, 10);
-
-  const extraSections = document.createElement('div');
-  extraSections.className = 'division-extra-wrap';
-  extraSections.innerHTML = rail('Trending on Division', 'division-trending', trending);
-
   // Populate the single Recently Played section already in the homepage template.
   const recentNode = home.querySelector('#recently-played') || document.createElement('section');
   recentNode.className = 'game-rail-section recently-played-section';
@@ -82,13 +74,6 @@ function addHomeFeatures() {
   if (requestPanel) requestPanel.insertAdjacentElement('afterend', recentNode);
   else if (quickActions) quickActions.insertAdjacentElement('afterend', recentNode);
   else home.insertBefore(recentNode, home.firstChild);
-
-  const explore = home.querySelector('#popular');
-  if (explore) {
-    explore.insertAdjacentElement('beforebegin', extraSections);
-  } else {
-    home.append(extraSections);
-  }
 
   const quick = document.createElement('div');
   quick.className = 'division-quick-actions';
