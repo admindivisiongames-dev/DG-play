@@ -16445,3 +16445,36 @@ body[data-page="home"] .home-discovery .division-extra-rail > .game-card {
   }
 }
 
+
+
+/* Game page: show a clear loading state while the game library is fetched. */
+body[data-page="game"] .game-loading-page {
+  min-height: 55vh;
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+}
+body[data-page="game"] .game-loading-state {
+  width: min(100%, 720px);
+  min-height: 250px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 12px;
+  padding: 48px 24px;
+  text-align: center;
+}
+.game-loading-spinner {
+  width: 38px;
+  height: 38px;
+  border: 3px solid rgba(116,234,213,.24);
+  border-top-color: #087e69;
+  border-radius: 50%;
+  animation: division-game-loading-spin .8s linear infinite;
+}
+@keyframes division-game-loading-spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .game-loading-spinner { animation: none; }
+}
