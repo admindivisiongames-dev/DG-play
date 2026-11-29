@@ -16703,3 +16703,117 @@ body[data-page="game"] .game-loading-state {
     gap: 6px;
   }
 }
+
+
+/* Division polish: larger mascot + consistent dark surfaces */
+#division-header .brand.division-brand img {
+  width: 54px!important;
+  height: 50px!important;
+  flex: 0 0 54px!important;
+}
+@media(max-width:900px) {
+  #division-header .brand.division-brand img {
+    width: 48px!important;
+    height: 44px!important;
+    flex-basis: 48px!important;
+  }
+}
+@media(max-width:600px) {
+  #division-header .brand.division-brand img {
+    width: 43px!important;
+    height: 40px!important;
+    flex-basis: 43px!important;
+  }
+}
+
+/* Dark mode: remove loud section colour blocks while preserving game images */
+html[data-theme="dark"] .popular-games-section,
+html[data-theme="dark"] .new-games-section,
+html[data-theme="dark"] .play-together-section,
+html[data-theme="dark"] .category-band,
+html[data-theme="dark"] .category-band:nth-of-type(2n),
+html[data-theme="dark"] .category-band:nth-of-type(3n),
+html[data-theme="dark"] .category-band:nth-of-type(4n),
+html[data-theme="dark"] #popular,
+html[data-theme="dark"] #popular .game-card {
+  background: #171f2d!important;
+  border-color: #2b374a!important;
+  color: #eef4fb!important;
+  box-shadow: none!important;
+}
+html[data-theme="dark"] .popular-games-section .section-head h2,
+html[data-theme="dark"] .new-games-section .section-head h2,
+html[data-theme="dark"] .play-together-section .section-head h2,
+html[data-theme="dark"] .category-band .section-head h2,
+html[data-theme="dark"] .category-band h2,
+html[data-theme="dark"] #popular .section-head h2 {
+  color: #f3f7fc!important;
+}
+html[data-theme="dark"] .category-band .section-head p,
+html[data-theme="dark"] .popular-games-section p,
+html[data-theme="dark"] .new-games-section p {
+  color: #aab7c9!important;
+}
+
+/* Profile: one calm surface system, mint used only as an accent */
+html[data-theme="dark"] body[data-page="profile"] {
+  background: #101722!important;
+  color: #edf3fa!important;
+}
+html[data-theme="dark"] body[data-page="profile"] .profile-head,
+html[data-theme="dark"] body[data-page="profile"] .profile-tabs,
+html[data-theme="dark"] body[data-page="profile"] .profile-tab-panel,
+html[data-theme="dark"] body[data-page="profile"] .profile-settings-card {
+  background: #192332!important;
+  border: 1px solid #2b394d!important;
+  color: #edf3fa!important;
+  box-shadow: 0 8px 28px #050a1280!important;
+}
+html[data-theme="dark"] body[data-page="profile"] .profile-big {
+  background: linear-gradient(145deg,#74ead5,#43bcae)!important;
+  color: #101b49!important;
+  border: 3px solid #2b394d!important;
+}
+html[data-theme="dark"] body[data-page="profile"] .profile-display-name,
+html[data-theme="dark"] body[data-page="profile"] .profile-identity h1,
+html[data-theme="dark"] body[data-page="profile"] .profile-tab-panel h2,
+html[data-theme="dark"] body[data-page="profile"] .profile-settings-card h2 {
+  color: #f3f7fc!important;
+}
+html[data-theme="dark"] body[data-page="profile"] .profile-bio,
+html[data-theme="dark"] body[data-page="profile"] .profile-joined,
+html[data-theme="dark"] body[data-page="profile"] .profile-settings-card p,
+html[data-theme="dark"] body[data-page="profile"] .profile-setting-summary {
+  color: #aebbd0!important;
+}
+html[data-theme="dark"] body[data-page="profile"] .profile-stats .stat,
+html[data-theme="dark"] body[data-page="profile"] .profile-stats .stat:nth-child(2),
+html[data-theme="dark"] body[data-page="profile"] .profile-stats .stat:nth-child(3) {
+  background: #222e40!important;
+  border: 1px solid #34445a!important;
+  color: #f3f7fc!important;
+}
+html[data-theme="dark"] body[data-page="profile"] .profile-stats .stat strong {
+  color: #74ead5!important;
+}
+html[data-theme="dark"] body[data-page="profile"] .profile-stats .stat span {
+  color: #aebbd0!important;
+}
+html[data-theme="dark"] body[data-page="profile"] .profile-tabs .chip {
+  background: #222e40!important;
+  color: #c5d0df!important;
+  border: 1px solid #34445a!important;
+}
+html[data-theme="dark"] body[data-page="profile"] .profile-tabs .chip.active,
+html[data-theme="dark"] body[data-page="profile"] .profile-tabs .chip:hover {
+  background: #74ead5!important;
+  border-color: #74ead5!important;
+  color: #101b49!important;
+}
+html[data-theme="dark"] body[data-page="profile"] .profile-setting-summary {
+  border-color: #34445a!important;
+}
+html[data-theme="dark"] body[data-page="profile"] .profile-setting-summary span {
+  background: #222e40!important;
+  color: #d7e1ed!important;
+}
