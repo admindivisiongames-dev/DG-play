@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 112" role="img" aria-labelledby="title">
+<title id="title">Division fox mascot</title>
+<path fill="#101B49" d="M8 37 18 5l34 20 12-9 12 9L110 5l10 32-7 39-22 22-27 9-27-9-22-22z"/>
+<path fill="#74EAD5" d="M17 34 24 14l27 17 13-9 13 9 27-17 7 20-8 36-20 19-19 7-19-7-20-19z"/>
+<path fill="#101B49" d="m24 19 22 13-18 2zM104 19 82 32l18 2z"/>
+<path fill="#F7FFFD" d="m27 65 18-8 19 7 19-7 18 8-14 19-23 12-23-12z"/>
+<path fill="#101B49" d="M31 54q17-18 34 1-17-7-34-1zm66 0q-17-18-34 1 17-7 34-1z"/>
+<path fill="#74EAD5" d="M39 57q9-7 18 1-9 9-18-1zm50 0q-9-7-18 1 9 9 18-1z"/>
+<path fill="#101B49" d="m57 78 7-5 7 5-7 7z"/>
+<path fill="none" stroke="#101B49" stroke-width="4" stroke-linecap="round" d="M52 91q12 8 24 0"/>
+</svg>
