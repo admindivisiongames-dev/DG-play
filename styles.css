@@ -16595,3 +16595,84 @@ body[data-page="game"] .game-loading-state {
     max-width: 230px!important;
   }
 }
+
+
+/* Branded full-page loading animation */
+.division-page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: grid;
+  place-items: center;
+  background: #f5fffc;
+  color: #101b49;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .24s ease, visibility .24s ease;
+}
+.division-page-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.division-loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.division-loader-content strong {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+.division-loader-content small {
+  color: #71827f;
+  font-size: 13px;
+}
+.division-loader-mark {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 54px;
+  height: 54px;
+  border: 2px solid rgba(8,126,105,.18);
+  border-radius: 17px;
+  background: rgba(116,234,213,.18);
+  animation: division-loader-pulse 1.15s ease-in-out infinite;
+}
+.division-loader-mark span {
+  display: block;
+  width: 5px;
+  border-radius: 5px;
+  background: #087e69;
+  animation: division-loader-bars .8s ease-in-out infinite alternate;
+}
+.division-loader-mark span:first-child { height: 15px; }
+.division-loader-mark span:last-child { height: 25px; animation-delay: .2s; }
+@keyframes division-loader-bars {
+  from { transform: scaleY(.55); opacity: .55; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+@keyframes division-loader-pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+:root[data-theme="dark"] .division-page-loader {
+  background: #10181e;
+  color: #f2f7f8;
+}
+:root[data-theme="dark"] .division-loader-content small { color: #b8c7cc; }
+:root[data-theme="dark"] .division-loader-mark {
+  background: rgba(116,234,213,.1);
+  border-color: rgba(116,234,213,.25);
+}
+:root[data-theme="dark"] .division-loader-mark span { background: #74ead5; }
+@media (prefers-reduced-motion: reduce) {
+  .division-page-loader,
+  .division-loader-mark,
+  .division-loader-mark span { animation: none!important; transition: none!important; }
+}
