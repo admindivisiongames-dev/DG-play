@@ -204,6 +204,25 @@ games.forEach(g=>g.play_count=counts[g.id]||0);
 return true;
 }catch(error){gamesLoadState='error';console.error('Division public games query failed:',error?.message||error);render();return false}
 }
+async function fetchPublicGameById(id){
+if(!sb){gamesLoadState='error';render();return false}
+gamesLoadState='loading';render();
+try{
+const request=sb.from('games').select('*').eq('id',id).eq('published',true).maybeSingle();
+const result=await Promise.race([request,new Promise(resolve=>setTimeout(()=>resolve({error:{message:'Game request timed out'}}),12000))]);
+if(result.error)throw result.error;
+if(!result.data){games.splice(0,games.length);gamesLoadState='ready';render();return false}
+const game=result.data;
+games.splice(0,games.length,{...game,name:game.title,color:game.cover_color||'c1',play_count:0});
+gamesLoadState='ready';render();
+return true;
+}catch(error){
+gamesLoadState='error';
+console.error('Division game lookup failed:',error?.message||error);
+render();
+return false;
+}
+}
 async function loadDivisionState(sessionOverride){
 if(!sb)return;const run=++stateLoadId;let session;
 if(arguments.length){session=sessionOverride}else{const sessionResult=await sb.auth.getSession();if(run!==stateLoadId)return;session=sessionResult.data.session}
@@ -343,7 +362,13 @@ authReady=true;render()
 })();
 },0)
 });
+if(page==='game'){
+const gameId=new URLSearchParams(location.search).get('game');
+if(gameId)await fetchPublicGameById(gameId);
+else{gamesLoadState='ready';render()}
+}else{
 await fetchPublicGames();
+}
 try{await recordGamePlay()}catch(error){console.error('Division play history failed:',error)}
 
 }
