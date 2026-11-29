@@ -134,8 +134,9 @@ function addHomeFeatures() {
     return [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
   };
   const today = dayKey();
-  const dailyIndex = Math.floor(new Date(today + 'T12:00:00').getTime() / 86400000) % cards.length;
-  const dailyPick = cards[dailyIndex];
+  const dailyPool = [...cards].sort((a, b) => String(idOf(a)).localeCompare(String(idOf(b))));
+  const dailyIndex = Math.floor(new Date(today + 'T12:00:00').getTime() / 86400000) % dailyPool.length;
+  const dailyPick = dailyPool[dailyIndex];
   if (dailyPick) {
     const dailySection = document.createElement('section');
     dailySection.className = 'division-game-of-day';
