@@ -349,10 +349,40 @@ async function refreshDivisionNotifications(){const list=$('#divisionNotificatio
 function setupDivisionNotifications(){const bell=$('#divisionNotifications'),panel=$('#divisionNotificationPanel'),mark=$('#divisionMarkAllRead');if(!bell||!panel||!currentUser||!sb)return;refreshDivisionNotifications();bell.onclick=async()=>{panel.hidden=!panel.hidden;if(!panel.hidden)await refreshDivisionNotifications()};if(mark)mark.onclick=async()=>{await sb.from('notifications').update({read_at:new Date().toISOString()}).eq('recipient_id',currentUser.id).is('read_at',null);await refreshDivisionNotifications()};if(!notificationBound){notificationBound=true;document.addEventListener('click',e=>{const p=$('#divisionNotificationPanel');if(p&&!e.target.closest('.division-notification-wrap'))p.hidden=true});try{notificationChannel=sb.channel('division-notifications-'+currentUser.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:'recipient_id=eq.'+currentUser.id},()=>refreshDivisionNotifications()).subscribe()}catch(e){console.warn('Notification realtime unavailable',e)}}}
 async function refreshAdminBroadcastHistory(){const box=$('#adminBroadcastHistory');if(!box||!sb||!currentUser)return;const r=await sb.from('admin_broadcasts').select('id,title,body,target_user,created_at').order('created_at',{ascending:false}).limit(50);if(r.error){box.innerHTML='<p class="muted">Broadcast history could not load.</p>';return}const rows=r.data||[];if(!rows.length){box.innerHTML='<p class="muted">No messages sent yet.</p>';return}box.innerHTML=rows.map(b=>'<article class="admin-broadcast-history-item"><div class="split"><strong>'+esc(b.title)+'</strong><small>'+esc(new Date(b.created_at).toLocaleString())+'</small></div><p>'+esc(b.body)+'</p><small class="muted">'+(b.target_user?'Sent to one account':'Sent to everyone')+'</small></article>').join('')}
 async function setupAdminBroadcast(){const form=$('#adminBroadcastForm');if(!form||!sb||!currentUser||currentProfile?.role!=='admin')return;const target=form.elements.target;const p=await sb.from('profiles').select('id,username').order('username');if(target&&!p.error)target.innerHTML='<option value="">Everyone</option>'+(p.data||[]).map(x=>'<option value="'+esc(x.id)+'">'+esc(x.username||'Player')+'</option>').join('');await refreshAdminBroadcastHistory();form.onsubmit=async e=>{e.preventDefault();const title=String(form.elements.title.value||'').trim(),message=String(form.elements.message.value||'').trim(),targetId=String(target?.value||'')||null,btn=form.querySelector('[type="submit"]');if(!title||!message)return toast('Enter a title and message.');if(btn){btn.disabled=true;btn.textContent='Sending…'}try{const r=await sb.rpc('admin_send_broadcast',{p_title:title,p_message:message,p_target_user:targetId});if(r.error)toast('Message failed: '+r.error.message);else{toast('Sent to '+r.data+' account(s).');form.reset();await refreshAdminBroadcastHistory();await refreshDivisionNotifications()}}catch(err){toast('Message failed. Please try again.')}finally{if(btn){btn.disabled=false;btn.textContent='Send message'}}}}
+let divisionLoaderStartedAt = Date.now();
+function showDivisionLoader() {
+  let loader = document.getElementById('division-page-loader');
+  if (!loader) {
+    loader = document.createElement('div');
+    loader.id = 'division-page-loader';
+    loader.className = 'division-page-loader';
+    loader.setAttribute('role', 'status');
+    loader.setAttribute('aria-live', 'polite');
+    loader.innerHTML =
+      '<div class="division-loader-content">' +
+      '<span class="division-loader-mark" aria-hidden="true"><span></span><span></span></span>' +
+      '<strong>DIVISION</strong><small>Getting things ready…</small>' +
+      '</div>';
+    document.body.append(loader);
+  }
+  loader.classList.remove('is-hidden');
+  divisionLoaderStartedAt = Date.now();
+}
+function hideDivisionLoader() {
+  const loader = document.getElementById('division-page-loader');
+  if (!loader) return;
+  const wait = Math.max(0, 420 - (Date.now() - divisionLoaderStartedAt));
+  setTimeout(() => {
+    loader.classList.add('is-hidden');
+    setTimeout(() => loader.remove(), 260);
+  }, wait);
+}
+
 async function initSupabase(){
+showDivisionLoader();
 render();
 maybeShowPanicIntro();
-if(!sb){gamesLoadState='error';authReady=true;render();return}
+if(!sb){gamesLoadState='error';authReady=true;render();hideDivisionLoader();return}
 sb.auth.onAuthStateChange((event,session)=>{
 setTimeout(()=>{
 (async()=>{
@@ -370,11 +400,12 @@ else{gamesLoadState='ready';render()}
 await fetchPublicGames();
 }
 try{await recordGamePlay()}catch(error){console.error('Division play history failed:',error)}
+hideDivisionLoader();
 
 }
 
-initSupabase().catch(error=>{console.error('Division startup failed:',error);gamesLoadState='error';authReady=true;render()});
+initSupabase().catch(error=>{console.error('Division startup failed:',error);gamesLoadState='error';authReady=true;render();hideDivisionLoader()});
 // Browsers may restore a previously rendered page from the back-forward cache.
 // Rehydrate the Supabase session and game list when that happens.
-window.addEventListener('pageshow',event=>{if(event.persisted){authReady=false;render();setTimeout(async()=>{try{await loadDivisionState();await recordGamePlay();authReady=true;render()}catch(error){console.error('Division pageshow refresh:',error);authReady=true;render()}},0)}});
+window.addEventListener('pageshow',event=>{if(event.persisted){showDivisionLoader();authReady=false;render();setTimeout(async()=>{try{await loadDivisionState();await recordGamePlay();authReady=true;render()}catch(error){console.error('Division pageshow refresh:',error);authReady=true;render()}finally{hideDivisionLoader()}},0)}});
 })();
