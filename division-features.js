@@ -163,8 +163,8 @@ function addHomeFeatures() {
     Math.min(dailyUnique.length, 3) / 3 * 100 + '%"></span></div><small>' +
     (dailyUnique.length >= 3 ? 'Challenge completed today!' : 'Your progress resets tomorrow') +
     '</small></div>';
-  const requestPanel = home.querySelector('.division-request-panel');
-  if (requestPanel) requestPanel.insertAdjacentElement('afterend', challenge);
+  const challengeAnchor = home.querySelector('.division-request-panel');
+  if (challengeAnchor) challengeAnchor.insertAdjacentElement('afterend', challenge);
   else dailySectionFallback();
   function dailySectionFallback() {
     const target = home.querySelector('.division-game-of-day') || quick;
