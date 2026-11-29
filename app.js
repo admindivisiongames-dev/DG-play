@@ -145,7 +145,11 @@ const rows=games.map(g=>'<tr><td>'+esc(g.name)+'</td><td>'+esc(g.category)+'</td
 return shell(template.innerHTML.replace('<!-- ADMIN_GAME_ROWS -->',rows));
 }
 function gamePage(){
-const id=new URLSearchParams(location.search).get('game'),g=games.find(x=>x.id===id);
+const id=new URLSearchParams(location.search).get('game');
+if(!id)return shell('<div class="page"><div class="panel"><h1 class="page-title">Game unavailable</h1><p class="muted">This game link is missing its game ID.</p><a class="btn primary" href="index.html">Browse games</a></div></div>');
+if(gamesLoadState==='loading')return shell('<div class="page game-loading-page"><section class="panel game-loading-state" role="status" aria-live="polite"><span class="game-loading-spinner" aria-hidden="true"></span><h1 class="page-title">Loading your game…</h1><p class="muted">Getting the game ready. This usually takes just a moment.</p></section></div>');
+if(gamesLoadState==='error')return shell('<div class="page"><div class="panel"><h1 class="page-title">We couldn’t load the game library</h1><p class="muted">Check your connection and try again. Your game has not been marked as missing.</p><a class="btn primary" href="game.html?game='+encodeURIComponent(id)+'">Try again</a> <a class="btn" href="index.html">Browse games</a></div></div>');
+const g=games.find(x=>String(x.id)===String(id));
 if(!g)return shell('<div class="page"><div class="panel"><h1 class="page-title">Game unavailable</h1><p class="muted">This game is unpublished or the link is invalid.</p><a class="btn primary" href="index.html">Browse games</a></div></div>');
 let src='',sandbox='allow-scripts allow-forms allow-pointer-lock allow-presentation';
 try{const parsed=new URL(g.game_url||'',location.href);if(parsed.protocol==='https:'||parsed.origin===location.origin){src=parsed.href;if(parsed.origin!==location.origin)sandbox+=' allow-same-origin'}}catch{}
