@@ -16676,3 +16676,30 @@ body[data-page="game"] .game-loading-state {
   .division-loader-mark,
   .division-loader-mark span { animation: none!important; transition: none!important; }
 }
+
+
+/* Division fox mascot brand mark */
+#division-header .brand.division-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  flex: 0 0 auto;
+}
+#division-header .brand.division-brand img {
+  display: block;
+  width: 39px;
+  height: 36px;
+  object-fit: contain;
+}
+#division-header .brand.division-brand span {
+  line-height: 1;
+}
+@media(max-width:600px) {
+  #division-header .brand.division-brand img {
+    width: 33px;
+    height: 31px;
+  }
+  #division-header .brand.division-brand {
+    gap: 6px;
+  }
+}
