@@ -128,6 +128,49 @@ function addHomeFeatures() {
     '<div class="division-request-list"></div>';
   home.insertBefore(modal, quick.nextSibling);
 
+  // A predictable daily pick: every visitor sees the same game for their local day.
+  const dayKey = () => {
+    const now = new Date();
+    return [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
+  };
+  const today = dayKey();
+  const dailyIndex = Math.floor(new Date(today + 'T12:00:00').getTime() / 86400000) % cards.length;
+  const dailyPick = cards[dailyIndex];
+  if (dailyPick) {
+    const dailySection = document.createElement('section');
+    dailySection.className = 'division-game-of-day';
+    const pickCard = dailyPick.cloneNode(true);
+    pickCard.className = 'game-card division-game-of-day-card';
+    pickCard.removeAttribute('data-explore-id');
+    dailySection.innerHTML =
+      '<div class="division-feature-copy"><span class="eyebrow">TODAY’S PICK</span><h2>Game of the Day</h2>' +
+      '<p>A fresh game to discover today. Come back tomorrow for another pick.</p></div>';
+    dailySection.append(pickCard);
+    quick.insertAdjacentElement('afterend', dailySection);
+  }
+
+  const daily = stored.daily && stored.daily.date === today
+    ? stored.daily
+    : { date: today, unique: [] };
+  const dailyUnique = Array.isArray(daily.unique) ? daily.unique : [];
+  const challenge = document.createElement('section');
+  challenge.className = 'division-daily-challenge panel';
+  challenge.innerHTML =
+    '<div><span class="eyebrow">DAILY MISSION</span><h2>Play 3 different games</h2>' +
+    '<p>Explore three different games today to complete your challenge.</p></div>' +
+    '<div class="division-challenge-progress"><strong>' + Math.min(dailyUnique.length, 3) +
+    '<span> / 3</span></strong><div class="division-challenge-track"><span style="width:' +
+    Math.min(dailyUnique.length, 3) / 3 * 100 + '%"></span></div><small>' +
+    (dailyUnique.length >= 3 ? 'Challenge completed today!' : 'Your progress resets tomorrow') +
+    '</small></div>';
+  const requestPanel = home.querySelector('.division-request-panel');
+  if (requestPanel) requestPanel.insertAdjacentElement('afterend', challenge);
+  else dailySectionFallback();
+  function dailySectionFallback() {
+    const target = home.querySelector('.division-game-of-day') || quick;
+    target.insertAdjacentElement('afterend', challenge);
+  }
+
   quick.querySelector('#divisionRequestOpen')?.addEventListener('click', () => {
     modal.hidden = false;
     modal.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -192,6 +235,10 @@ function trackRecent() {
   stats.plays[gameId] = (Number(stats.plays[gameId]) || 0) + 1;
   if (!stats.unique.includes(gameId)) stats.unique.push(gameId);
   stats.recent = [gameId, ...stats.recent.filter(id => id !== gameId)].slice(0, 15);
+  const today = [new Date().getFullYear(), String(new Date().getMonth() + 1).padStart(2, '0'), String(new Date().getDate()).padStart(2, '0')].join('-');
+  if (!stats.daily || stats.daily.date !== today) stats.daily = { date: today, unique: [] };
+  if (!Array.isArray(stats.daily.unique)) stats.daily.unique = [];
+  if (!stats.daily.unique.includes(gameId)) stats.daily.unique.push(gameId);
   stats.lastPlayed = gameId;
   stats.xp = stats.unique.length * 10;
   save(KEY, stats);
@@ -219,6 +266,51 @@ function trackRecent() {
   if (target && !document.querySelector('.division-achievements')) target.after(box);
 }
 
+
+async function addGameRecommendations() {
+  if (page !== 'game' || !gameId || document.getElementById('division-you-may-like')) return;
+  const player = document.querySelector('.game-player-card .game-iframe');
+  const lower = document.querySelector('.game-lower-layout');
+  const comments = document.querySelector('.comments-panel');
+  const client = window.divisionSupabase;
+  if (!player || !lower || !client) return;
+
+  const section = document.createElement('section');
+  section.className = 'panel division-recommendations';
+  section.id = 'division-you-may-like';
+  section.innerHTML = '<div class="section-head"><h2>You May Also Like</h2><p class="muted">More games in the same category</p></div><div class="game-rail division-recommendation-rail"><p class="muted">Finding games for you…</p></div>';
+  (comments || lower).insertAdjacentElement('beforebegin', section);
+
+  try {
+    const current = await client.from('games').select('category').eq('id', gameId).eq('published', true).maybeSingle();
+    if (current.error) throw current.error;
+    let query = client.from('games').select('id,title,image_url,category').eq('published', true).neq('id', gameId);
+    if (current.data?.category) query = query.eq('category', current.data.category);
+    const result = await query.order('created_at', { ascending: false }).limit(8);
+    if (result.error) throw result.error;
+    const games = result.data || [];
+    const rail = section.querySelector('.division-recommendation-rail');
+    if (!games.length) {
+      section.remove();
+      return;
+    }
+    rail.innerHTML = games.map(game => {
+      let image = '';
+      try {
+        const url = new URL(game.image_url || '', location.href);
+        if (url.protocol === 'https:' || url.origin === location.origin) image = url.href;
+      } catch {}
+      return '<a class="game-card category-card division-recommendation-card" href="game.html?game=' +
+        encodeURIComponent(game.id) + '" aria-label="Play ' + escapeHTML(game.title) + '">' +
+        (image ? '<img class="game-thumb" src="' + escapeHTML(image) + '" alt="' + escapeHTML(game.title) +
+          '" loading="lazy" decoding="async">' : '<div class="game-thumb image-missing"></div>') +
+        '<span class="game-name">' + escapeHTML(game.title) + '</span></a>';
+    }).join('');
+  } catch (error) {
+    console.warn('Division recommendations unavailable:', error);
+    section.remove();
+  }
+}
 
 function setupScrollRailArrows() {
   const rails = document.querySelectorAll('.game-rail, .recently-played-grid, .division-extra-rail');
@@ -260,6 +352,7 @@ function updateScrollRailArrows(rail, controls) {
 function boot() {
   addHomeFeatures();
   trackRecent();
+  addGameRecommendations();
   setupScrollRailArrows();
 }
 
