@@ -16367,3 +16367,81 @@ html[data-theme="dark"] body[data-page="home"] .home-discovery textarea::placeho
     min-height: 190px!important;
   }
 }
+
+/* LAPTOP POLISH + GENTLER GAME-RAIL SCROLLING
+   Keep the existing Division layout; improve pointer interactions and motion. */
+
+/* Proximity snapping avoids forcing arrow-driven scrolls to jump to a card. */
+body[data-page="home"] .home-discovery .game-rail,
+body[data-page="home"] .home-discovery .recently-played-grid,
+body[data-page="home"] .home-discovery .division-extra-rail {
+  scroll-behavior: smooth!important;
+  scroll-snap-type: x proximity!important;
+  scroll-snap-stop: normal!important;
+  overscroll-behavior-x: contain;
+}
+
+body[data-page="home"] .home-discovery .game-rail > .game-card,
+body[data-page="home"] .home-discovery .recently-played-grid > .recent-card,
+body[data-page="home"] .home-discovery .division-extra-rail > .game-card {
+  scroll-snap-align: start;
+}
+
+/* Hover effects are reserved for laptops/desktops with a real pointer. */
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  body[data-page="home"] .home-discovery .game-card,
+  body[data-page="home"] .home-discovery .for-you-card,
+  body[data-page="home"] .home-discovery .recent-card,
+  body[data-page="home"] .home-discovery .division-faq-card {
+    transition:
+      transform .24s cubic-bezier(.2,.7,.2,1),
+      box-shadow .24s ease,
+      border-color .2s ease,
+      filter .24s ease;
+    will-change: transform;
+  }
+
+  body[data-page="home"] .home-discovery .game-card:hover,
+  body[data-page="home"] .home-discovery .for-you-card:hover,
+  body[data-page="home"] .home-discovery .recent-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(16,27,73,.14);
+    filter: saturate(1.04);
+  }
+
+  body[data-page="home"] .home-discovery .game-card .game-thumb,
+  body[data-page="home"] .home-discovery .for-you-card .game-thumb,
+  body[data-page="home"] .home-discovery .recent-card .game-thumb {
+    transition: transform .32s cubic-bezier(.2,.7,.2,1);
+  }
+
+  body[data-page="home"] .home-discovery .game-card:hover .game-thumb,
+  body[data-page="home"] .home-discovery .for-you-card:hover .game-thumb,
+  body[data-page="home"] .home-discovery .recent-card:hover .game-thumb {
+    transform: scale(1.035);
+  }
+
+  body[data-page="home"] #division-header .topbar,
+  body[data-page="home"] .division-scroll-arrow {
+    transition: box-shadow .22s ease, background-color .2s ease, transform .2s ease;
+  }
+
+  body[data-page="home"] .division-scroll-arrow:hover:not(:disabled) {
+    transform: scale(1.08);
+    box-shadow: 0 8px 24px rgba(16,27,73,.22);
+  }
+
+  body[data-page="home"] .home-discovery .division-faq-card:hover {
+    transform: translateY(-3px);
+  }
+}
+
+/* Keep motion comfortable for people who request reduced animation. */
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"] .home-discovery .game-rail,
+  body[data-page="home"] .home-discovery .recently-played-grid,
+  body[data-page="home"] .home-discovery .division-extra-rail {
+    scroll-behavior: auto!important;
+  }
+}
+
