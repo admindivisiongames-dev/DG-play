@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#74ead5">
+  <meta name="description" content="Explore every published browser game on Division. Browse the full arcade and find your next game.">
+  <link rel="canonical" href="https://dg-play.vercel.app/explore.html">
+  <title>Explore Games — Division</title>
+  <link rel="preconnect" href="https://abjiexysxihygcbjfkok.supabase.co" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"></noscript>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="explore">
+  <div class="shell" id="division-shell">
+    <header id="division-header"></header>
+    <main id="app">
+      <noscript><h1>Explore games on Division</h1><p>Enable JavaScript to load the game library.</p></noscript>
+    </main>
+    <footer id="division-footer"></footer>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="supabase-client.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="division-features.js" defer></script>
+</body>
+</html>
