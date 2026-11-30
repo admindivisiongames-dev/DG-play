@@ -158,6 +158,8 @@ const cover=g.image_url?'<img src="'+esc(g.image_url)+'" alt="">':esc((g.name||'
 const template=document.getElementById('game-template');
 if(!template)return shell('<div class="page"><div class="panel"><h1>Game template missing</h1></div></div>');
 let markup=template.innerHTML;
+const launchButton=src?'<a class="btn ghost game-open-external" href="'+esc(src)+'" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a>':'';
+markup=markup.replace('<div class="game-action-buttons">','<div class="game-action-buttons">'+launchButton);
 const values={
 'GAME_FRAME':frame,
 'GAME_COVER':cover,
