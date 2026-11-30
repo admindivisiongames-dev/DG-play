@@ -16817,3 +16817,80 @@ html[data-theme="dark"] body[data-page="profile"] .profile-setting-summary span 
   background: #222e40!important;
   color: #d7e1ed!important;
 }
+
+
+/* Division leaderboard — podium and ranked player list */
+body[data-page="leaderboard"] { background:#f2fffc; color:#101b49; }
+body[data-page="leaderboard"] .leaderboard-page { max-width:1040px; margin:0 auto; padding:42px 0 64px; }
+.leaderboard-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:26px; }
+.leaderboard-heading .page-title { margin:5px 0 7px; font:700 clamp(34px,5vw,54px) 'Space Grotesk',sans-serif; letter-spacing:-2px; color:#101b49; }
+.leaderboard-heading .muted { margin:0; max-width:580px; color:#607b7a; font-size:15px; }
+.leaderboard-season { display:inline-flex; align-items:center; gap:9px; padding:12px 16px; border:1px solid #ccece5; border-radius:999px; background:#e5faf5; color:#087e69; font-size:12px; font-weight:800; letter-spacing:.07em; white-space:nowrap; }
+.leaderboard-season i { font-size:15px; }
+.leaderboard-podium-section { padding:22px 22px 18px; margin-bottom:22px; border:1px solid #c9eee6; border-radius:26px; background:linear-gradient(145deg,#a4f5e7 0%,#65dfcc 55%,#49cbbd 100%); box-shadow:0 14px 35px #087e6917; overflow:hidden; }
+.leaderboard-section-label { display:flex; align-items:center; gap:9px; color:#087e69; font-size:13px; font-weight:900; letter-spacing:.09em; }
+.leaderboard-section-label>span { font-size:19px; }
+.leaderboard-section-label small { margin-left:auto; color:#147f73; font-size:10px; letter-spacing:.12em; }
+.leaderboard-podium { display:grid; grid-template-columns:1fr 1.08fr 1fr; align-items:end; gap:12px; max-width:760px; margin:26px auto 0; min-height:280px; }
+.leaderboard-podium-card { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; min-width:0; padding:18px 10px 16px; border:1px solid #ffffff85; border-radius:24px 24px 17px 17px; color:#fff; text-align:center; box-shadow:0 13px 22px #123e4930; transition:transform .18s ease,box-shadow .18s ease; }
+.leaderboard-podium-card:hover { transform:translateY(-5px); box-shadow:0 18px 28px #123e4938; }
+.leaderboard-podium-card.gold { min-height:258px; background:linear-gradient(155deg,#12a98f,#087e69 75%); order:2; }
+.leaderboard-podium-card.silver { min-height:218px; background:linear-gradient(155deg,#9aafc4,#617b98 80%); order:1; }
+.leaderboard-podium-card.bronze { min-height:194px; background:linear-gradient(155deg,#e9a77d,#b86e48 80%); order:3; }
+.podium-crown { position:absolute; top:-20px; left:50%; transform:translateX(-50%); color:#ffdf64; font-size:34px; line-height:1; text-shadow:0 3px 8px #634b1c50; }
+.silver .podium-crown { color:#e8f3ff; }.bronze .podium-crown { color:#ffd0ae; }
+.podium-avatar { width:76px!important; height:76px!important; min-width:76px; margin:0 auto 9px; border:4px solid #ffffffd9; border-radius:50%; object-fit:cover; background:#e7f8f4; box-shadow:0 5px 16px #142e3b35; }
+.podium-rank { font:800 34px 'Space Grotesk',sans-serif; line-height:1.05; }
+.podium-name { max-width:100%; margin-top:5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:16px; }
+.podium-xp { display:inline-flex; align-items:center; gap:6px; margin-top:11px; padding:7px 11px; border-radius:999px; background:#ffffffeb; color:#172b45; font-size:12px; font-weight:800; white-space:nowrap; }
+.podium-xp i,.leaderboard-player-xp i { color:#e6b900; }
+.leaderboard-podium-card>small { margin-top:8px; color:#ffffffc9; font-size:9px; font-weight:800; letter-spacing:.12em; }
+.leaderboard-list-panel { padding:22px; border:1px solid #d8eee8; border-radius:25px; background:#fbfffe; box-shadow:0 10px 30px #123e490b; }
+.leaderboard-list-heading { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:13px; }
+.leaderboard-list-heading h2 { margin:0; color:#101b49; font:700 23px 'Space Grotesk',sans-serif; }
+.leaderboard-list-heading p { margin:4px 0 0; color:#718985; font-size:13px; }
+.leaderboard-live-tag { display:inline-flex; align-items:center; gap:7px; color:#087e69; font-size:10px; font-weight:900; letter-spacing:.09em; white-space:nowrap; }
+.leaderboard-live-tag i { width:7px; height:7px; border-radius:50%; background:#20b995; box-shadow:0 0 0 4px #20b99520; }
+.leaderboard-player-row { display:grid; grid-template-columns:42px 42px minmax(100px,1fr) 105px 125px; align-items:center; gap:12px; min-height:78px; padding:10px 7px; border-top:1px solid #e2f1ed; color:#101b49; transition:background .16s ease; }
+.leaderboard-player-row:hover { background:#effbf7; }
+.leaderboard-position { color:#526b76; font:700 16px 'Space Grotesk',sans-serif; text-align:center; }
+.leaderboard-avatar { width:42px!important; height:42px!important; min-width:42px; border-radius:50%; object-fit:cover; background:#e5f8f3; }
+.leaderboard-player-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:15px; }
+.leaderboard-level { justify-self:start; padding:7px 11px; border-radius:999px; background:#dff8f1; color:#087e69; font-size:11px; font-weight:800; white-space:nowrap; }
+.leaderboard-player-xp { justify-self:end; color:#101b49; font-size:14px; font-weight:800; white-space:nowrap; }
+.leaderboard-player-xp i { margin-right:5px; }
+.leaderboard-your-rank { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-top:22px; padding:23px 25px; border:1px solid #ccece5; border-radius:24px; background:linear-gradient(120deg,#e8fbf6,#d7f8ef); }
+.your-rank-copy .eyebrow { color:#087e69; font-size:11px; font-weight:900; letter-spacing:.1em; }
+.your-rank-copy h2 { margin:7px 0 4px; color:#101b49; font:700 21px 'Space Grotesk',sans-serif; }
+.your-rank-copy p { margin:0; color:#647e7b; font-size:13px; }
+.leaderboard-your-rank .btn.primary { flex:0 0 auto; border:0; border-radius:999px; padding:13px 19px; background:#08a98b; color:#fff; }
+.leaderboard-loading,.leaderboard-empty { grid-column:1/-1; padding:28px 14px; color:#55716f; text-align:center; font-weight:600; }
+:root[data-theme="dark"] body[data-page="leaderboard"] { background:#101722; color:#edf3fa; }
+:root[data-theme="dark"] body[data-page="leaderboard"] .leaderboard-heading .page-title,:root[data-theme="dark"] body[data-page="leaderboard"] .leaderboard-list-heading h2,:root[data-theme="dark"] body[data-page="leaderboard"] .leaderboard-player-row,:root[data-theme="dark"] body[data-page="leaderboard"] .leaderboard-player-xp,:root[data-theme="dark"] body[data-page="leaderboard"] .your-rank-copy h2 { color:#edf3fa; }
+:root[data-theme="dark"] body[data-page="leaderboard"] .leaderboard-heading .muted,:root[data-theme="dark"] body[data-page="leaderboard"] .leaderboard-list-heading p,:root[data-theme="dark"] body[data-page="leaderboard"] .your-rank-copy p { color:#aebbd0; }
+:root[data-theme="dark"] .leaderboard-season,:root[data-theme="dark"] .leaderboard-list-panel { background:#192332; border-color:#2b394d; color:#74ead5; }
+:root[data-theme="dark"] .leaderboard-player-row { border-color:#2b394d; }
+:root[data-theme="dark"] .leaderboard-player-row:hover { background:#202e40; }
+:root[data-theme="dark"] .leaderboard-level { background:#203d3a; color:#8debd8; }
+:root[data-theme="dark"] .leaderboard-your-rank { background:#192c31; border-color:#2d514e; }
+:root[data-theme="dark"] .your-rank-copy .eyebrow { color:#74ead5; }
+@media(max-width:700px) {
+ body[data-page="leaderboard"] .leaderboard-page { padding:26px 0 42px; }
+ .leaderboard-heading { align-items:flex-start; flex-direction:column; gap:13px; }
+ .leaderboard-podium-section { padding:18px 12px 13px; border-radius:20px; }
+ .leaderboard-podium { gap:7px; min-height:220px; margin-top:24px; }
+ .leaderboard-podium-card { padding:14px 5px 12px; border-radius:18px 18px 13px 13px; }
+ .leaderboard-podium-card.gold { min-height:210px; }.leaderboard-podium-card.silver { min-height:178px; }.leaderboard-podium-card.bronze { min-height:160px; }
+ .podium-avatar { width:58px!important; height:58px!important; min-width:58px; }
+ .podium-rank { font-size:27px; }.podium-name { font-size:12px; }.podium-xp { gap:4px; padding:6px 7px; font-size:10px; }
+ .podium-crown { font-size:27px; top:-17px; }
+ .leaderboard-list-panel { padding:16px 12px; border-radius:20px; }
+ .leaderboard-player-row { grid-template-columns:30px 36px minmax(70px,1fr) auto; gap:8px; min-height:68px; }
+ .leaderboard-avatar { width:36px!important; height:36px!important; min-width:36px; }
+ .leaderboard-player-name { font-size:13px; }
+ .leaderboard-level { display:none; }
+ .leaderboard-player-xp { font-size:12px; }
+ .leaderboard-your-rank { align-items:flex-start; flex-direction:column; padding:19px; border-radius:20px; }
+ .leaderboard-your-rank .btn.primary { width:100%; justify-content:center; }
+}
+@media(prefers-reduced-motion:reduce) { .leaderboard-podium-card,.leaderboard-player-row { transition:none; } }
