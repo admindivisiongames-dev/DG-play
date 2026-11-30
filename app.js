@@ -355,7 +355,7 @@ const initialSearch=new URLSearchParams(location.search).get('search')||'';
 if(top){
 top.value=initialSearch;
 updateHeaderSearch(initialSearch);
-top.oninput=()=>{const q=top.value;updateHeaderSearch(q);if(page==='explore')updateExploreLibrary()};
+top.oninput=()=>{const q=top.value;updateHeaderSearch(q);if(page==='explore'){const field=$('#exploreSearch');if(field)field.value=q;updateExploreLibrary()}};
 top.onfocus=()=>{if(top.value.trim())updateHeaderSearch(top.value)};
  top.onkeydown=e=>{const panel=$('#headerSearchResults'),items=panel?[...panel.querySelectorAll('a.search-result-item')]:[],active=items.indexOf(document.activeElement);
  if(e.key==='ArrowDown'&&items.length){e.preventDefault();items[Math.min(active+1,items.length-1)].focus()}
