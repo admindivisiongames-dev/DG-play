@@ -16917,3 +16917,38 @@ body[data-page="leaderboard"] .leaderboard-avatar img {
   object-position: center;
   border-radius: inherit;
 }
+
+
+/* New .io entries: clean branded placeholders until game artwork is uploaded. */
+.game-thumb-placeholder {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 78% 22%, rgba(116,234,213,.5), transparent 34%),
+    linear-gradient(135deg, #dffaf3 0%, #b5eee3 48%, #e9f4ff 100%);
+  color: #087e69;
+}
+.game-thumb-placeholder > span {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 1px solid rgba(8,126,105,.2);
+  border-radius: 19px;
+  background: rgba(255,255,255,.72);
+  color: #101b49;
+  font: 800 22px 'Space Grotesk', sans-serif;
+  letter-spacing: -.06em;
+}
+:root[data-theme="dark"] .game-thumb-placeholder {
+  background:
+    radial-gradient(circle at 78% 22%, rgba(116,234,213,.18), transparent 34%),
+    linear-gradient(135deg, #1b3940 0%, #172a38 55%, #20253b 100%);
+}
+:root[data-theme="dark"] .game-thumb-placeholder > span {
+  background: rgba(18,30,42,.82);
+  border-color: rgba(116,234,213,.24);
+  color: #74ead5;
+}
+.game-open-external { white-space: nowrap; }
