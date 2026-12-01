@@ -17040,3 +17040,12 @@ body[data-page="explore"] .explore-all-grid>a.game-card.explore-card-image-only>
 .comments-panel{scroll-margin-top:24px}
 :root[data-theme="dark"] .game-detail-bar .game-vote-group .comment-jump-button{background:#222b3a;border-color:#34445a;color:#f3f7fc}
 :root[data-theme="dark"] .game-detail-bar .game-vote-group .comment-jump-button:hover{background:#263b42;border-color:#74ead5}
+
+
+/* Division legal/support footer */
+.division-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 0;margin-top:34px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.division-footer-links{display:flex;align-items:center;justify-content:center;gap:9px 16px;flex-wrap:wrap}
+.division-footer-links a{color:var(--muted);text-decoration:none;transition:color .18s ease}
+.division-footer-links a:hover,.division-footer-links a:focus-visible{color:var(--green)}
+.division-footer .official-footer-label{font-weight:600;color:var(--text)}
+@media(max-width:700px){.division-footer{align-items:flex-start;flex-direction:column}.division-footer-links{justify-content:flex-start;gap:10px 14px}}
