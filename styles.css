@@ -17010,3 +17010,25 @@ body[data-page="explore"] .explore-all-grid>.empty-state{grid-column:1/-1}
 :root[data-theme="dark"] body[data-page="explore"] .explore-all-grid .explore-card-category{color:#aebbd0!important}
 @media(max-width:1050px){body[data-page="explore"] .explore-all-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:700px){body[data-page="explore"] .explore-page{width:calc(100% - 28px);padding:22px 0 54px}body[data-page="explore"] .explore-page-heading{align-items:flex-start;padding:8px 0 20px}body[data-page="explore"] .explore-page-heading h1{font-size:34px}body[data-page="explore"] .explore-total{padding:9px 12px}body[data-page="explore"] .explore-all-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 11px}body[data-page="explore"] .explore-all-grid .game-card-copy{padding:9px 10px 11px!important}body[data-page="explore"] .explore-all-grid .game-name{font-size:13px!important}body[data-page="explore"] .explore-results-line span:last-child{display:none}}
+
+/* Explore cards: image-only tiles with rounded corners */
+body[data-page="explore"] .explore-all-grid>a.game-card.explore-card-image-only{
+ display:block!important;position:relative!important;width:100%!important;min-width:0!important;
+ aspect-ratio:16/9!important;height:auto!important;min-height:0!important;max-height:none!important;
+ padding:0!important;margin:0!important;overflow:hidden!important;border:1px solid rgba(16,27,73,.10)!important;
+ border-radius:17px!important;background:#e8f5f1!important;box-shadow:0 3px 12px rgba(16,27,73,.07)!important;
+}
+body[data-page="explore"] .explore-all-grid>a.game-card.explore-card-image-only:hover{
+ transform:translateY(-3px)!important;box-shadow:0 10px 24px rgba(16,27,73,.14)!important;
+}
+body[data-page="explore"] .explore-all-grid>a.game-card.explore-card-image-only>.game-thumb{
+ display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ min-height:0!important;max-height:none!important;aspect-ratio:auto!important;object-fit:cover!important;
+ border:0!important;border-radius:inherit!important;margin:0!important;opacity:1!important;transform:none!important;
+}
+body[data-page="explore"] .explore-all-grid>a.game-card.explore-card-image-only>.game-thumb-placeholder{
+ display:grid!important;place-items:center!important;
+}
+:root[data-theme="dark"] body[data-page="explore"] .explore-all-grid>a.game-card.explore-card-image-only{
+ background:#1b2230!important;border-color:rgba(220,235,255,.12)!important;
+}
