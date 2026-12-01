@@ -57,7 +57,7 @@ const recentMarkup=recent.length?gameCards(recent,'recent-card'):'';
 const ranked=[...games].sort((a,b)=>homepageGameScore(b)-homepageGameScore(a)||new Date(b.created_at||0)-new Date(a.created_at||0));
 const forYou=[...games].sort((a,b)=>Number(b.recommended===true)-Number(a.recommended===true)||homepageGameScore(b)-homepageGameScore(a)).slice(0,12);
 const hot=games.filter(g=>g.popular===true||g.is_hot===true);
-const popular=[...(hot.length?hot:ranked)].sort((a,b)=>rankScore(b)-rankScore(a)||new Date(b.created_at||0)-new Date(a.created_at||0)).slice(0,12);
+const popular=[...(hot.length?hot:ranked)].sort((a,b)=>homepageGameScore(b)-homepageGameScore(a)||new Date(b.created_at||0)-new Date(a.created_at||0)).slice(0,12);
 const newest=games.slice(0,12);
 const actualCategories=[...new Set(games.map(g=>String(g.category||'').trim()).filter(Boolean))];
 const preferred=['Adventure','Skill Games','Action','IO Games','Puzzle','Platform','Driving','Racing','Sports','Simulation','Shooting','Fighting'];
