@@ -48,14 +48,14 @@ const media=image?'<img class="game-thumb" src="'+esc(image)+'" alt="'+esc(g.nam
 if(variant==='explore-card')return '<a class="game-card explore-card-image-only" data-explore-id="'+esc(g.id)+'" href="game.html?game='+encodeURIComponent(g.id)+'" aria-label="Play '+esc(g.name)+'">'+media+'</a>';return '<a class="game-card '+esc(variant)+(big?' explore-most-played'+(variant==='for-you-card'?' for-you-most-played':''):'')+'" data-explore-id="'+esc(g.id)+'" href="game.html?game='+encodeURIComponent(g.id)+'" aria-label="Play '+esc(g.name)+'">'+media+'<span class="game-card-copy"><span class="game-name">'+esc(g.name)+'</span></span></a>';
 }).join('');
 }
+function homepageGameScore(g){return Number(g.play_count||0)*100+(g.popular===true||g.is_hot===true?40:0)+(g.featured===true?25:0)+(g.recommended===true?12:0)}
 function home(){
 const localRecent=(()=>{try{const value=JSON.parse(localStorage.getItem('division_recent_games')||'[]');return Array.isArray(value)?value:[]}catch{return []}})();
 const recentIds=[...new Set([...localRecent,...historyIds])].slice(0,12);
 const recent=recentIds.map(id=>games.find(g=>String(g.id)===String(id))).filter(Boolean).slice(0,8);
 const recentMarkup=recent.length?gameCards(recent,'recent-card'):'';
-const rankScore=g=>Number(g.play_count||0)*100+(g.popular===true||g.is_hot===true?40:0)+(g.featured===true?25:0)+(g.recommended===true?12:0);
-const ranked=[...games].sort((a,b)=>rankScore(b)-rankScore(a)||new Date(b.created_at||0)-new Date(a.created_at||0));
-const forYou=[...games].sort((a,b)=>Number(b.recommended===true)-Number(a.recommended===true)||rankScore(b)-rankScore(a)).slice(0,12);
+const ranked=[...games].sort((a,b)=>homepageGameScore(b)-homepageGameScore(a)||new Date(b.created_at||0)-new Date(a.created_at||0));
+const forYou=[...games].sort((a,b)=>Number(b.recommended===true)-Number(a.recommended===true)||homepageGameScore(b)-homepageGameScore(a)).slice(0,12);
 const hot=games.filter(g=>g.popular===true||g.is_hot===true);
 const popular=[...(hot.length?hot:ranked)].sort((a,b)=>rankScore(b)-rankScore(a)||new Date(b.created_at||0)-new Date(a.created_at||0)).slice(0,12);
 const newest=games.slice(0,12);
@@ -240,7 +240,7 @@ const counts={};data.forEach(row=>{counts[row.game_id]=(counts[row.game_id]||0)+
 games.forEach(g=>g.play_count=counts[g.id]||0);
 if(page==='home'){
  const topGrid=document.querySelector('.division-featured-mosaic');
- if(topGrid){const rankedNow=[...games].sort((a,b)=>Number(b.play_count||0)-Number(a.play_count||0));topGrid.innerHTML=rankedNow.slice(0,5).map(g=>gameCards([g],'today-featured-card')).join('')}
+ if(topGrid){const rankedNow=[...games].sort((a,b)=>homepageGameScore(b)-homepageGameScore(a)||new Date(b.created_at||0)-new Date(a.created_at||0));const picks=rankedNow.filter(g=>g.popular===true||g.featured===true||g.recommended===true);topGrid.innerHTML=(picks.length?picks:rankedNow).slice(0,5).map(g=>gameCards([g],'today-featured-card')).join('')}
 }
 }).catch(error=>console.info('Division play counts unavailable:',error?.message||error));
 return true;
