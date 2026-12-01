@@ -16980,3 +16980,33 @@ body[data-page="leaderboard"] .leaderboard-avatar img {
 :root[data-theme="dark"] .explore-filter-chip{border-color:#34445a;color:#d7e1ed}
 :root[data-theme="dark"] .explore-filter-chip.is-active{background:#087e69;border-color:#087e69;color:#fff}
 @media(max-width:650px){.explore-page{width:calc(100% - 28px);padding:22px 0 48px}.explore-page-heading{align-items:flex-start;padding:12px 0 22px}.explore-total{padding:9px 12px}.explore-library{padding:14px;border-radius:19px}.explore-all-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.explore-results-line span:last-child{display:none}}
+
+
+/* Division Explore library — independent responsive game catalogue */
+body[data-page="explore"]{background:var(--page-bg,#f4faf8)!important}
+body[data-page="explore"] .explore-page{width:min(1320px,calc(100% - 48px));margin:0 auto;padding:34px 0 80px}
+body[data-page="explore"] .explore-page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;padding:10px 0 26px}
+body[data-page="explore"] .explore-page-heading h1{margin:5px 0 8px;font:800 clamp(32px,4vw,48px)/1.08 "Space Grotesk",sans-serif;letter-spacing:-.045em;color:var(--ink,#101b49)}
+body[data-page="explore"] .explore-page-heading p{margin:0;color:var(--muted-ink,#617873);font-size:15px}
+body[data-page="explore"] .explore-library{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+body[data-page="explore"] .explore-library-toolbar{display:grid;gap:18px}
+body[data-page="explore"] .explore-inline-search{width:min(100%,560px);max-width:none;min-height:50px;padding:0 17px;border:1px solid var(--line,#d4e9e3);border-radius:14px;background:var(--panel,#fff);box-shadow:0 2px 8px rgba(16,27,73,.035)}
+body[data-page="explore"] .explore-filter-row{display:flex;flex-wrap:nowrap;gap:9px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:thin}
+body[data-page="explore"] .explore-filter-chip{flex:0 0 auto;padding:10px 16px;border-radius:999px;background:var(--panel,#fff);font-size:13px;white-space:nowrap}
+body[data-page="explore"] .explore-results-line{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:16px 0 18px;color:var(--muted-ink,#617873);font-size:13px}
+body[data-page="explore"] .explore-results-line strong{color:var(--ink,#101b49);font-weight:750}
+body[data-page="explore"] .explore-all-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;gap:22px 16px;width:100%;overflow:visible}
+body[data-page="explore"] .explore-all-grid>a.game-card{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;position:relative!important;min-width:0!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;overflow:hidden!important;padding:0!important;margin:0!important;border:1px solid var(--line,#d4e9e3)!important;border-radius:15px!important;background:var(--panel,#fff)!important;box-shadow:0 2px 8px rgba(16,27,73,.045)!important;text-decoration:none!important;transform:none}
+body[data-page="explore"] .explore-all-grid>a.game-card:hover{transform:translateY(-3px)!important;box-shadow:0 9px 22px rgba(16,27,73,.11)!important}
+body[data-page="explore"] .explore-all-grid>a.game-card>.game-thumb{display:block!important;position:relative!important;inset:auto!important;flex:0 0 auto!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:16/9!important;object-fit:cover!important;border:0!important;border-radius:0!important;margin:0!important;opacity:1!important;transform:none!important}
+body[data-page="explore"] .explore-all-grid>a.game-card>.game-thumb-placeholder{display:flex!important;align-items:center!important;justify-content:center!important;aspect-ratio:16/9!important;width:100%!important;height:auto!important;min-height:0!important;background:linear-gradient(135deg,#e5faf4,#d8f0eb)!important;color:#087e69!important}
+body[data-page="explore"] .explore-all-grid .game-card-copy{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:5px!important;min-width:0!important;padding:11px 12px 13px!important;background:transparent!important}
+body[data-page="explore"] .explore-all-grid .game-name{display:-webkit-box!important;position:static!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:hidden!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;margin:0!important;padding:0!important;color:var(--ink,#101b49)!important;font-size:14px!important;font-weight:750!important;line-height:1.35!important;white-space:normal!important;text-overflow:ellipsis!important}
+body[data-page="explore"] .explore-all-grid .explore-card-category{display:block!important;color:var(--muted-ink,#617873)!important;font-size:11px!important;font-weight:600!important;line-height:1.3!important}
+body[data-page="explore"] .explore-all-grid>.empty-state{grid-column:1/-1}
+:root[data-theme="dark"] body[data-page="explore"] .explore-page-heading h1{color:#f3f7fc}
+:root[data-theme="dark"] body[data-page="explore"] .explore-inline-search,:root[data-theme="dark"] body[data-page="explore"] .explore-filter-chip,:root[data-theme="dark"] body[data-page="explore"] .explore-all-grid>a.game-card{background:#1b2230!important;border-color:#34445a!important}
+:root[data-theme="dark"] body[data-page="explore"] .explore-all-grid .game-name{color:#f3f7fc!important}
+:root[data-theme="dark"] body[data-page="explore"] .explore-all-grid .explore-card-category{color:#aebbd0!important}
+@media(max-width:1050px){body[data-page="explore"] .explore-all-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){body[data-page="explore"] .explore-page{width:calc(100% - 28px);padding:22px 0 54px}body[data-page="explore"] .explore-page-heading{align-items:flex-start;padding:8px 0 20px}body[data-page="explore"] .explore-page-heading h1{font-size:34px}body[data-page="explore"] .explore-total{padding:9px 12px}body[data-page="explore"] .explore-all-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 11px}body[data-page="explore"] .explore-all-grid .game-card-copy{padding:9px 10px 11px!important}body[data-page="explore"] .explore-all-grid .game-name{font-size:13px!important}body[data-page="explore"] .explore-results-line span:last-child{display:none}}
