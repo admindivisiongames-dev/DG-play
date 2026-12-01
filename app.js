@@ -44,7 +44,7 @@ const mostPlayed=ranked.length&&Number(ranked[0].play_count||0)>0?String(ranked[
 return list.map(g=>{
 const big=(variant==='explore-card'||variant==='for-you-card')&&mostPlayed&&String(g.id)===mostPlayed;
 const image=normalizeImageUrl(g.image_url);
-const media=image?'<img class="game-thumb" src="'+esc(image)+'" alt="'+esc(g.name)+'" width="320" height="180" loading="lazy" decoding="async" fetchpriority="low" onerror="this.classList.add(\\'image-missing\\');this.removeAttribute(\\'src\\')">':'<span class="game-thumb game-thumb-placeholder" aria-label="'+esc(g.name)+' cover image not added yet"><span>'+esc(String(g.name||'IO').slice(0,2).toUpperCase())+'</span></span>';
+const media=image?'<img class="game-thumb" src="'+esc(image)+'" alt="'+esc(g.name)+'" width="320" height="180" loading="lazy" decoding="async" fetchpriority="low" onerror="this.classList.add(&quot;image-missing&quot;);this.removeAttribute(&quot;src&quot;)">':'<span class="game-thumb game-thumb-placeholder" aria-label="'+esc(g.name)+' cover image not added yet"><span>'+esc(String(g.name||'IO').slice(0,2).toUpperCase())+'</span></span>';
 return '<a class="game-card '+esc(variant)+(big?' explore-most-played'+(variant==='for-you-card'?' for-you-most-played':''):'')+'" data-explore-id="'+esc(g.id)+'" href="game.html?game='+encodeURIComponent(g.id)+'" aria-label="Play '+esc(g.name)+'">'+media+'<span class="game-name">'+esc(g.name)+'</span></a>';
 }).join('');
 }
