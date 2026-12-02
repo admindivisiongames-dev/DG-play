@@ -17099,3 +17099,16 @@ body[data-page="home"] .home-discovery > [data-category-section] {
   border: 0!important;
   box-shadow: none!important;
 }
+
+
+/* Dark mode: homepage game shelves stay transparent too. */
+html[data-theme="dark"] body[data-page="home"] .home-discovery > .popular-games-section,
+html[data-theme="dark"] body[data-page="home"] .home-discovery > .new-games-section,
+html[data-theme="dark"] body[data-page="home"] .home-discovery > .play-together-section,
+html[data-theme="dark"] body[data-page="home"] .home-discovery > .category-game-section,
+html[data-theme="dark"] body[data-page="home"] .home-discovery > .category-band,
+html[data-theme="dark"] body[data-page="home"] .home-discovery > [data-category-section] {
+  background: transparent!important;
+  border: 0!important;
+  box-shadow: none!important;
+}
