@@ -32,3 +32,15 @@
 .division-request-vote p{margin:5px 0 0;color:var(--muted);font-size:12px}
 .division-request-vote button{flex:0 0 auto;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);cursor:pointer}
 .division-request-vote button[data-voted="true"]{border-color:var(--green);color:var(--green)}
+
+/* Dedicated player request page */
+.division-request-page{max-width:900px;margin:0 auto;padding:36px 20px 64px;color:var(--text)}
+.division-request-page .division-request-intro{margin-bottom:24px}
+.division-request-page .division-request-form{max-width:640px;margin:22px 0;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.division-request-page .division-request-form label{display:grid;gap:7px;margin:14px 0;font-size:13px;font-weight:600}
+.division-request-page .division-request-form input,.division-request-page .division-request-form textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font:inherit}
+.division-request-page .division-request-board{margin-top:28px;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.division-request-page .division-request-list{margin-top:20px}
+.division-request-page .division-request-list>p{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.division-request-page .division-request-list small{color:var(--muted)}
+@media(max-width:600px){.division-request-page{padding:24px 14px 48px}.division-request-page .division-request-form,.division-request-page .division-request-board{padding:16px}}
