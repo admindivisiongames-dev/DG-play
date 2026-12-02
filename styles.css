@@ -18127,3 +18127,21 @@ body[data-page="home"] .home-discovery .game-rail .game-card {
     border-radius: 8px !important;
   }
 }
+
+
+/* Compact SVG action icon for category headings */
+body[data-page="home"] .see-all-category {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  color: var(--muted);
+  text-decoration: none;
+}
+body[data-page="home"] .see-all-category:hover { color: var(--text); }
+body[data-page="home"] .see-all-icon { width: 17px; height: 17px; display: block; }
+body[data-page="home"] .see-all-category .sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
