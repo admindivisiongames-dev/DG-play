@@ -160,7 +160,7 @@ function addHomeFeatures() {
   challenge.className = 'division-daily-challenge panel';
   challenge.innerHTML =
     '<div class="mission-copy"><h2>Daily challenge</h2><p>Play 3 different games today.</p></div>' +
-    '<div class="division-challenge-progress"><div class="mission-progress-top"><span>PROGRESS</span><strong>'
+    '<div class="division-challenge-progress"><div class="mission-progress-top"><span>PROGRESS</span><strong>' +
     Math.min(dailyUnique.length, 3) + '<small> / 3</small></strong></div>' +
     '<div class="mission-steps">' +
       [0,1,2].map(step => '<span class="mission-step' + (dailyUnique.length > step ? ' is-complete' : '') + '">' +
