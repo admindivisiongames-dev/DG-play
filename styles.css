@@ -16619,62 +16619,107 @@ body[data-page="game"] .game-loading-state {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 13px;
 }
 .division-loader-content strong {
   font-family: "Space Grotesk", sans-serif;
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 800;
-  letter-spacing: .16em;
+  letter-spacing: .22em;
 }
 .division-loader-content small {
   color: #71827f;
-  font-size: 13px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .15em;
 }
-.division-loader-mark {
+.division-loader-orbit {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  width: 54px;
-  height: 54px;
-  border: 2px solid rgba(8,126,105,.18);
-  border-radius: 17px;
-  background: rgba(116,234,213,.18);
-  animation: division-loader-pulse 1.15s ease-in-out infinite;
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  margin-bottom: 4px;
 }
-.division-loader-mark span {
-  display: block;
-  width: 5px;
-  border-radius: 5px;
+.division-loader-orbit:before,
+.division-loader-orbit:after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(8,126,105,.2);
+  border-radius: 50%;
+}
+.division-loader-orbit:before {
+  border-top-color: #087e69;
+  border-right-color: #087e69;
+  animation: division-orbit-spin 1.35s linear infinite;
+}
+.division-loader-orbit:after {
+  inset: 14px;
+  border-style: dashed;
+  border-color: rgba(8,126,105,.24);
+  animation: division-orbit-spin 5s linear infinite reverse;
+}
+.division-loader-orbit img {
+  width: 57px;
+  height: 57px;
+  object-fit: contain;
+  animation: division-fox-float 1.5s ease-in-out infinite;
+  filter: drop-shadow(0 7px 10px rgba(8,126,105,.16));
+}
+.loader-orbit-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
   background: #087e69;
-  animation: division-loader-bars .8s ease-in-out infinite alternate;
+  box-shadow: 0 0 0 4px rgba(8,126,105,.1);
 }
-.division-loader-mark span:first-child { height: 15px; }
-.division-loader-mark span:last-child { height: 25px; animation-delay: .2s; }
-@keyframes division-loader-bars {
-  from { transform: scaleY(.55); opacity: .55; }
-  to { transform: scaleY(1); opacity: 1; }
+.loader-orbit-dot-one { top: 8px; left: 51px; }
+.loader-orbit-dot-two { right: 4px; bottom: 28px; width: 6px; height: 6px; }
+.loader-orbit-dot-three { left: 7px; bottom: 25px; width: 5px; height: 5px; }
+.division-loader-track {
+  display: block;
+  width: 148px;
+  height: 3px;
+  margin-top: 3px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(8,126,105,.13);
 }
-@keyframes division-loader-pulse {
-  0%,100% { transform: scale(1); }
-  50% { transform: scale(1.06); }
+.division-loader-track span {
+  display: block;
+  width: 42%;
+  height: 100%;
+  border-radius: inherit;
+  background: #087e69;
+  animation: division-loader-sweep 1.1s ease-in-out infinite;
+}
+@keyframes division-orbit-spin { to { transform: rotate(360deg); } }
+@keyframes division-fox-float {
+  0%,100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.035); }
+}
+@keyframes division-loader-sweep {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(360%); }
 }
 :root[data-theme="dark"] .division-page-loader {
   background: #10181e;
   color: #f2f7f8;
 }
 :root[data-theme="dark"] .division-loader-content small { color: #b8c7cc; }
-:root[data-theme="dark"] .division-loader-mark {
-  background: rgba(116,234,213,.1);
-  border-color: rgba(116,234,213,.25);
-}
-:root[data-theme="dark"] .division-loader-mark span { background: #74ead5; }
+:root[data-theme="dark"] .division-loader-orbit:before { border-top-color: #74ead5; border-right-color: #74ead5; }
+:root[data-theme="dark"] .division-loader-orbit:after { border-color: rgba(116,234,213,.24); }
+:root[data-theme="dark"] .loader-orbit-dot { background: #74ead5; box-shadow: 0 0 0 4px rgba(116,234,213,.1); }
+:root[data-theme="dark"] .division-loader-track { background: rgba(116,234,213,.14); }
+:root[data-theme="dark"] .division-loader-track span { background: #74ead5; }
 @media (prefers-reduced-motion: reduce) {
   .division-page-loader,
-  .division-loader-mark,
-  .division-loader-mark span { animation: none!important; transition: none!important; }
+  .division-loader-orbit:before,
+  .division-loader-orbit:after,
+  .division-loader-orbit img,
+  .division-loader-track span { animation: none!important; transition: none!important; }
 }
 
 
