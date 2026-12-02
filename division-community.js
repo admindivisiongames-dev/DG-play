@@ -33,6 +33,7 @@ function addRequestBackend() {
     finally { button.disabled=false; }
   }, true);
   loadMyRequests();
+  loadRequestBoard();
 }
 async function loadMyRequests() {
   const list=$('.division-request-list'); if(!list || !db) return;
@@ -43,6 +44,32 @@ async function loadMyRequests() {
     list.innerHTML=data?.length?'<h3>Your submitted requests</h3>'+data.map(r=>'<p><strong>'+esc(r.game_title)+'</strong><small>'+esc(r.status)+' · '+new Date(r.created_at).toLocaleDateString()+'</small></p>').join(''):'<p class="muted">You have not requested a game yet.</p>';
   } catch(error) { list.innerHTML='<p class="muted">'+esc(error.message)+'</p>'; }
 }
+
+async function loadRequestBoard() {
+  const modal=$('#divisionRequestPanel'); if(!modal||!db) return;
+  let board=$('#divisionRequestBoard',modal);
+  if(!board){board=document.createElement('section');board.id='divisionRequestBoard';board.className='division-request-board';board.innerHTML='<h3>Community requests</h3><p class="muted">Vote for games you want to see on Division.</p><div class="division-request-board-list">Loading…</div>';modal.append(board);}
+  const list=$('.division-request-board-list',board);
+  try {
+    const user=await sessionUser();
+    const [requests,votes]=await Promise.all([
+      db.from('game_request_board').select('id,game_title,reason,status,created_at,vote_count').order('vote_count',{ascending:false}).limit(30),
+      db.from('game_request_votes').select('request_id').eq('user_id',user.id)
+    ]);
+    if(requests.error) throw requests.error;if(votes.error) throw votes.error;
+    const mine=new Set((votes.data||[]).map(v=>v.request_id));
+    list.innerHTML=requests.data?.length?requests.data.map(r=>'<article class="division-request-vote"><div><strong>'+esc(r.game_title)+'</strong><small>'+esc(r.status)+' · '+Number(r.vote_count||0)+' votes</small><p>'+esc(r.reason||'')+'</p></div><button type="button" data-vote-request="'+r.id+'" data-voted="'+mine.has(r.id)+'">'+(mine.has(r.id)?'✓ Voted':'↑ Vote')+'</button></article>').join(''):'<p class="muted">No community requests yet. Be the first to suggest a game.</p>';
+    list.querySelectorAll('[data-vote-request]').forEach(button=>button.addEventListener('click',async()=>{
+      button.disabled=true;const id=button.dataset.voteRequest;
+      const result=button.dataset.voted==='true'
+        ? await db.from('game_request_votes').delete().eq('request_id',id).eq('user_id',user.id)
+        : await db.from('game_request_votes').insert({request_id:id,user_id:user.id});
+      if(result.error) notify(result.error.message); else await loadRequestBoard();
+      button.disabled=false;
+    }));
+  } catch(error) { list.innerHTML='<p class="muted">'+esc(error.message)+'</p>'; }
+}
+
 async function addPlayerStats() {
   if(document.body.dataset.page!=='profile' || !db || $('#divisionPlayerStats')) return;
   const anchor=$('.profile-content'); if(!anchor) return;
