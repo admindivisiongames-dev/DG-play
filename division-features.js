@@ -84,10 +84,6 @@ function addHomeFeatures() {
   }
 
   const quickActions = home.querySelector('.division-quick-actions');
-  const requestPanel = home.querySelector('.division-request-panel');
-  if (requestPanel) requestPanel.insertAdjacentElement('afterend', recentNode);
-  else if (quickActions) quickActions.insertAdjacentElement('afterend', recentNode);
-  else home.insertBefore(recentNode, home.firstChild);
 
   const quick = document.createElement('div');
   quick.className = 'division-quick-actions';
