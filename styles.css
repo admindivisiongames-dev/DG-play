@@ -17057,3 +17057,31 @@ body[data-page="explore"] .explore-all-grid>a.game-card.explore-card-image-only>
 .google-auth-btn svg{width:19px;height:19px;flex:0 0 19px}
 .auth-divider{display:flex;align-items:center;gap:12px;margin:17px 0;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.14em}
 .auth-divider:before,.auth-divider:after{content:"";height:1px;flex:1;background:var(--line)}
+
+
+/* Homepage category filters: keep every category in one neutral palette. */
+.home-discovery .category-row .chip,
+.home-discovery .category-row .chip.active,
+.home-discovery .category-row .chip:hover {
+  background: var(--panel, #fff)!important;
+  color: var(--text, #202522)!important;
+  border: 1px solid var(--line, #d8dfda)!important;
+  box-shadow: none!important;
+}
+.home-discovery .category-row .chip.active {
+  background: var(--panel2, #ecefec)!important;
+  font-weight: 800;
+}
+.home-discovery .category-row .chip:hover {
+  background: var(--panel2, #ecefec)!important;
+}
+:root[data-theme="dark"] .home-discovery .category-row .chip,
+:root[data-theme="dark"] .home-discovery .category-row .chip.active,
+:root[data-theme="dark"] .home-discovery .category-row .chip:hover {
+  background: #17232a!important;
+  color: #f2f7f8!important;
+  border-color: #34434a!important;
+}
+:root[data-theme="dark"] .home-discovery .category-row .chip.active {
+  background: #263740!important;
+}
