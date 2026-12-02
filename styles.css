@@ -17085,3 +17085,17 @@ body[data-page="explore"] .explore-all-grid>a.game-card.explore-card-image-only>
 :root[data-theme="dark"] .home-discovery .category-row .chip.active {
   background: #263740!important;
 }
+
+
+/* Homepage: remove the coloured panels behind game shelves.
+   Keep game artwork/cards untouched; sections sit directly on the page background. */
+body[data-page="home"] .home-discovery > .popular-games-section,
+body[data-page="home"] .home-discovery > .new-games-section,
+body[data-page="home"] .home-discovery > .play-together-section,
+body[data-page="home"] .home-discovery > .category-game-section,
+body[data-page="home"] .home-discovery > .category-band,
+body[data-page="home"] .home-discovery > [data-category-section] {
+  background: transparent!important;
+  border: 0!important;
+  box-shadow: none!important;
+}
