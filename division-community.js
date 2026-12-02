@@ -46,9 +46,9 @@ async function loadMyRequests() {
 }
 
 async function loadRequestBoard() {
-  const modal=$('#divisionRequestPanel'); if(!modal||!db) return;
-  let board=$('#divisionRequestBoard',modal);
-  if(!board){board=document.createElement('section');board.id='divisionRequestBoard';board.className='division-request-board';board.innerHTML='<h3>Community requests</h3><p class="muted">Vote for games you want to see on Division.</p><div class="division-request-board-list">Loading…</div>';modal.append(board);}
+  const root=$('#divisionRequestBoardRoot'); if(!root||!db) return;
+  let board=$('#divisionRequestBoard',root);
+  if(!board){board=document.createElement('section');board.id='divisionRequestBoard';board.className='division-request-board';board.innerHTML='<h2>Community requests</h2><p class="muted">Vote for games you want to see on Division.</p><div class="division-request-board-list">Loading…</div>';root.append(board);}
   const list=$('.division-request-board-list',board);
   try {
     const user=await sessionUser();
