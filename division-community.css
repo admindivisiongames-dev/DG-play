@@ -24,3 +24,11 @@
 .division-new-game-card small{color:var(--muted)}
 @media(max-width:800px){.division-new-games-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.division-admin-columns{grid-template-columns:1fr}}
 @media(max-width:560px){.division-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.division-feature-panel,.division-report-form{padding:16px}}
+
+.division-request-board{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.division-request-vote{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.division-request-vote strong,.division-request-vote small{display:block}
+.division-request-vote small{font-size:11px;color:var(--muted)}
+.division-request-vote p{margin:5px 0 0;color:var(--muted);font-size:12px}
+.division-request-vote button{flex:0 0 auto;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);cursor:pointer}
+.division-request-vote button[data-voted="true"]{border-color:var(--green);color:var(--green)}
