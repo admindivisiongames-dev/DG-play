@@ -73,7 +73,7 @@ const sidebarMarkup='<button class="division-sidebar-backdrop" type="button" ari
 const template=document.getElementById('home-template');
 if(!template)return '<div class="page"><div class="panel"><h1>Division</h1><p>Homepage template is missing.</p></div></div>';
 let markup=template.innerHTML;
-if(!recent.length)markup=markup.replace(/<section\\b(?=[^>]*\\bid=[\"']recently-played[\"'])[\\s\\S]*?<\\/section>/i,'');
+if(!recent.length)markup=markup.replace(/<section\b(?=[^>]*\bid=["']recently-played["'])[\s\S]*?<\/section>/i,'');
 const togetherMarkup=together.length?'<section class="game-rail-section play-together-section" id="play-together"><div class="section-head"><h2>Play Together</h2></div><div class="game-rail" id="playTogetherRail">'+gameCards(together,'category-card')+'</div></section>':'';
 const homeContent=markup
 .replace('<!-- RECENT_CARDS -->',recentMarkup)
