@@ -89,10 +89,11 @@ function addHomeFeatures() {
   quick.className = 'division-quick-actions';
   const uniqueCount = Array.isArray(stored.unique) ? stored.unique.length : 0;
   quick.innerHTML =
-    '<button class="division-quick-btn" id="divisionRandom" type="button">✦ Random Game</button>' +
-    '<button class="division-quick-btn" id="divisionRequestOpen" type="button">＋ Request a Game</button>' +
-    '<div class="division-xp-card"><span class="division-xp-label">XP</span>' +
-    '<strong id="divisionXP">0</strong></div>';
+    '<button class="division-quick-btn division-random-btn" id="divisionRandom" type="button">' +
+      '<span class="quick-btn-icon" aria-hidden="true">✦</span><span class="quick-btn-copy"><strong>Surprise me</strong><small>Pick a random game</small></span><span class="quick-btn-arrow" aria-hidden="true">↗</span></button>' +
+    '<button class="division-quick-btn division-request-btn" id="divisionRequestOpen" type="button">' +
+      '<span class="quick-btn-icon" aria-hidden="true">＋</span><span class="quick-btn-copy"><strong>Request a game</strong><small>Suggest what we add next</small></span><span class="quick-btn-arrow" aria-hidden="true">↗</span></button>' +
+    '<div class="division-xp-card"><span class="xp-emblem" aria-hidden="true">✧</span><span class="xp-copy"><span class="division-xp-label">PLAYER XP</span><strong id="divisionXP">0</strong></span><span class="xp-caption">Keep playing<br>to level up</span></div>';
   const xpClient = window.divisionSupabase;
   if (xpClient) xpClient.auth.getUser().then(({data}) => {
     const active = data && data.user;
@@ -139,8 +140,12 @@ function addHomeFeatures() {
     pickCard.className = 'game-card division-game-of-day-card';
     pickCard.removeAttribute('data-explore-id');
     dailySection.innerHTML =
-      '<div class="division-feature-copy"><span class="eyebrow">TODAY’S PICK</span><h2>Game of the Day</h2>' +
-      '<p>A fresh game to discover today. Come back tomorrow for another pick.</p></div>';
+      '<div class="division-feature-copy"><span class="eyebrow"><i aria-hidden="true">✦</i> THE DAILY DROP</span>' +
+      '<h2>Today\'s game.<br><em>Your next obsession.</em></h2>' +
+      '<p>One hand-picked discovery from the Division library. Give it a try.</p>' +
+      '<a class="division-pick-cta" href="' + escapeHTML(pickCard.href) + '">Play today\'s pick <span aria-hidden="true">→</span></a>' +
+      '<span class="division-pick-note">A new pick every day</span></div>' +
+      '<div class="division-pick-art-label">TODAY\'S PICK</div>';
     dailySection.append(pickCard);
     quick.insertAdjacentElement('afterend', dailySection);
   }
@@ -152,12 +157,18 @@ function addHomeFeatures() {
   const challenge = document.createElement('section');
   challenge.className = 'division-daily-challenge panel';
   challenge.innerHTML =
-    '<div><span class="eyebrow">DAILY MISSION</span><h2>Play 3 different games</h2>' +
-    '<p>Explore three different games today to complete your challenge.</p></div>' +
-    '<div class="division-challenge-progress"><strong>' + Math.min(dailyUnique.length, 3) +
-    '<span> / 3</span></strong><div class="division-challenge-track"><span style="width:' +
-    Math.min(dailyUnique.length, 3) / 3 * 100 + '%"></span></div><small>' +
-    (dailyUnique.length >= 3 ? 'Challenge completed today!' : 'Your progress resets tomorrow') +
+    '<div class="mission-copy"><span class="eyebrow"><i aria-hidden="true">◎</i> DAILY QUEST</span>' +
+    '<h2>Three games. One mission.</h2>' +
+    '<p>Play 3 different games today and complete your daily quest.</p>' +
+    '<span class="mission-reset"><span aria-hidden="true">◷</span> Resets every day</span></div>' +
+    '<div class="division-challenge-progress"><div class="mission-progress-top"><span>YOUR PROGRESS</span><strong>' +
+    Math.min(dailyUnique.length, 3) + '<small> / 3</small></strong></div>' +
+    '<div class="mission-steps">' +
+      [0,1,2].map(step => '<span class="mission-step' + (dailyUnique.length > step ? ' is-complete' : '') + '">' +
+        (dailyUnique.length > step ? '✓' : String(step + 1)) + '</span>').join('') +
+    '</div><div class="division-challenge-track"><span style="width:' +
+    Math.min(dailyUnique.length, 3) / 3 * 100 + '%"></span></div><small class="mission-status">' +
+    (dailyUnique.length >= 3 ? 'Quest completed — nice work!' : (3 - Math.min(dailyUnique.length,3)) + ' more different games to go') +
     '</small></div>';
   const challengeAnchor = home.querySelector('.division-request-panel');
   if (challengeAnchor) challengeAnchor.insertAdjacentElement('afterend', challenge);
