@@ -18145,3 +18145,50 @@ body[data-page="home"] .see-all-category .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
 }
+
+
+/* LOGIN PAGE — restore readable dark theme on small screens */
+html[data-theme="dark"] body[data-page="login"],
+html[data-theme="dark"] body[data-page="login"] #division-shell,
+html[data-theme="dark"] body[data-page="login"] #app,
+html[data-theme="dark"] body[data-page="login"] .auth-wrap,
+html[data-theme="dark"] body[data-page="login"] .auth-main {
+  background:#0c0d0d!important;
+  color:#f3f5f2!important;
+}
+html[data-theme="dark"] body[data-page="login"] .auth-wrap {
+  min-height:100vh;
+}
+html[data-theme="dark"] body[data-page="login"] .auth-box,
+html[data-theme="dark"] body[data-page="login"] .auth-box h2 {
+  color:#f3f5f2!important;
+}
+html[data-theme="dark"] body[data-page="login"] .auth-box .muted,
+html[data-theme="dark"] body[data-page="login"] .auth-box p,
+html[data-theme="dark"] body[data-page="login"] .auth-box label {
+  color:#aeb8b1!important;
+}
+html[data-theme="dark"] body[data-page="login"] .auth-box a {
+  color:#74e6cf;
+}
+html[data-theme="dark"] body[data-page="login"] .auth-box .field {
+  background:#151a18!important;
+  color:#f3f5f2!important;
+  border:1px solid #343d37!important;
+}
+html[data-theme="dark"] body[data-page="login"] .auth-box .field::placeholder {
+  color:#7f8b83!important;
+}
+html[data-theme="dark"] body[data-page="login"] .auth-box .btn.ghost {
+  background:#202724!important;
+  color:#f3f5f2!important;
+  border-color:#343d37!important;
+}
+html[data-theme="dark"] body[data-page="login"] .auth-box .btn.primary {
+  background:#74e6cf!important;
+  color:#09201b!important;
+  border-color:#74e6cf!important;
+}
+html[data-theme="dark"] body[data-page="login"] .auth-divider {
+  color:#829087;
+}
