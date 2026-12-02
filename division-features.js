@@ -60,15 +60,29 @@ function addHomeFeatures() {
   ])].slice(0, 12);
   const recent = recentIds
     .map(id => cards.find(link => idOf(link) === String(id))).filter(Boolean).slice(0, 8);
-  // Populate the single Recently Played section already in the homepage template.
-  const recentNode = home.querySelector('#recently-played') || document.createElement('section');
-  recentNode.className = 'game-rail-section recently-played-section';
-  recentNode.id = 'recently-played';
-  recentNode.innerHTML =
-    '<div class="section-head"><h2>Recently Played</h2></div>' +
-    (recent.length
-      ? '<div class="recently-played-grid">' + recent.map(link => { const card = link.cloneNode(true); card.className = 'game-card recent-card'; card.removeAttribute('data-explore-id'); return card.outerHTML; }).join('') + '</div>'
-      : '<div class="recent-empty"><p>Play a game and it’ll show up here.</p></div>');
+  // Recently Played exists only when at least one valid played game is available.
+  const recentNode = home.querySelector('#recently-played');
+  if (recent.length) {
+    const visibleRecentNode = recentNode || document.createElement('section');
+    visibleRecentNode.className = 'game-rail-section recently-played-section';
+    visibleRecentNode.id = 'recently-played';
+    visibleRecentNode.innerHTML =
+      '<div class="section-head"><h2>Recently Played</h2></div>' +
+      '<div class="recently-played-grid">' + recent.map(link => {
+        const card = link.cloneNode(true);
+        card.className = 'game-card recent-card';
+        card.removeAttribute('data-explore-id');
+        return card.outerHTML;
+      }).join('') + '</div>';
+    if (!recentNode) {
+      const requestPanelAnchor = home.querySelector('.division-request-panel');
+      if (requestPanelAnchor) requestPanelAnchor.insertAdjacentElement('afterend', visibleRecentNode);
+      else home.insertBefore(visibleRecentNode, home.firstChild);
+    }
+  } else {
+    recentNode?.remove();
+  }
+
   const quickActions = home.querySelector('.division-quick-actions');
   const requestPanel = home.querySelector('.division-request-panel');
   if (requestPanel) requestPanel.insertAdjacentElement('afterend', recentNode);
