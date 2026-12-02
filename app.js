@@ -56,14 +56,13 @@ const recent=recentIds.map(id=>games.find(g=>String(g.id)===String(id))).filter(
 const recentMarkup=recent.length?gameCards(recent,'recent-card'):'';
 const ranked=[...games].sort((a,b)=>homepageGameScore(b)-homepageGameScore(a)||new Date(b.created_at||0)-new Date(a.created_at||0));
 const forYou=[...games].sort((a,b)=>Number(b.recommended===true)-Number(a.recommended===true)||homepageGameScore(b)-homepageGameScore(a)).slice(0,10);
-const hot=games.filter(g=>g.popular===true||g.is_hot===true);
-const popular=[...(hot.length?hot:ranked)].sort((a,b)=>homepageGameScore(b)-homepageGameScore(a)||new Date(b.created_at||0)-new Date(a.created_at||0)).slice(0,1);
+const hot=games.filter(g=>g.popular===true||g.is_hot===true).sort((a,b)=>homepageGameScore(b)-homepageGameScore(a)||new Date(b.created_at||0)-new Date(a.created_at||0)).slice(0,12);
+const popular=[...ranked].sort((a,b)=>Number(b.play_count||0)-Number(a.play_count||0)||new Date(b.created_at||0)-new Date(a.created_at||0)).slice(0,1);
 const newest=games.slice(0,12);
 const actualCategories=[...new Set(games.map(g=>String(g.category||'').trim()).filter(Boolean))];
 const preferred=['Adventure','Skill Games','Action','IO Games','Puzzle','Platform','Driving','Racing','Sports','Simulation','Shooting','Fighting'];
 actualCategories.sort((a,b)=>{const ai=preferred.findIndex(x=>x.toLowerCase()===a.toLowerCase()),bi=preferred.findIndex(x=>x.toLowerCase()===b.toLowerCase());return (ai<0?999:ai)-(bi<0?999:bi)||a.localeCompare(b)});
-const curatedTop=ranked.filter(g=>g.popular===true||g.featured===true||g.recommended===true);
-const featuredGames=(curatedTop.length?curatedTop:ranked).slice(0,5);
+const featuredGames=ranked.filter(g=>g.featured===true).slice(0,5);
 const featuredMarkup=featuredGames.length?'<section class="division-featured-today"><div class="division-featured-heading"><h2>Top Picks</h2><a href="explore.html">Explore all <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div><div class="division-featured-mosaic">'+featuredGames.map((g,i)=>gameCards([g],'today-featured-card')).join('')+'</div></section>':'';
 const together=games.filter(g=>/multi|co.?op|together/i.test(String(g.category||''))||g.multiplayer===true||g.is_multiplayer===true).slice(0,12);
 const categoryMarkup=actualCategories.filter(cat=>!/multi|co.?op|together/i.test(cat)).map((cat,index)=>{const list=games.filter(g=>String(g.category||'').toLowerCase()===cat.toLowerCase());if(!list.length)return '';const title=cat.replace(/\b\w/g,c=>c.toUpperCase())+(/games?$/i.test(cat)?'':' Games');return '<section class="category-game-section category-band" data-category-section="'+esc(cat)+'"><div class="category-game-head"><h2>'+esc(title)+'</h2><a class="see-all-category" href="explore.html?category='+encodeURIComponent(cat)+'"><svg class="see-all-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3ZM5 5h6v2H7v10h10v-4h2v6H5V5Z" fill="currentColor"/></svg><span class="sr-only">See all</span></a></div><div class="game-rail category-game-rail" id="categoryRail'+index+'">'+gameCards(list.slice(0,14),'category-card')+'</div></section>'}).join('');
@@ -79,6 +78,7 @@ const homeContent=markup
 .replace('<!-- RECENT_CARDS -->',recentMarkup)
 .replace('<!-- FOR_YOU_CARDS -->',gameCards(forYou,'for-you-card'))
 .replace('<!-- POPULAR_CARDS -->',gameCards(popular,'popular-card'))
+.replace('<!-- HOT_CARDS -->',gameCards(hot,'hot-card'))
 .replace('<!-- NEW_CARDS -->',gameCards(newest,'new-release-card'))
 .replace('<!-- PLAY_TOGETHER_SECTION -->',togetherMarkup)
 .replace('<!-- CATEGORY_SECTIONS -->',categoryMarkup)
@@ -268,7 +268,7 @@ const counts={};data.forEach(row=>{counts[row.game_id]=(counts[row.game_id]||0)+
 games.forEach(g=>g.play_count=counts[g.id]||0);
 if(page==='home'){
  const topGrid=document.querySelector('.division-featured-mosaic');
- if(topGrid){const rankedNow=[...games].sort((a,b)=>homepageGameScore(b)-homepageGameScore(a)||new Date(b.created_at||0)-new Date(a.created_at||0));const picks=rankedNow.filter(g=>g.popular===true||g.featured===true||g.recommended===true);topGrid.innerHTML=(picks.length?picks:rankedNow).slice(0,5).map(g=>gameCards([g],'today-featured-card')).join('')}
+ if(topGrid){const rankedNow=[...games].sort((a,b)=>homepageGameScore(b)-homepageGameScore(a)||new Date(b.created_at||0)-new Date(a.created_at||0));const picks=rankedNow.filter(g=>g.featured===true);topGrid.innerHTML=picks.slice(0,5).map(g=>gameCards([g],'today-featured-card')).join('')}
 }
 }).catch(error=>console.info('Division play counts unavailable:',error?.message||error));
 return true;
