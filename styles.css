@@ -18034,3 +18034,75 @@ body[data-page="home"] .division-featured-mosaic > .today-featured-card:first-ch
     font-size: 20px;
   }
 }
+
+
+/* Compact horizontal game cards inspired by the reference */
+body[data-page="home"] .home-discovery .game-rail {
+  display: flex;
+  gap: 12px;
+  padding: 2px 1px 8px;
+  scrollbar-width: none;
+}
+body[data-page="home"] .home-discovery .game-rail::-webkit-scrollbar {
+  display: none;
+}
+body[data-page="home"] .home-discovery .game-rail .game-card {
+  position: relative;
+  display: block;
+  flex: 0 0 clamp(150px,19vw,220px) !important;
+  width: clamp(150px,19vw,220px) !important;
+  height: auto !important;
+  aspect-ratio: 1.72 / 1;
+  min-height: 0 !important;
+  overflow: hidden;
+  border: 0 !important;
+  border-radius: 9px !important;
+  background: #171717;
+  box-shadow: none !important;
+  scroll-snap-align: start;
+}
+body[data-page="home"] .home-discovery .game-rail .game-card .game-thumb {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  border: 0;
+  border-radius: inherit;
+  transform: none;
+}
+body[data-page="home"] .home-discovery .game-rail .game-card:hover .game-thumb {
+  transform: scale(1.035);
+}
+body[data-page="home"] .home-discovery .game-rail .game-card .game-name {
+  position: absolute;
+  inset: auto 0 0;
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 8px;
+  opacity: 0;
+  color: #fff;
+  background: linear-gradient(transparent,rgba(0,0,0,.8));
+  font-size: 12px;
+  text-align: left;
+  white-space: nowrap;
+}
+body[data-page="home"] .home-discovery .game-rail .game-card:hover .game-name,
+body[data-page="home"] .home-discovery .game-rail .game-card:focus-visible .game-name {
+  max-height: 38px;
+  padding: 22px 8px 8px;
+  opacity: 1;
+}
+@media (max-width: 600px) {
+  body[data-page="home"] .home-discovery .game-rail {
+    gap: 9px;
+  }
+  body[data-page="home"] .home-discovery .game-rail .game-card {
+    flex: 0 0 132px !important;
+    width: 132px !important;
+    aspect-ratio: 1.72 / 1;
+    border-radius: 8px !important;
+  }
+}
