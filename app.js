@@ -181,6 +181,32 @@ if(!template)return shell('<div class="page"><div class="panel"><h1>Admin templa
 const rows=games.map(g=>'<tr><td>'+esc(g.name)+'</td><td>'+esc(g.category)+'</td><td class="status">'+(g.published?'Published':'Draft')+'</td><td><button class="btn" data-edit="'+esc(g.id)+'">Edit</button> <button class="btn" data-toggle="'+esc(g.id)+'">'+(g.published?'Unpublish':'Publish')+'</button> <button class="btn" data-remove="'+esc(g.id)+'">Delete</button></td></tr>').join('');
 return shell(template.innerHTML.replace('<!-- ADMIN_GAME_ROWS -->',rows));
 }
+function setGameSeo(game){
+const title=String(game.title||game.name||'Game').trim()+' — Play on Division';
+const rawDescription=String(game.description||'Play '+(game.title||game.name||'this game')+' online on Division. Discover more free browser games.').replace(/\\s+/g,' ').trim();
+const description=rawDescription.length>160?rawDescription.slice(0,157).replace(/\\s+\\S*$/,'')+'…':rawDescription;
+const canonical=location.origin+location.pathname+'?game='+encodeURIComponent(game.id);
+const image=normalizeImageUrl(game.image_url)||'https://dg-play.vercel.app/assets/division-mint-background.jpg';
+document.title=title;
+const setMeta=(selector,attribute,key,value)=>{
+let node=document.head.querySelector(selector);
+if(!node){node=document.createElement('meta');node.setAttribute(attribute,key);document.head.appendChild(node)}
+node.setAttribute('content',value);
+};
+setMeta('meta[name="description"]','name','description',description);
+setMeta('meta[property="og:type"]','property','og:type','website');
+setMeta('meta[property="og:title"]','property','og:title',title);
+setMeta('meta[property="og:description"]','property','og:description',description);
+setMeta('meta[property="og:url"]','property','og:url',canonical);
+setMeta('meta[property="og:image"]','property','og:image',image);
+setMeta('meta[name="twitter:card"]','name','twitter:card','summary_large_image');
+setMeta('meta[name="twitter:title"]','name','twitter:title',title);
+setMeta('meta[name="twitter:description"]','name','twitter:description',description);
+setMeta('meta[name="twitter:image"]','name','twitter:image',image);
+let canonicalLink=document.head.querySelector('link[rel="canonical"]');
+if(!canonicalLink){canonicalLink=document.createElement('link');canonicalLink.rel='canonical';document.head.appendChild(canonicalLink)}
+canonicalLink.href=canonical;
+}
 function gamePage(){
 const id=new URLSearchParams(location.search).get('game');
 if(!id)return shell('<div class="page"><div class="panel"><h1 class="page-title">Game unavailable</h1><p class="muted">This game link is missing its game ID.</p><a class="btn primary" href="index.html">Browse games</a></div></div>');
@@ -188,6 +214,7 @@ if(gamesLoadState==='loading')return shell('<div class="page game-loading-page">
 if(gamesLoadState==='error')return shell('<div class="page"><div class="panel"><h1 class="page-title">We couldn’t load the game library</h1><p class="muted">Check your connection and try again. Your game has not been marked as missing.</p><a class="btn primary" href="game.html?game='+encodeURIComponent(id)+'">Try again</a> <a class="btn" href="index.html">Browse games</a></div></div>');
 const g=games.find(x=>String(x.id)===String(id));
 if(!g)return shell('<div class="page"><div class="panel"><h1 class="page-title">Game unavailable</h1><p class="muted">This game is unpublished or the link is invalid.</p><a class="btn primary" href="index.html">Browse games</a></div></div>');
+setGameSeo(g);
 let src='',sandbox='allow-scripts allow-forms allow-pointer-lock allow-presentation';
 try{const parsed=new URL(g.game_url||'',location.href);if(parsed.protocol==='https:'||parsed.origin===location.origin){src=parsed.href;if(parsed.origin!==location.origin)sandbox+=' allow-same-origin'}}catch{}
 const frame=src?'<iframe class="game-iframe" src="'+esc(src)+'" title="'+esc(g.name)+'" sandbox="'+sandbox+'" referrerpolicy="no-referrer" allow="fullscreen; gamepad"></iframe>':'<div class="game-unavailable"><div class="game-symbol">'+esc(g.symbol||'✦')+'</div><h2>'+esc(g.name)+'</h2><p>This game does not have a playable source yet.</p></div>';
