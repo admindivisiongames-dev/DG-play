@@ -3,110 +3,110 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#101010">
-  <meta name="description" content="Meet the student developer behind Division, a browser gaming platform built in Ghana.">
-  <meta property="og:title" content="Meet the Developer — Division">
-  <meta property="og:description" content="The story, learning journey and build process behind Division.">
-  <title>Meet the Developer — Division</title>
+  <meta name="theme-color" content="#080b0a">
+  <meta name="description" content="Gabriel Borquaye — student developer from Ghana, learning JavaScript and building digital products with AI-assisted development.">
+  <meta property="og:title" content="Gabriel Borquaye — Developer Portfolio">
+  <meta property="og:description" content="A student developer from Ghana. Exploring frontend development and building Division.">
+  <title>Gabriel Borquaye — Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-  <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="developer.css">
 </head>
-<body data-page="developer">
-  <div class="shell developer-shell">
-    <header class="developer-topbar">
-      <a class="developer-brand" href="index.html" aria-label="Division home"><span class="developer-brand-mark">D</span><span>DIVISION</span></a>
-      <nav aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a href="#story">My story</a>
-        <a href="#division-build">How I built Division</a>
-      </nav>
-      <a class="developer-back-link" href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to Division</a>
-    </header>
+<body class="gb-portfolio" data-page="developer">
+  <div class="gb-noise" aria-hidden="true"></div>
+  <header class="gb-nav">
+    <a class="gb-mark" href="index.html" aria-label="Division home">GB<span>.</span></a>
+    <nav aria-label="Portfolio navigation">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Projects</a><a href="#journey">My journey</a>
+    </nav>
+    <a class="gb-nav-cta" href="#contact">Let's talk <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+    <button class="gb-menu" type="button" aria-label="Open navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+  </header>
 
-    <main class="developer-page">
-      <section class="developer-hero">
-        <div class="developer-hero-copy">
-          <span class="developer-kicker"><span></span> THE PERSON BEHIND THE PROJECT</span>
-          <h1>Hi, I'm <em>Gabriel.</em><br>I build things for the web.</h1>
-          <p class="developer-lead">A student developer from Ghana, learning by building real projects. I'm interested in technology, web development and creating digital experiences people can enjoy.</p>
-          <div class="developer-hero-actions">
-            <a class="developer-primary-link" href="#division-build">Explore my work <i class="fa-solid fa-arrow-down"></i></a>
-            <a class="developer-secondary-link" href="index.html">Visit Division</a>
-          </div>
-          <div class="developer-quick-facts">
-            <div><strong>GH</strong><span>Based in Ghana</span></div>
-            <div><strong>Student</strong><span>Learning through projects</span></div>
-            <div><strong>Web</strong><span>My current focus</span></div>
-          </div>
+  <main>
+    <section class="gb-hero gb-wrap" id="top">
+      <div class="gb-hero-copy">
+        <p class="gb-eyebrow"><span class="gb-pulse"></span> STUDENT DEVELOPER <i></i> GHANA</p>
+        <h1>Turning ideas<br>into <span>digital</span><br><span class="gb-outline">experiences.</span></h1>
+        <p class="gb-intro">I'm <strong>Gabriel Borquaye</strong> — a student developer interested in technology, frontend development and creating products that people can use.</p>
+        <div class="gb-hero-actions"><a class="gb-button" href="#work">Explore my work <i class="fa-solid fa-arrow-down"></i></a><a class="gb-text-link" href="#about">A little about me <span>↗</span></a></div>
+        <div class="gb-hero-meta"><span><b>01</b> Based in Ghana</span><span><b>02</b> Learning JavaScript</span></div>
+      </div>
+      <div class="gb-visual-stage" data-tilt>
+        <div class="gb-orbit gb-orbit-one"></div><div class="gb-orbit gb-orbit-two"></div>
+        <div class="gb-glow"></div>
+        <div class="gb-portrait-card" data-tilt-card>
+          <div class="gb-card-top"><span>GABRIEL / 001</span><span class="gb-card-live"><i></i> AVAILABLE TO LEARN</span></div>
+          <img src="assets/developer-photo.webp" alt="Gabriel Borquaye" class="gb-portrait">
+          <div class="gb-card-bottom"><div><strong>Gabriel Borquaye</strong><small>Student Developer · Ghana</small></div><span class="gb-card-monogram">GB.</span></div>
         </div>
-        <div class="developer-portrait-wrap">
-          <div class="developer-portrait-frame">
-            <img src="assets/developer-photo.webp" alt="Gabriel, the developer behind Division" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
-            <div class="developer-photo-fallback" hidden><span>GB</span><small>Developer photo</small></div>
-          </div>
-          <div class="developer-photo-caption"><span class="developer-live-dot"></span> Building, learning, improving.</div>
-          <div class="developer-photo-index">01 / THE DEVELOPER</div>
-        </div>
-      </section>
+        <div class="gb-float-chip gb-chip-code"><i class="fa-solid fa-code"></i><span>FRONTEND</span></div>
+        <div class="gb-float-chip gb-chip-location"><i class="fa-solid fa-location-dot"></i><span>GHANA</span></div>
+        <div class="gb-float-cube" aria-hidden="true"><span></span></div>
+        <div class="gb-stage-label">CREATIVE MINDSET / BUILD IN PROGRESS</div>
+      </div>
+      <a class="gb-scroll-cue" href="#about"><span></span> SCROLL TO EXPLORE</a>
+    </section>
 
-      <section class="developer-section developer-story" id="story">
-        <div class="developer-section-label">01 — MY STORY</div>
-        <div class="developer-section-content">
-          <h2>Learning by <em>making.</em></h2>
-          <p>I'm a Ghanaian student with a strong interest in technology. I started learning web development because I wanted to understand how websites and digital products are made — and eventually create products of my own.</p>
-          <p>Instead of only watching tutorials, I try to apply what I learn to projects. Division is the biggest example of that approach: a real platform that gives me a reason to learn, solve problems and keep improving.</p>
-          <p>I'm still growing as a developer. I use AI tools as assistants during development, but my goal is to understand the code, make informed changes and become confident building independently.</p>
-        </div>
-      </section>
+    <section class="gb-section gb-wrap" id="about" data-reveal>
+      <div class="gb-section-index">01 / ABOUT ME</div>
+      <div class="gb-section-main gb-about-grid">
+        <div><p class="gb-overline">THE PERSON BEHIND THE CODE</p><h2>Curious by nature.<br><em>Builder by choice.</em></h2></div>
+        <div class="gb-body-copy"><p>I'm a Ghanaian student with a growing passion for technology. I started learning web development because I wanted to understand how websites and digital products are made — and how I could build my own.</p><p>I can build frontend interfaces with HTML and CSS, and I'm currently learning JavaScript to make those interfaces more interactive. I learn by experimenting, researching, asking questions and applying new ideas to real projects.</p><p>I'm not claiming to know everything. I'm documenting the journey, improving with every build and working towards becoming a capable independent developer.</p></div>
+      </div>
+    </section>
 
-      <section class="developer-section developer-skills">
-        <div class="developer-section-label">02 — WHAT I'M LEARNING</div>
-        <div class="developer-section-content">
-          <h2>My current <em>toolkit.</em></h2>
-          <p class="developer-section-intro">The technologies I use and practise while building my projects.</p>
-          <div class="developer-skill-grid">
-            <article><span>01</span><i class="fa-brands fa-html5"></i><h3>HTML</h3><p>Structuring pages, content and accessible interfaces.</p><small>Core foundation</small></article>
-            <article><span>02</span><i class="fa-brands fa-css3-alt"></i><h3>CSS</h3><p>Layouts, responsive design, themes and visual polish.</p><small>Core foundation</small></article>
-            <article><span>03</span><i class="fa-brands fa-js"></i><h3>JavaScript</h3><p>Learning the logic behind interactive features and web apps.</p><small>Growing skill</small></article>
-            <article><span>04</span><i class="fa-solid fa-database"></i><h3>Supabase</h3><p>Working with authentication, database tables and backend features.</p><small>Project experience</small></article>
-            <article><span>05</span><i class="fa-brands fa-github"></i><h3>GitHub</h3><p>Version control, commits and keeping project code organised.</p><small>Project workflow</small></article>
-            <article><span>06</span><i class="fa-solid fa-cloud-arrow-up"></i><h3>Vercel</h3><p>Deploying web projects and sharing preview versions.</p><small>Project workflow</small></article>
-          </div>
+    <section class="gb-section gb-wrap" id="skills" data-reveal>
+      <div class="gb-section-index">02 / SKILLS & TOOLS</div>
+      <div class="gb-section-main"><p class="gb-overline">MY CURRENT TOOLKIT</p><h2>What I'm working <em>with.</em></h2>
+        <div class="gb-skill-grid">
+          <article class="gb-skill-card" data-depth><span class="gb-skill-no">01</span><i class="fa-brands fa-html5"></i><h3>HTML</h3><p>Page structure, semantic markup and accessible content.</p><small>FRONTEND FOUNDATION</small></article>
+          <article class="gb-skill-card" data-depth><span class="gb-skill-no">02</span><i class="fa-brands fa-css3-alt"></i><h3>CSS</h3><p>Layouts, responsive interfaces, visual design and motion.</p><small>FRONTEND FOUNDATION</small></article>
+          <article class="gb-skill-card gb-learning-card" data-depth><span class="gb-skill-no">03</span><i class="fa-brands fa-js"></i><h3>JavaScript</h3><p>Currently learning programming logic, DOM interaction and events.</p><small><b></b> CURRENTLY LEARNING</small></article>
+          <article class="gb-skill-card" data-depth><span class="gb-skill-no">04</span><i class="fa-solid fa-database"></i><h3>Supabase</h3><p>Using a backend for authentication, data and app features.</p><small>PROJECT EXPERIENCE</small></article>
+          <article class="gb-skill-card" data-depth><span class="gb-skill-no">05</span><i class="fa-brands fa-github"></i><h3>GitHub</h3><p>Repositories, commits and tracking project changes.</p><small>DEVELOPMENT WORKFLOW</small></article>
+          <article class="gb-skill-card" data-depth><span class="gb-skill-no">06</span><i class="fa-solid fa-cloud-arrow-up"></i><h3>Vercel</h3><p>Deploying projects and creating preview environments.</p><small>DEVELOPMENT WORKFLOW</small></article>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="developer-section developer-featured-work" id="division-build">
-        <div class="developer-section-label">03 — FEATURED PROJECT</div>
-        <div class="developer-section-content">
-          <div class="developer-project-heading"><div><span class="developer-project-tag">MY MAIN PROJECT</span><h2>Meet <em>Division.</em></h2></div><a href="index.html" class="developer-project-open">Open the platform <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
-          <p>Division is a browser-game discovery platform. The idea is to bring different games and genres together in one place, so visitors can browse, discover and play directly on the web.</p>
-          <div class="developer-project-preview">
-            <div class="developer-project-preview-top"><span></span><span></span><span></span><small>DG-PLAY / DIVISION</small></div>
-            <div class="developer-project-preview-body"><div class="developer-preview-sidebar"><b>D</b><i></i><i></i><i></i><i></i></div><div class="developer-preview-main"><small>DISCOVER SOMETHING TO PLAY</small><strong>Play beyond<br>the ordinary.</strong><div class="developer-preview-cards"><span></span><span></span><span></span></div></div></div>
-          </div>
-          <h3 class="developer-subheading">How I built it</h3>
-          <div class="developer-build-steps">
-            <article><b>01</b><div><h4>Started with the idea</h4><p>I planned a place where players could discover games by category, search for titles and open games without needing a complicated setup.</p></div></article>
-            <article><b>02</b><div><h4>Built the frontend</h4><p>Division uses HTML for page structure, CSS for the interface and responsive layouts, and vanilla JavaScript for navigation, rendering and interactive behaviour.</p></div></article>
-            <article><b>03</b><div><h4>Connected the backend</h4><p>Supabase supports features such as user accounts, profiles, game data, favourites, likes, play history and other platform data.</p></div></article>
-            <article><b>04</b><div><h4>Used GitHub and Vercel</h4><p>GitHub stores the project code and tracks changes. Vercel deploys the website and creates preview links so updates can be checked before release.</p></div></article>
-            <article><b>05</b><div><h4>Keep improving it</h4><p>I test features, fix bugs, improve the design and add new ideas as I learn. Division is an ongoing project, not a finished product.</p></div></article>
-          </div>
-          <p class="developer-ai-note"><i class="fa-solid fa-lightbulb"></i> I use AI tools as development assistants for ideas, debugging and code support. I’m learning how each part works so I can maintain and improve the platform myself.</p>
-        </div>
-      </section>
+    <section class="gb-section gb-wrap" id="work" data-reveal>
+      <div class="gb-section-index">03 / SELECTED WORK</div>
+      <div class="gb-section-main"><p class="gb-overline">A PROJECT I'M PROUD OF</p><div class="gb-project-heading"><h2>Meet <em>Division.</em></h2><a href="index.html" class="gb-project-link">VISIT LIVE PROJECT <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+        <p class="gb-body-copy gb-project-description">Division is a browser gaming platform built to help people discover and play games in one place. It's my main learning project — a real product that challenges me to plan features, build interfaces, connect a backend and solve problems.</p>
+        <a href="index.html" class="gb-project-showcase" data-tilt>
+          <div class="gb-showcase-top"><span><i></i><i></i><i></i></span><small>DG-PLAY / DIVISION</small><b>01 — FEATURED PROJECT</b></div>
+          <div class="gb-showcase-screen"><div class="gb-showcase-side"><strong>D.</strong><span></span><span></span><span></span><span></span></div><div class="gb-showcase-content"><small>DISCOVER YOUR NEXT GAME</small><h3>Play beyond<br>the ordinary.</h3><div class="gb-game-tiles"><span></span><span></span><span></span></div></div></div>
+          <div class="gb-showcase-caption"><strong>Division — Browser Gaming Platform</strong><span>HTML · CSS · JavaScript · Supabase</span></div>
+        </a>
+      </div>
+    </section>
 
-      <section class="developer-section developer-next">
-        <div class="developer-section-label">04 — WHAT'S NEXT</div>
-        <div class="developer-section-content">
-          <h2>This is only <em>the beginning.</em></h2>
-          <p>I want to keep improving my programming skills, build useful products and eventually create original games and digital experiences. Each project is another opportunity to learn something new.</p>
-          <div class="developer-next-links"><a href="index.html">Explore Division <i class="fa-solid fa-arrow-right"></i></a><span>Made with curiosity in Ghana.</span></div>
+    <section class="gb-section gb-wrap" id="journey" data-reveal>
+      <div class="gb-section-index">04 / HOW I BUILT IT</div>
+      <div class="gb-section-main"><p class="gb-overline">MY DEVELOPMENT PROCESS</p><h2>Built with curiosity.<br><em>Powered by learning.</em></h2>
+        <p class="gb-body-copy gb-journey-intro">I built Division with AI assistance. I bring the product idea, direction and decisions, while using AI to help with implementation, debugging and exploring solutions. I'm learning the code behind the features so I can maintain and build more independently.</p>
+        <div class="gb-timeline">
+          <article><span>01</span><div><h3>The idea</h3><p>I planned a place where people could browse browser games, explore categories and discover something new to play.</p></div><small>PRODUCT DIRECTION</small></article>
+          <article><span>02</span><div><h3>Frontend development</h3><p>The site uses HTML for structure, CSS for the visual system and responsive layouts, and JavaScript for interface behaviour.</p></div><small>HTML / CSS / JS</small></article>
+          <article><span>03</span><div><h3>Backend features</h3><p>Supabase supports the app's data and account features, including authentication, profiles and game-related information.</p></div><small>SUPABASE</small></article>
+          <article><span>04</span><div><h3>Version control & deployment</h3><p>GitHub tracks the source code and changes. Vercel deploys the project and provides preview links for testing updates.</p></div><small>GITHUB / VERCEL</small></article>
+          <article><span>05</span><div><h3>Testing and improvement</h3><p>I review changes, test features, report bugs and keep refining the experience as I learn more.</p></div><small>ITERATION</small></article>
         </div>
-      </section>
-    </main>
-    <footer class="developer-footer"><span>© 2026 Division</span><span>A project by Gabriel Borquaye</span><a href="index.html">Back to the arcade ↑</a></footer>
-  </div>
+        <div class="gb-ai-disclosure"><i class="fa-solid fa-wand-magic-sparkles"></i><p><strong>Transparency matters.</strong> Division was developed with AI assistance. I don't claim every line of code was written by me. I'm actively learning how the frontend, JavaScript and backend fit together, and I take part in guiding, reviewing and testing the work.</p></div>
+      </div>
+    </section>
+
+    <section class="gb-section gb-wrap gb-future" data-reveal>
+      <div class="gb-section-index">05 / WHAT'S NEXT</div>
+      <div class="gb-section-main"><p class="gb-overline">THE JOURNEY CONTINUES</p><h2>Still learning.<br><em>Just getting started.</em></h2><p class="gb-body-copy">My next goal is to grow stronger in JavaScript, understand the projects I build more deeply and create original digital products. This portfolio is a snapshot of where I am today — not where I plan to stop.</p><a class="gb-button" href="index.html">Explore Division <i class="fa-solid fa-arrow-right"></i></a></div>
+    </section>
+
+    <section class="gb-contact gb-wrap" id="contact" data-reveal><p class="gb-overline">HAVE A PROJECT OR AN IDEA?</p><h2>Let's make<br><em>something useful.</em></h2><a href="index.html" class="gb-contact-link">Find me through Division <i class="fa-solid fa-arrow-up-right-from-square"></i></a></section>
+  </main>
+  <footer class="gb-footer gb-wrap"><a class="gb-mark" href="#top">GB<span>.</span></a><span>© 2026 Gabriel Borquaye · Student Developer, Ghana</span><a href="index.html">Back to Division ↑</a></footer>
+  <script src="developer.js"></script>
 </body>
 </html>
