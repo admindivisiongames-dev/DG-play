@@ -443,8 +443,9 @@ function showDivisionLoader() {
     loader.setAttribute('aria-live', 'polite');
     loader.innerHTML =
       '<div class="division-loader-content">' +
-      '<span class="division-loader-mark" aria-hidden="true"><span></span><span></span></span>' +
-      '<strong>DIVISION</strong><small>Getting things ready…</small>' +
+      '<div class="division-loader-orbit" aria-hidden="true"><span class="loader-orbit-dot loader-orbit-dot-one"></span><span class="loader-orbit-dot loader-orbit-dot-two"></span><span class="loader-orbit-dot loader-orbit-dot-three"></span><img src="assets/division-fox-logo.png" alt=""></div>' +
+      '<strong>DIVISION</strong><small>THE ARCADE IS WAKING UP</small>' +
+      '<span class="division-loader-track" aria-hidden="true"><span></span></span>' +
       '</div>';
     document.body.append(loader);
   }
