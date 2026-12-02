@@ -17112,3 +17112,12 @@ html[data-theme="dark"] body[data-page="home"] .home-discovery > [data-category-
   border: 0!important;
   box-shadow: none!important;
 }
+
+
+/* Dark-mode homepage category headings: ensure titles have clear contrast. */
+html[data-theme="dark"] body[data-page="home"] .home-discovery > [data-category-section] .category-game-head h2,
+html[data-theme="dark"] body[data-page="home"] .home-discovery > .category-game-section .category-game-head h2,
+html[data-theme="dark"] body[data-page="home"] .home-discovery > .category-band .section-head h2,
+html[data-theme="dark"] body[data-page="home"] .home-discovery > .category-band h2 {
+  color: #ffffff!important;
+}
