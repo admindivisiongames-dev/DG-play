@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#101010">
   <title>Player Profile — Division</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="division-community.css">
 </head>
 <body data-page="profile">
   <!-- EDITABLE PROFILE PAGE: structure and labels are HTML; JS fills account data and game cards. -->
@@ -23,6 +23,8 @@
           <div class="profile-country-row"><!-- PROFILE_COUNTRY --></div>
         </div>
         <div class="stats profile-stats">
+          <div class="stat"><strong><!-- PROFILE_FAV_COUNT --></strong><span>Favourites</span></div>
+          <div class="stat"><strong><!-- PROFILE_LIKE_COUNT --></strong><span>Liked games</span></div>
           <div class="stat"><strong><!-- PROFILE_HISTORY_COUNT --></strong><span>Played</span></div>
         </div>
         <button class="btn" id="profileLogout">Sign Out</button>
@@ -31,10 +33,14 @@
       <div class="profile-content">
         <main>
           <nav class="profile-tabs">
-            <button class="chip active" data-profile-tab="history">Recently Played</button>
+            <button class="chip active" data-profile-tab="favs">Favourite Games</button>
+            <button class="chip" data-profile-tab="likes">Liked Games</button>
+            <button class="chip" data-profile-tab="history">Recently Played</button>
             <a class="chip" href="settings.html">Account Settings</a>
           </nav>
-          <section class="profile-tab-panel" id="profile-history"><div class="section-head"><h2>Recently Played</h2></div><div class="game-grid"><!-- PROFILE_HISTORY_CARDS --></div></section>
+          <section class="profile-tab-panel" id="profile-favs"><div class="section-head"><h2>Favourite Games</h2><a class="muted" href="index.html#popular">Browse More</a></div><div class="game-grid"><!-- PROFILE_FAV_CARDS --></div></section>
+          <section class="profile-tab-panel hidden" id="profile-likes"><div class="section-head"><h2>Liked Games</h2></div><div class="game-grid"><!-- PROFILE_LIKE_CARDS --></div></section>
+          <section class="profile-tab-panel hidden" id="profile-history"><div class="section-head"><h2>Recently Played</h2></div><div class="game-grid"><!-- PROFILE_HISTORY_CARDS --></div></section>
         </main>
         <aside class="panel profile-settings-card">
           <h2>Account Settings</h2><p class="muted">Manage your profile and privacy.</p>
