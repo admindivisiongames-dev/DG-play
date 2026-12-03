@@ -64,6 +64,7 @@ function mountPage(markup) {
     }
   }
 
+  if(currentUser&&!authPage){const actions=head?.querySelector('.actions');if(actions&&!actions.querySelector('#divisionNotifications')){const account=actions.querySelector('.account-pill')||actions.querySelector('a[href="signup.html"]')||actions.querySelector('a[href="login.html"]');const notificationMarkup='<div class="division-notification-wrap"><button class="btn ghost icon-link header-icon-link division-notification-bell" id="divisionNotifications" type="button" aria-label="Notifications" title="Notifications"><i class="fa-solid fa-bell" aria-hidden="true"></i><span id="divisionNotificationCount" hidden></span></button><div class="division-notification-panel" id="divisionNotificationPanel" hidden><div class="division-notification-head"><strong>Notifications</strong><button type="button" id="divisionMarkAllRead">Mark all read</button></div><div id="divisionNotificationList"><p class="muted">Loading…</p></div></div></div>';if(account)account.insertAdjacentHTML('beforebegin',notificationMarkup);else actions.insertAdjacentHTML('beforeend',notificationMarkup)}}
   if (foot) foot.innerHTML = authPage ? '' : footer();
   if (wrapper) wrapper.classList.toggle('auth-shell', authPage);
 }
@@ -426,7 +427,7 @@ document.querySelectorAll('.home-discovery>[data-category-section],.home-discove
 const explore=$('#popular');if(explore)explore.hidden=false;
 
 }
-function bind(){
+function bind(){setupDivisionNotifications();if(page==='admin')setupAdminBroadcast();
 const panic=$('#panicKey');if(panic)panic.onclick=()=>{try{panicGo()}catch{openPanicSetup(true)}};
 const top=$('#topSearch'),clearTop=$('#clearTopSearch');
 const initialSearch=new URLSearchParams(location.search).get('search')||'';
