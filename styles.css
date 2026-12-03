@@ -18524,3 +18524,87 @@ body[data-page="home"] .home-discovery .hot-games-rail .hot-card .game-thumb {
   pointer-events: none;
   box-shadow: 0 2px 8px rgba(0,0,0,.22);
 }
+ 
+/* Tablet landscape: prevent the desktop two-column discovery layout from squeezing game cards. */
+@media (min-width: 901px) and (max-width: 1200px) {
+  body[data-page="home"] #division-shell {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  body[data-page="home"] .division-sidebar {
+    width: 188px !important;
+    left: 16px !important;
+    padding: 14px 10px 10px !important;
+  }
+
+  body[data-page="home"] .division-home-main {
+    margin-left: 210px !important;
+    width: calc(100% - 210px) !important;
+  }
+
+  body[data-page="home"].division-sidebar-collapsed .division-home-main {
+    margin-left: 88px !important;
+    width: calc(100% - 88px) !important;
+  }
+
+  body[data-page="home"] .home-discovery {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 24px !important;
+    width: 100% !important;
+  }
+
+  body[data-page="home"] .home-discovery > *,
+  body[data-page="home"] .home-discovery > .for-you-section,
+  body[data-page="home"] .home-discovery > .popular-games-section {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+
+  body[data-page="home"] .division-featured-mosaic {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: 190px 150px !important;
+    gap: 10px !important;
+  }
+
+  body[data-page="home"] .division-featured-mosaic > .today-featured-card:first-child {
+    grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
+  }
+
+  body[data-page="home"] .division-featured-mosaic > .today-featured-card:not(:first-child) {
+    grid-row: 2 !important;
+  }
+
+  body[data-page="home"] .home-discovery .popular-games-section .popular-card {
+    aspect-ratio: 16 / 7 !important;
+    max-height: 300px !important;
+  }
+
+  body[data-page="home"] .home-discovery .for-you-grid .for-you-card,
+  body[data-page="home"] .home-discovery .for-you-grid .for-you-card.for-you-most-played {
+    flex-basis: 148px !important;
+    width: 148px !important;
+    height: 148px !important;
+  }
+
+  #division-header .topbar {
+    gap: 10px !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  #division-header .header-search {
+    max-width: none !important;
+    flex-basis: 220px !important;
+  }
+
+  #division-header .topbar .actions {
+    gap: 6px !important;
+  }
+}
