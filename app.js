@@ -44,8 +44,9 @@ const mostPlayed=ranked.length&&Number(ranked[0].play_count||0)>0?String(ranked[
 return list.map(g=>{
 const big=(variant==='explore-card'||variant==='for-you-card')&&mostPlayed&&String(g.id)===mostPlayed;
 const image=normalizeImageUrl(g.image_url);
+const hotTag=g.is_hot===true?'<span class="game-hot-tag" aria-label="Hot game">HOT</span>':'';
 const media=image?'<img class="game-thumb" src="'+esc(image)+'" alt="'+esc(g.name)+'" width="320" height="180" loading="lazy" decoding="async" fetchpriority="low" onerror="this.classList.add(&quot;image-missing&quot;);this.removeAttribute(&quot;src&quot;)">':'<span class="game-thumb game-thumb-placeholder" aria-label="'+esc(g.name)+' cover image not added yet"><span>'+esc(String(g.name||'IO').slice(0,2).toUpperCase())+'</span></span>';
-if(variant==='explore-card')return '<a class="game-card explore-card-image-only" data-explore-id="'+esc(g.id)+'" href="game.html?game='+encodeURIComponent(g.id)+'" aria-label="Play '+esc(g.name)+'">'+media+'</a>';return '<a class="game-card '+esc(variant)+(big?' explore-most-played'+(variant==='for-you-card'?' for-you-most-played':''):'')+'" data-explore-id="'+esc(g.id)+'" href="game.html?game='+encodeURIComponent(g.id)+'" aria-label="Play '+esc(g.name)+'">'+media+'<span class="game-card-copy"><span class="game-name">'+esc(g.name)+'</span></span></a>';
+if(variant==='explore-card')return '<a class="game-card explore-card-image-only" data-explore-id="'+esc(g.id)+'" href="game.html?game='+encodeURIComponent(g.id)+'" aria-label="Play '+esc(g.name)+'">'+media+hotTag+'</a>';return '<a class="game-card '+esc(variant)+(big?' explore-most-played'+(variant==='for-you-card'?' for-you-most-played':''):'')+'" data-explore-id="'+esc(g.id)+'" href="game.html?game='+encodeURIComponent(g.id)+'" aria-label="Play '+esc(g.name)+'">'+media+hotTag+'<span class="game-card-copy"><span class="game-name">'+esc(g.name)+'</span></span></a>';
 }).join('');
 }
 function homepageGameScore(g){return Number(g.play_count||0)*100+(g.is_hot===true?40:0)+(g.popular===true?30:0)+(g.featured===true?25:0)+(g.recommended===true?12:0)}
