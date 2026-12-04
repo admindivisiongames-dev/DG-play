@@ -19721,3 +19721,152 @@ body[data-page="explore"] .explore-all-grid > a.game-card.explore-card-image-onl
   #division-header .header-action-label,
   #division-header .account-name { display:none !important; }
 }
+
+
+
+/* AUTH PAGES — responsive login and account creation */
+body[data-page="login"] #division-shell,
+body[data-page="signup"] #division-shell {
+  width:100% !important;
+  max-width:none !important;
+  min-height:100vh;
+  margin:0 !important;
+  padding:0 !important;
+}
+body[data-page="login"] #app,
+body[data-page="signup"] #app {
+  width:100%;
+  min-width:0;
+}
+body[data-page="login"] .auth-wrap,
+body[data-page="signup"] .auth-wrap {
+  width:100%;
+  min-height:100vh;
+  min-height:100svh;
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  overflow:hidden;
+}
+body[data-page="login"] .auth-side,
+body[data-page="signup"] .auth-side {
+  min-width:0;
+  padding:clamp(28px,5vw,76px);
+  overflow:hidden;
+}
+body[data-page="login"] .auth-main,
+body[data-page="signup"] .auth-main {
+  min-width:0;
+  width:100%;
+  padding:clamp(24px,5vw,72px);
+}
+body[data-page="login"] .auth-box,
+body[data-page="signup"] .auth-box {
+  width:min(100%,460px);
+  min-width:0;
+  margin-inline:auto;
+}
+body[data-page="login"] .auth-box h2,
+body[data-page="signup"] .auth-box h2 {
+  font-size:clamp(26px,3vw,34px);
+  line-height:1.15;
+  overflow-wrap:anywhere;
+}
+body[data-page="login"] .google-auth-btn,
+body[data-page="signup"] .google-auth-btn {
+  width:100%;
+  min-width:0;
+  white-space:normal;
+}
+body[data-page="login"] .google-auth-btn svg,
+body[data-page="signup"] .google-auth-btn svg {
+  width:20px;
+  height:20px;
+  flex:0 0 20px;
+}
+body[data-page="login"] .form-stack,
+body[data-page="signup"] .form-stack {
+  width:100%;
+  min-width:0;
+}
+body[data-page="login"] .form-stack label,
+body[data-page="signup"] .form-stack label {
+  min-width:0;
+}
+body[data-page="login"] .form-stack .field,
+body[data-page="signup"] .form-stack .field {
+  width:100%;
+  min-width:0;
+  min-height:48px;
+}
+body[data-page="login"] .auth-box > p,
+body[data-page="signup"] .auth-box > p {
+  line-height:1.55;
+  overflow-wrap:anywhere;
+}
+@media(max-width:900px) {
+  body[data-page="login"] .auth-wrap,
+  body[data-page="signup"] .auth-wrap {
+    display:flex;
+    justify-content:center;
+    align-items:stretch;
+    padding:clamp(18px,5vw,48px);
+    background:var(--bg);
+  }
+  body[data-page="login"] .auth-side,
+  body[data-page="signup"] .auth-side {
+    display:none !important;
+  }
+  body[data-page="login"] .auth-main,
+  body[data-page="signup"] .auth-main {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:clamp(12px,3vw,28px);
+  }
+}
+@media(max-width:560px) {
+  body[data-page="login"] .auth-wrap,
+  body[data-page="signup"] .auth-wrap {
+    padding:12px;
+  }
+  body[data-page="login"] .auth-main,
+  body[data-page="signup"] .auth-main {
+    padding:12px 6px;
+    align-items:flex-start;
+  }
+  body[data-page="login"] .auth-box,
+  body[data-page="signup"] .auth-box {
+    padding:8px 2px 22px;
+  }
+  body[data-page="login"] .auth-box h2,
+  body[data-page="signup"] .auth-box h2 {
+    margin-top:22px !important;
+    font-size:27px;
+  }
+  body[data-page="login"] .form-stack,
+  body[data-page="signup"] .form-stack {
+    gap:13px;
+    margin:20px 0;
+  }
+  body[data-page="login"] .form-stack .btn,
+  body[data-page="signup"] .form-stack .btn {
+    min-height:48px;
+  }
+}
+@media(max-width:360px) {
+  body[data-page="login"] .auth-wrap,
+  body[data-page="signup"] .auth-wrap {
+    padding:8px;
+  }
+  body[data-page="login"] .auth-main,
+  body[data-page="signup"] .auth-main {
+    padding:8px 4px;
+  }
+  body[data-page="login"] .auth-box h2,
+  body[data-page="signup"] .auth-box h2 {
+    font-size:24px;
+  }
+  body[data-page="login"] .auth-box > p,
+  body[data-page="signup"] .auth-box > p {
+    font-size:13px;
+  }
+}
