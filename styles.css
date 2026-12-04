@@ -19116,3 +19116,325 @@ body[data-page="game"] .game-discovery-rail .game-name {
     min-width: 0;
   }
 }
+
+
+/* ==========================================================
+   DIVISION RESPONSIVE SYSTEM — final cross-device layout pass
+   Keeps existing components and interactions; only adjusts layout.
+   ========================================================== */
+html { width:100%; max-width:100%; overflow-x:clip; }
+body { width:100%; min-width:320px; max-width:100%; overflow-x:clip; }
+#division-shell, #app, #app > *, #division-footer,
+.shell, .page, .game-shell, .game-player-card, .game-lower-layout,
+.explore-page, .profile-page, .settings-layout, .admin-layout {
+  min-width:0;
+  max-width:100%;
+}
+img, video, iframe, canvas, svg { max-width:100%; }
+button, input, textarea, select { max-width:100%; }
+p, h1, h2, h3, a, span, small, strong { overflow-wrap:anywhere; }
+
+/* Wide desktops */
+@media (min-width:1600px) {
+  #division-shell { max-width:1720px; margin-inline:auto; }
+  body[data-page="home"] .division-home-layout {
+    grid-template-columns:250px minmax(0,1fr) !important;
+    gap:30px !important;
+  }
+  body[data-page="home"] .division-home-main {
+    margin:0 !important; width:100% !important;
+  }
+}
+
+/* Laptops: use one predictable sidebar + content grid.
+   Earlier fixed margins caused the content to be offset twice. */
+@media (min-width:901px) and (max-width:1599px) {
+  #division-shell {
+    width:100% !important;
+    max-width:100% !important;
+    padding-left:clamp(16px,2vw,30px) !important;
+    padding-right:clamp(16px,2vw,30px) !important;
+  }
+  body[data-page="home"] .division-home-layout {
+    display:grid !important;
+    grid-template-columns:clamp(176px,18vw,224px) minmax(0,1fr) !important;
+    align-items:start !important;
+    gap:clamp(14px,1.8vw,26px) !important;
+    width:100% !important;
+  }
+  body[data-page="home"] .division-sidebar {
+    position:sticky !important;
+    left:auto !important;
+    top:92px !important;
+    width:100% !important;
+    min-width:0 !important;
+    max-height:calc(100vh - 108px) !important;
+    min-height:calc(100vh - 128px) !important;
+  }
+  body[data-page="home"] .division-home-main,
+  body[data-page="home"].division-sidebar-collapsed .division-home-main {
+    position:relative !important;
+    margin:0 !important;
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+  }
+  body[data-page="home"].division-sidebar-collapsed .division-home-layout {
+    grid-template-columns:76px minmax(0,1fr) !important;
+  }
+  body[data-page="home"] .home-discovery {
+    width:100% !important;
+    max-width:100% !important;
+    min-width:0 !important;
+  }
+  body[data-page="home"] .home-discovery > * {
+    min-width:0 !important;
+    max-width:100% !important;
+  }
+  #division-header .topbar {
+    width:100% !important;
+    max-width:100% !important;
+    gap:clamp(8px,1.1vw,16px) !important;
+    padding-inline:clamp(14px,2vw,28px) !important;
+  }
+  #division-header .brand { flex-shrink:0 !important; }
+  #division-header .header-search {
+    flex:1 1 220px !important;
+    min-width:110px !important;
+    max-width:560px !important;
+  }
+  #division-header .topbar .actions { flex-shrink:0 !important; }
+}
+
+/* Laptop / small desktop cards and bento layout */
+@media (min-width:901px) and (max-width:1200px) {
+  body[data-page="home"] .division-featured-mosaic {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    grid-template-rows:clamp(170px,19vw,220px) clamp(125px,14vw,165px) !important;
+    gap:10px !important;
+  }
+  body[data-page="home"] .division-featured-mosaic > .today-featured-card:first-child {
+    grid-column:1 / -1 !important;
+    grid-row:1 !important;
+  }
+  body[data-page="home"] .division-featured-mosaic > .today-featured-card:not(:first-child) {
+    grid-row:2 !important;
+  }
+  body[data-page="home"] .division-discovery-shortcuts {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+  .explore-page {
+    width:calc(100% - 40px) !important;
+    padding-top:26px !important;
+  }
+}
+
+/* All tablet and phone widths: sidebar becomes the existing drawer */
+@media (max-width:900px) {
+  #division-shell {
+    width:100% !important;
+    max-width:100% !important;
+    padding-left:14px !important;
+    padding-right:14px !important;
+  }
+  body[data-page="home"] .division-home-layout {
+    display:block !important;
+    width:100% !important;
+  }
+  body[data-page="home"] .division-home-main,
+  body[data-page="home"].division-sidebar-collapsed .division-home-main {
+    display:block !important;
+    width:100% !important;
+    max-width:100% !important;
+    margin:0 !important;
+  }
+  body[data-page="home"] .division-sidebar {
+    position:fixed !important;
+    top:0 !important;
+    bottom:0 !important;
+    left:0 !important;
+    width:min(300px,88vw) !important;
+    height:100vh !important;
+    height:100dvh !important;
+    max-height:100vh !important;
+    max-height:100dvh !important;
+    min-height:0 !important;
+    z-index:10002 !important;
+  }
+  body[data-page="home"] .home-discovery,
+  body[data-page="home"] .home-discovery > * {
+    min-width:0 !important;
+    max-width:100% !important;
+  }
+  .game-lower-layout,
+  .settings-layout,
+  .admin-layout {
+    grid-template-columns:minmax(0,1fr) !important;
+  }
+  .game-player-card, .game-frame { min-width:0 !important; }
+  .game-frame iframe {
+    display:block;
+    width:100% !important;
+    max-width:100% !important;
+  }
+  .division-admin-columns { grid-template-columns:minmax(0,1fr) !important; }
+  .division-new-games-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .explore-page {
+    width:100% !important;
+    padding:24px 0 54px !important;
+  }
+  .explore-page-heading {
+    align-items:flex-start !important;
+    flex-direction:column !important;
+    gap:14px !important;
+  }
+  .explore-page-heading > * { min-width:0; max-width:100%; }
+  .explore-page .game-grid,
+  .explore-page .explore-all-grid {
+    grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr)) !important;
+  }
+  .division-feature-panel, .division-report-form,
+  .division-request-page .division-request-form,
+  .division-request-page .division-request-board {
+    min-width:0;
+    max-width:100%;
+  }
+}
+
+/* Small tablets and large phones */
+@media (max-width:700px) {
+  #division-header .topbar {
+    gap:7px !important;
+    padding-inline:10px !important;
+  }
+  #division-header .brand .mark { width:34px !important; height:34px !important; }
+  #division-header .header-search { flex-basis:80px !important; }
+  .division-featured-mosaic {
+    min-width:0 !important;
+    max-width:100% !important;
+  }
+  .division-stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .stats { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
+  .profile-head { min-width:0; }
+  .profile-head > * { min-width:0; }
+  .data-table { min-width:560px; }
+  .table-wrap { max-width:100%; overflow-x:auto; }
+}
+
+/* Phones */
+@media (max-width:560px) {
+  #division-shell {
+    padding-left:10px !important;
+    padding-right:10px !important;
+  }
+  #division-header .topbar {
+    min-height:58px !important;
+    height:58px !important;
+    gap:6px !important;
+    padding-inline:8px !important;
+  }
+  #division-header .brand.brand-wordmark {
+    font-size:clamp(16px,4.8vw,20px) !important;
+    letter-spacing:-.8px !important;
+  }
+  #division-header .brand .mark {
+    width:30px !important;
+    height:30px !important;
+  }
+  #division-header .header-search {
+    min-width:0 !important;
+    flex:1 1 50px !important;
+    height:36px !important;
+    padding-inline:8px !important;
+  }
+  #division-header .header-search input {
+    min-width:0 !important;
+    font-size:11px !important;
+  }
+  #division-header .panic-key { display:none !important; }
+  #division-header .topbar .actions { gap:3px !important; }
+  #division-header .topbar .actions>a[href="login.html"] {
+    padding:7px 8px !important;
+    font-size:10px !important;
+  }
+  #division-shell { padding-top:70px !important; }
+  body[data-page="home"] .division-discovery-shortcuts {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    overflow:visible !important;
+  }
+  body[data-page="home"] .division-featured-mosaic {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    grid-template-rows:180px 112px 112px !important;
+    gap:7px !important;
+  }
+  body[data-page="home"] .division-featured-mosaic > .today-featured-card:first-child {
+    grid-column:1 / -1 !important;
+    grid-row:1 !important;
+  }
+  body[data-page="home"] .division-featured-mosaic > .today-featured-card:not(:first-child) {
+    grid-row:auto !important;
+  }
+  body[data-page="home"] .home-discovery .section-head h2 { font-size:21px !important; }
+  .explore-page { padding-top:18px !important; }
+  .explore-page-heading h1 { font-size:clamp(30px,9vw,42px) !important; }
+  .explore-total { white-space:normal !important; }
+  .explore-page .game-grid,
+  .explore-page .explore-all-grid,
+  .game-grid,
+  .category-overlay-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:8px !important;
+  }
+  .game-lower-layout { gap:12px !important; }
+  .game-detail-bar {
+    align-items:flex-start !important;
+    flex-wrap:wrap !important;
+    gap:10px !important;
+  }
+  .game-title-block { flex:1 1 150px !important; min-width:0 !important; }
+  .game-action-buttons {
+    display:flex !important;
+    flex-wrap:wrap !important;
+    gap:6px !important;
+    width:100% !important;
+  }
+  .game-action-buttons .btn { padding:9px 12px !important; }
+  .game-discovery-section { padding:13px !important; }
+  .game-discovery-rail > .game-related-card { flex-basis:min(68vw,205px) !important; }
+  .profile-head { padding:16px !important; gap:12px !important; }
+  .profile-big { width:62px !important; height:62px !important; }
+  .stats { gap:6px !important; }
+  .stat { padding:10px 8px !important; }
+  .stat strong { font-size:18px !important; }
+  .stat span { font-size:10px !important; }
+  .panel { padding:14px !important; }
+  .page { padding:22px 0 44px !important; }
+  .page-title { font-size:clamp(25px,7vw,32px) !important; }
+  .division-feature-panel, .division-report-form { padding:14px !important; }
+  .division-request-page { padding-inline:10px !important; }
+  .footer { gap:9px; }
+}
+
+/* Very narrow phones */
+@media (max-width:380px) {
+  #division-header .brand.brand-wordmark { font-size:15px !important; }
+  #division-header .brand .mark { display:none !important; }
+  #division-header .header-search { height:34px !important; }
+  #division-header .topbar .actions>a[href="login.html"] { padding:6px !important; }
+  body[data-page="home"] .division-featured-mosaic {
+    grid-template-rows:155px 100px 100px !important;
+  }
+  .stats { grid-template-columns:1fr !important; }
+  .division-stat-grid { grid-template-columns:1fr 1fr !important; }
+}
+
+/* Accessibility and resilient media sizing */
+@media (prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    scroll-behavior:auto !important;
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+}
