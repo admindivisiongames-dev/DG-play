@@ -213,8 +213,8 @@ const similar=games.filter(item=>String(item.id)!==currentId).map(item=>{
 }).filter(entry=>entry.score>0).sort((a,b)=>b.score-a.score||Number(b.item.play_count||0)-Number(a.item.play_count||0)).slice(0,8).map(entry=>entry.item);
 const similarMarkup=similar.length?gameCards(similar,'game-related-card'):'';
 markup=markup.replace('<!-- GAME_SIMILAR_GAMES -->',similarMarkup).replace('<!-- GAME_RECENTLY_PLAYED -->',recentMarkup);
-if(!similar.length)markup=markup.replace(/<section\\b(?=[^>]*\\bid=["']similar-games-section["'])[\\s\\S]*?<\\/section>/i,'');
-if(!recentlyPlayed.length)markup=markup.replace(/<section\\b(?=[^>]*\\bid=["']recently-played-section["'])[\\s\\S]*?<\\/section>/i,'');
+if(!similar.length)markup=markup.replace(/<section\b(?=[^>]*\bid=["']similar-games-section["'])[\s\S]*?<\/section>/i,'');
+if(!recentlyPlayed.length)markup=markup.replace(/<section\b(?=[^>]*\bid=["']recently-played-section["'])[\s\S]*?<\/section>/i,'');
 return shell(markup);
 }
 let publicProfileRequest='',publicProfileLoaded='',publicProfileData=null,countryDetectionStarted=false;
