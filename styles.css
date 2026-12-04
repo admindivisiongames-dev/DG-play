@@ -19608,51 +19608,74 @@ body[data-page="explore"] .explore-all-grid > a.game-card.explore-card-image-onl
 }
 
 
-/* Compact desktop header: reduce empty height and label important icon actions */
+
+/* HEADER REFINEMENT v2 — predictable alignment and responsive identity */
 @media (min-width:901px) {
   #division-header .topbar {
-    height:64px !important;
-    min-height:64px !important;
-    padding-inline:clamp(16px,2vw,26px) !important;
-    gap:clamp(9px,1vw,14px) !important;
+    display:flex !important;
+    justify-content:flex-start !important;
+    align-items:center !important;
+    gap:12px !important;
+    height:66px !important;
+    min-height:66px !important;
+    padding:0 clamp(16px,2vw,28px) !important;
   }
-  #division-shell { padding-top:78px !important; }
-  body[data-page="home"] .division-sidebar {
-    top:78px !important;
-    height:calc(100vh - 94px) !important;
-    max-height:calc(100vh - 94px) !important;
+  #division-header .division-menu-toggle {
+    flex:0 0 38px !important;
+    width:38px !important;
+    height:38px !important;
+  }
+  #division-header .brand {
+    flex:0 0 auto !important;
+    margin-right:4px !important;
   }
   #division-header .header-search {
+    flex:1 1 240px !important;
+    width:auto !important;
+    min-width:140px !important;
+    max-width:none !important;
     height:40px !important;
-    max-width:520px !important;
+    margin:0 !important;
   }
-  #division-header .division-theme-toggle,
-  #division-header .panic-key,
+  #division-header .topbar .panic-key,
+  #division-header .topbar .division-theme-toggle,
   #division-header .topbar .actions > a {
+    flex:0 0 auto !important;
     min-height:38px !important;
+  }
+  #division-header .topbar .actions {
+    margin-left:0 !important;
+    gap:7px !important;
   }
   #division-header .division-theme-toggle {
     width:auto !important;
-    min-width:40px !important;
-    flex:0 0 auto !important;
-    padding:0 11px !important;
+    min-width:94px !important;
+    height:38px !important;
+    padding:0 12px !important;
     border-radius:22px !important;
     gap:8px !important;
   }
-  #division-header .division-theme-toggle svg { width:16px !important; height:16px !important; }
+  #division-header .division-theme-toggle svg {
+    width:16px !important;
+    height:16px !important;
+    flex:0 0 16px !important;
+  }
   #division-header .header-action-label {
-    display:inline-flex;
-    align-items:center;
-    font-size:12px;
-    font-weight:650;
-    line-height:1;
-    white-space:nowrap;
+    display:inline-flex !important;
+    align-items:center !important;
+    font-size:12px !important;
+    font-weight:650 !important;
+    line-height:1 !important;
+    white-space:nowrap !important;
   }
   #division-header .account-pill {
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
     gap:8px !important;
-    padding:3px 12px 3px 4px !important;
     min-height:38px !important;
     max-width:190px !important;
+    padding:3px 12px 3px 4px !important;
   }
   #division-header .account-pill .avatar {
     width:30px !important;
@@ -19660,16 +19683,22 @@ body[data-page="explore"] .explore-all-grid > a.game-card.explore-card-image-onl
     flex:0 0 30px !important;
   }
   #division-header .account-name {
-    display:block;
-    max-width:126px;
-    overflow:hidden;
-    text-overflow:ellipsis;
-    white-space:nowrap;
-    font-size:13px;
-    font-weight:700;
+    display:block !important;
+    max-width:126px !important;
+    overflow:hidden !important;
+    text-overflow:ellipsis !important;
+    white-space:nowrap !important;
+    font-size:13px !important;
+    line-height:1.2 !important;
+  }
+  #division-shell { padding-top:80px !important; }
+  body[data-page="home"] .division-sidebar {
+    top:80px !important;
+    height:calc(100vh - 96px) !important;
+    max-height:calc(100vh - 96px) !important;
   }
 }
-@media (min-width:901px) and (max-width:1100px) {
+@media (min-width:901px) and (max-width:1120px) {
   #division-header .account-name,
   #division-header .division-theme-toggle .header-action-label,
   #division-header .topbar .actions > a .header-action-label {
@@ -19679,6 +19708,12 @@ body[data-page="explore"] .explore-all-grid > a.game-card.explore-card-image-onl
     width:38px !important;
     max-width:38px !important;
     padding:3px !important;
+    justify-content:center !important;
+  }
+  #division-header .division-theme-toggle {
+    width:38px !important;
+    min-width:38px !important;
+    padding:0 !important;
     justify-content:center !important;
   }
 }
