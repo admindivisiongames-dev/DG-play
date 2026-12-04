@@ -31,6 +31,7 @@ function mountPage(markup) {
 
   if (head) {
     head.innerHTML = authPage ? '' : header();
+    syncDivisionThemeButton();
     if (page === 'home') {
       const source = $('#home-header-search');
       const generated = head.querySelector('.header-search');
