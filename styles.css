@@ -19870,3 +19870,110 @@ body[data-page="signup"] .auth-box > p {
     font-size:13px;
   }
 }
+
+
+/* HEADER FIX v3 — keep header icons from consuming username/button space */
+#division-header .topbar {
+  min-width:0 !important;
+}
+#division-header .topbar .actions {
+  display:flex !important;
+  align-items:center !important;
+  flex:0 0 auto !important;
+  min-width:0 !important;
+  width:auto !important;
+  white-space:nowrap !important;
+}
+#division-header .topbar .actions > a {
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:7px !important;
+  min-width:38px !important;
+  max-width:100% !important;
+  padding-inline:10px !important;
+  white-space:nowrap !important;
+}
+#division-header .topbar .actions > a > i,
+#division-header .topbar .actions > a > svg,
+#division-header .division-theme-toggle > svg,
+#division-header .panic-key > i {
+  display:block !important;
+  width:16px !important;
+  height:16px !important;
+  min-width:16px !important;
+  max-width:16px !important;
+  flex:0 0 16px !important;
+  object-fit:contain !important;
+}
+#division-header .topbar .actions > a .header-action-label,
+#division-header .topbar .actions > a .account-name {
+  flex:0 1 auto !important;
+  min-width:0 !important;
+  overflow:hidden !important;
+  text-overflow:ellipsis !important;
+  white-space:nowrap !important;
+}
+#division-header .topbar .actions > a.account-pill {
+  min-width:38px !important;
+  max-width:190px !important;
+  justify-content:flex-start !important;
+}
+#division-header .account-pill .avatar {
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  flex:0 0 30px !important;
+  width:30px !important;
+  height:30px !important;
+  overflow:hidden !important;
+}
+#division-header .account-pill .avatar img {
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  object-fit:cover !important;
+}
+#division-header .header-search {
+  min-width:0 !important;
+}
+@media (min-width:1121px) {
+  #division-header .account-name {
+    display:block !important;
+    max-width:112px !important;
+  }
+}
+@media (min-width:901px) and (max-width:1120px) {
+  #division-header .topbar .actions > a {
+    width:38px !important;
+    min-width:38px !important;
+    padding:0 !important;
+  }
+}
+@media (max-width:900px) {
+  #division-header .topbar .actions > a {
+    width:36px !important;
+    min-width:36px !important;
+    height:36px !important;
+    padding:0 !important;
+  }
+  #division-header .topbar .actions > a > i,
+  #division-header .topbar .actions > a > svg {
+    width:16px !important;
+    height:16px !important;
+    flex:0 0 16px !important;
+  }
+}
+@media (max-width:420px) {
+  #division-header .topbar {
+    gap:6px !important;
+  }
+  #division-header .topbar .actions {
+    gap:4px !important;
+  }
+  #division-header .topbar .actions > a {
+    width:32px !important;
+    min-width:32px !important;
+    height:34px !important;
+  }
+}
