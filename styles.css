@@ -20067,3 +20067,120 @@ body[data-page="admin"] .data-table button { min-height:36px; }
   body[data-page="admin"] .admin-sidebar a { padding:9px 10px; font-size:12px; }
   body[data-page="admin"] .page-title { font-size:26px; }
 }
+
+
+/* Request a game — bold split-panel redesign */
+body[data-page="home"] .division-request-panel {
+  display:grid;
+  grid-template-columns:minmax(250px,.88fr) minmax(0,1.12fr);
+  gap:clamp(22px,4vw,48px);
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  padding:clamp(22px,4vw,42px);
+  margin:18px 0 28px;
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:24px;
+  background:#10151b;
+  box-shadow:0 24px 70px rgba(0,0,0,.22);
+  color:#f5f7f8;
+}
+body[data-page="home"] .division-request-panel[hidden] {display:none}
+body[data-page="home"] .division-request-panel:before {
+  content:"";
+  position:absolute;z-index:-1;
+  width:420px;height:420px;left:-180px;top:-230px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(180,255,77,.19),transparent 68%);
+  pointer-events:none;
+}
+body[data-page="home"] .request-art-panel {
+  min-height:340px;position:relative;display:flex;flex-direction:column;
+  justify-content:space-between;padding:4px 0;
+}
+body[data-page="home"] .request-art-top {
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+}
+body[data-page="home"] .request-kicker,.request-field-label {
+  font-size:10px;font-weight:850;letter-spacing:1.7px;color:#b9ff58;
+}
+body[data-page="home"] .request-art-top button {
+  width:38px;height:38px;border:1px solid rgba(255,255,255,.16);
+  border-radius:50%;background:rgba(255,255,255,.06);color:#fff;
+  font-size:24px;line-height:1;cursor:pointer;
+}
+body[data-page="home"] .request-art-copy {position:relative;padding:30px 0 8px}
+body[data-page="home"] .request-orbit {
+  position:absolute;right:4%;top:0;width:92px;height:92px;border-radius:50%;
+  display:grid;place-items:center;border:1px solid rgba(185,255,88,.35);
+  color:#b9ff58;font-size:48px;font-weight:300;transform:rotate(-12deg);
+  box-shadow:inset 0 0 35px rgba(185,255,88,.08),0 0 45px rgba(185,255,88,.08);
+}
+body[data-page="home"] .request-eyebrow {
+  margin:0 0 12px;color:#b9ff58;font-size:10px;font-weight:850;letter-spacing:2px;
+}
+body[data-page="home"] .request-art-copy h2 {
+  margin:0;max-width:390px;color:#fff;
+  font:800 clamp(32px,4.5vw,54px)/.99 'Space Grotesk',sans-serif;
+  letter-spacing:-2.4px;
+}
+body[data-page="home"] .request-art-copy>p:not(.request-eyebrow) {
+  max-width:310px;margin:18px 0 0;color:#aab4bd;font-size:14px;line-height:1.65;
+}
+body[data-page="home"] .request-local-note {
+  display:inline-flex;margin-top:26px;padding:8px 11px;border-radius:30px;
+  border:1px solid rgba(255,255,255,.13);color:#aab4bd;font-size:11px;
+}
+body[data-page="home"] .request-form-side {
+  align-self:center;min-width:0;padding:clamp(18px,2.5vw,30px);
+  border:1px solid rgba(255,255,255,.08);border-radius:18px;
+  background:#181f27;
+}
+body[data-page="home"] #divisionRequestForm {display:grid;gap:9px;max-width:none}
+body[data-page="home"] .request-field-label {margin-top:8px;color:#aeb9c3;font-size:9px}
+body[data-page="home"] .request-field-label span {color:#74818d;font-weight:600;letter-spacing:1px}
+body[data-page="home"] #divisionRequestForm input,
+body[data-page="home"] #divisionRequestForm textarea {
+  box-sizing:border-box;width:100%;min-width:0;border:1px solid #303b46;
+  border-radius:11px;background:#111820;color:#f5f7f8;
+  padding:14px 15px;font:500 13px inherit;outline:none;transition:border-color .18s,box-shadow .18s;
+}
+body[data-page="home"] #divisionRequestForm input:focus,
+body[data-page="home"] #divisionRequestForm textarea:focus {
+  border-color:#b9ff58;box-shadow:0 0 0 3px rgba(185,255,88,.11);
+}
+body[data-page="home"] #divisionRequestForm input::placeholder,
+body[data-page="home"] #divisionRequestForm textarea::placeholder {color:#697581}
+body[data-page="home"] #divisionRequestForm textarea {resize:vertical;min-height:92px}
+body[data-page="home"] .request-submit {
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  width:100%;margin-top:8px;padding:15px 17px;border:0;border-radius:11px;
+  background:#b9ff58;color:#10160d;font-size:13px;font-weight:850;cursor:pointer;
+  transition:transform .18s,background .18s;
+}
+body[data-page="home"] .request-submit:hover {transform:translateY(-2px);background:#caff80}
+body[data-page="home"] .request-submit span:last-child {font-size:19px}
+body[data-page="home"] .division-request-status {min-height:16px;margin:2px 0 0;color:#b9ff58;font-size:11px}
+body[data-page="home"] .division-request-list {margin-top:18px;grid-template-columns:1fr}
+body[data-page="home"] .division-request-list h3 {
+  margin:0 0 5px;color:#f0f3f5;font-size:12px;font-weight:750
+}
+body[data-page="home"] .division-request-list p {
+  margin:0;padding:11px 12px;border:1px solid #303b46;border-radius:10px;
+  background:#111820;color:#e7edf1;font-size:12px;
+}
+body[data-page="home"] .division-request-list .muted {color:#85919c;background:transparent}
+@media(max-width:760px) {
+  body[data-page="home"] .division-request-panel {grid-template-columns:1fr;gap:20px;padding:20px;border-radius:19px}
+  body[data-page="home"] .request-art-panel {min-height:230px}
+  body[data-page="home"] .request-art-copy {padding:28px 0 0}
+  body[data-page="home"] .request-art-copy h2 {font-size:clamp(34px,9vw,48px)}
+  body[data-page="home"] .request-orbit {width:68px;height:68px;font-size:36px;right:2%;top:4px}
+  body[data-page="home"] .request-local-note {margin-top:17px}
+  body[data-page="home"] .request-form-side {padding:17px}
+}
+@media(prefers-reduced-motion:reduce) {
+  body[data-page="home"] .request-submit,
+  body[data-page="home"] #divisionRequestForm input,
+  body[data-page="home"] #divisionRequestForm textarea {transition:none}
+}
