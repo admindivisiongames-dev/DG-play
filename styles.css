@@ -19354,3 +19354,117 @@ body[data-page="home"] .home-discovery .division-about-content .division-about-c
   body[data-page="home"] .home-discovery .division-about-lead { margin-bottom:22px !important; }
   body[data-page="home"] .home-discovery .division-about-content > h3 { margin-top:21px !important; }
 }
+
+
+/* About Division — polished single-panel treatment */
+body[data-page="home"] .home-discovery > .division-about,
+body[data-page="home"] .home-discovery .division-about {
+  position:relative !important;
+  isolation:isolate !important;
+  overflow:hidden !important;
+  box-sizing:border-box !important;
+  margin:38px 0 46px !important;
+  padding:clamp(26px,4.2vw,54px) clamp(18px,5vw,64px) !important;
+  border:1px solid #d9e9e5 !important;
+  border-radius:24px !important;
+  background:linear-gradient(135deg,#f0faf7 0%,#f4f7ff 56%,#f8faff 100%) !important;
+  box-shadow:0 14px 38px rgba(28,62,75,.07) !important;
+}
+body[data-page="home"] .home-discovery .division-about::before {
+  content:"" !important;
+  display:block !important;
+  position:absolute !important;
+  z-index:-1 !important;
+  width:260px !important;
+  height:260px !important;
+  right:-100px !important;
+  top:-130px !important;
+  border-radius:50% !important;
+  background:radial-gradient(circle,rgba(67,190,160,.17),rgba(67,190,160,0) 70%) !important;
+}
+body[data-page="home"] .home-discovery .division-about::after {
+  content:"" !important;
+  display:block !important;
+  position:absolute !important;
+  z-index:-1 !important;
+  width:220px !important;
+  height:220px !important;
+  left:-130px !important;
+  bottom:-140px !important;
+  border-radius:50% !important;
+  background:radial-gradient(circle,rgba(103,132,226,.12),rgba(103,132,226,0) 70%) !important;
+}
+body[data-page="home"] .home-discovery .division-about-content {
+  position:relative !important;
+  z-index:1 !important;
+  width:min(100%,880px) !important;
+  max-width:880px !important;
+  padding:0 !important;
+}
+body[data-page="home"] .home-discovery .division-about-content > .eyebrow {
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:8px !important;
+  margin-bottom:13px !important;
+  padding:7px 11px !important;
+  border:1px solid #c9e8df !important;
+  border-radius:999px !important;
+  background:#e2f5ef !important;
+  color:#19745f !important;
+  font-size:10px !important;
+  letter-spacing:.13em !important;
+}
+body[data-page="home"] .home-discovery .division-about-content > h2 {
+  margin-bottom:12px !important;
+  color:#142d36 !important;
+  font-size:clamp(29px,4vw,42px) !important;
+}
+body[data-page="home"] .home-discovery .division-about-lead {
+  max-width:700px !important;
+  margin-bottom:30px !important;
+  color:#536b76 !important;
+  font-size:clamp(15px,1.6vw,18px) !important;
+}
+body[data-page="home"] .home-discovery .division-about-content > h3 {
+  display:flex !important;
+  align-items:center !important;
+  gap:10px !important;
+  margin:25px 0 7px !important;
+  color:#183c45 !important;
+  font-size:clamp(17px,1.8vw,20px) !important;
+}
+body[data-page="home"] .home-discovery .division-about-content > h3::before {
+  content:"" !important;
+  display:block !important;
+  flex:0 0 4px !important;
+  width:4px !important;
+  height:19px !important;
+  border-radius:8px !important;
+  background:linear-gradient(180deg,#35b99a,#6888df) !important;
+}
+body[data-page="home"] .home-discovery .division-about-content > p:not(.division-about-lead) {
+  color:#526872 !important;
+  padding-left:14px !important;
+}
+body[data-page="home"] .home-discovery .division-about-content .division-about-cta {
+  margin-top:30px !important;
+  padding:12px 18px !important;
+  border:1px solid #b8ded4 !important;
+  background:#ffffff !important;
+  color:#176c5a !important;
+  box-shadow:0 5px 14px rgba(34,105,88,.08) !important;
+}
+body[data-page="home"] .home-discovery .division-about-content .division-about-cta:hover {
+  background:#e4f6f0 !important;
+  border-color:#8bcdbb !important;
+}
+@media(max-width:600px) {
+  body[data-page="home"] .home-discovery > .division-about {
+    margin:26px 0 32px !important;
+    padding:24px 17px 26px !important;
+    border-radius:19px !important;
+  }
+  body[data-page="home"] .home-discovery .division-about-content > p:not(.division-about-lead) {
+    padding-left:12px !important;
+  }
+}
