@@ -20184,3 +20184,333 @@ body[data-page="home"] .division-request-list .muted {color:#85919c;background:t
   body[data-page="home"] #divisionRequestForm input,
   body[data-page="home"] #divisionRequestForm textarea {transition:none}
 }
+
+
+
+/* ==========================================================================
+   DIVISION DARK THEME — unified design tokens and component surfaces
+   Applied after legacy page styles so every page uses the same palette.
+   ========================================================================== */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --dm-bg: #0d1117;
+  --dm-bg-elevated: #111923;
+  --dm-surface: #151e29;
+  --dm-surface-raised: #1b2734;
+  --dm-surface-hover: #243343;
+  --dm-border: #2a3949;
+  --dm-border-strong: #3a4c60;
+  --dm-text: #edf3f8;
+  --dm-text-soft: #c2ced9;
+  --dm-muted: #91a1b1;
+  --dm-placeholder: #788a9b;
+  --dm-accent: #74ead5;
+  --dm-accent-strong: #9af4e4;
+  --dm-accent-ink: #09231f;
+  --dm-link: #8cebd9;
+  --dm-danger: #ff8585;
+  --dm-success: #75d9a5;
+  --dm-warning: #f5c76b;
+  background: var(--dm-bg);
+  color: var(--dm-text);
+  accent-color: var(--dm-accent);
+}
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  min-height: 100%;
+  background: var(--dm-bg) !important;
+  color: var(--dm-text) !important;
+}
+html[data-theme="dark"] body,
+html[data-theme="dark"] #division-shell,
+html[data-theme="dark"] #app,
+html[data-theme="dark"] main,
+html[data-theme="dark"] .page,
+html[data-theme="dark"] .home-discovery,
+html[data-theme="dark"] .division-home-layout,
+html[data-theme="dark"] .division-home-main {
+  background-color: transparent;
+}
+html[data-theme="dark"] #division-shell { color: var(--dm-text) !important; }
+html[data-theme="dark"] #division-header,
+html[data-theme="dark"] #division-header .topbar,
+html[data-theme="dark"] .division-sidebar,
+html[data-theme="dark"] .division-footer {
+  background: var(--dm-bg-elevated) !important;
+  color: var(--dm-text) !important;
+  border-color: var(--dm-border) !important;
+  box-shadow: 0 8px 28px rgba(0,0,0,.22);
+}
+html[data-theme="dark"] #division-header .brand,
+html[data-theme="dark"] #division-header .topbar,
+html[data-theme="dark"] #division-header .header-action-label,
+html[data-theme="dark"] #division-header .account-name {
+  color: var(--dm-text) !important;
+}
+html[data-theme="dark"] #division-header .header-search,
+html[data-theme="dark"] #division-header .header-search input,
+html[data-theme="dark"] #division-header .account-pill,
+html[data-theme="dark"] #division-header .division-theme-toggle,
+html[data-theme="dark"] #division-header .panic-key {
+  background: var(--dm-surface-raised) !important;
+  color: var(--dm-text) !important;
+  border-color: var(--dm-border) !important;
+}
+html[data-theme="dark"] #division-header .header-search input::placeholder {
+  color: var(--dm-placeholder) !important;
+}
+html[data-theme="dark"] #division-header .division-theme-toggle {
+  color: var(--dm-warning) !important;
+}
+html[data-theme="dark"] .division-sidebar {
+  border-right: 1px solid var(--dm-border) !important;
+}
+html[data-theme="dark"] .division-sidebar-label,
+html[data-theme="dark"] .division-side-link {
+  color: var(--dm-text-soft) !important;
+}
+html[data-theme="dark"] .division-side-link:hover,
+html[data-theme="dark"] .division-side-link.is-active {
+  background: var(--dm-surface-hover) !important;
+  color: var(--dm-accent) !important;
+}
+html[data-theme="dark"] .division-sidebar-divider { background: var(--dm-border) !important; }
+
+/* Common containers and cards */
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .side-menu,
+html[data-theme="dark"] .settings-layout > .panel,
+html[data-theme="dark"] .profile-head,
+html[data-theme="dark"] .profile-tabs,
+html[data-theme="dark"] .profile-tab-panel,
+html[data-theme="dark"] .profile-settings-card,
+html[data-theme="dark"] .setting-row,
+html[data-theme="dark"] .stat,
+html[data-theme="dark"] .metric,
+html[data-theme="dark"] .admin-sidebar,
+html[data-theme="dark"] .admin-content,
+html[data-theme="dark"] .auth-box,
+html[data-theme="dark"] .auth-main,
+html[data-theme="dark"] .game-details,
+html[data-theme="dark"] .game-info-panel,
+html[data-theme="dark"] .comment-card,
+html[data-theme="dark"] .notification-item,
+html[data-theme="dark"] .achievement-card,
+html[data-theme="dark"] .empty-state,
+html[data-theme="dark"] .modal-content,
+html[data-theme="dark"] .dropdown-menu,
+html[data-theme="dark"] .popover,
+html[data-theme="dark"] .search-results,
+html[data-theme="dark"] .game-request-card {
+  background-color: var(--dm-surface) !important;
+  color: var(--dm-text) !important;
+  border-color: var(--dm-border) !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,.14);
+}
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .profile-tab-panel,
+html[data-theme="dark"] .profile-settings-card { background-image: none !important; }
+html[data-theme="dark"] .panel h1,
+html[data-theme="dark"] .panel h2,
+html[data-theme="dark"] .panel h3,
+html[data-theme="dark"] .page-title,
+html[data-theme="dark"] .section-head h2,
+html[data-theme="dark"] .category-game-head h2,
+html[data-theme="dark"] .division-featured-heading h2,
+html[data-theme="dark"] .profile-head h1,
+html[data-theme="dark"] .profile-tab-panel h2,
+html[data-theme="dark"] .profile-settings-card h2,
+html[data-theme="dark"] .admin-content h1,
+html[data-theme="dark"] .admin-content h2,
+html[data-theme="dark"] .admin-content h3,
+html[data-theme="dark"] .auth-box h1,
+html[data-theme="dark"] .auth-box h2 {
+  color: var(--dm-text) !important;
+}
+html[data-theme="dark"] p,
+html[data-theme="dark"] li,
+html[data-theme="dark"] label,
+html[data-theme="dark"] .setting-row b,
+html[data-theme="dark"] .game-name,
+html[data-theme="dark"] .profile-setting-summary,
+html[data-theme="dark"] .profile-setting-summary span,
+html[data-theme="dark"] .data-table td,
+html[data-theme="dark"] .side-menu a {
+  color: var(--dm-text-soft) !important;
+}
+html[data-theme="dark"] .muted,
+html[data-theme="dark"] small,
+html[data-theme="dark"] .eyebrow,
+html[data-theme="dark"] .field-hint,
+html[data-theme="dark"] .helper-text,
+html[data-theme="dark"] .profile-meta,
+html[data-theme="dark"] .stat small,
+html[data-theme="dark"] .metric small,
+html[data-theme="dark"] .data-table th {
+  color: var(--dm-muted) !important;
+}
+html[data-theme="dark"] a:not(.btn):not(.division-side-link):not(.game-card):not(.division-about-cta) {
+  color: var(--dm-link);
+}
+html[data-theme="dark"] a:not(.btn):hover { color: var(--dm-accent-strong); }
+
+/* Form controls: readable value, placeholder, focus and disabled states */
+html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select,
+html[data-theme="dark"] .field,
+html[data-theme="dark"] .admin-game-filters input,
+html[data-theme="dark"] .admin-game-filters select {
+  background: var(--dm-bg-elevated) !important;
+  color: var(--dm-text) !important;
+  border: 1px solid var(--dm-border-strong) !important;
+  caret-color: var(--dm-accent);
+}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: var(--dm-placeholder) !important;
+  opacity: 1;
+}
+html[data-theme="dark"] input:focus,
+html[data-theme="dark"] textarea:focus,
+html[data-theme="dark"] select:focus,
+html[data-theme="dark"] .field:focus {
+  outline: none !important;
+  border-color: var(--dm-accent) !important;
+  box-shadow: 0 0 0 3px rgba(116,234,213,.16) !important;
+}
+html[data-theme="dark"] input:disabled,
+html[data-theme="dark"] textarea:disabled,
+html[data-theme="dark"] select:disabled {
+  color: var(--dm-muted) !important;
+  background: #111820 !important;
+  opacity: .72;
+}
+html[data-theme="dark"] input[type="checkbox"],
+html[data-theme="dark"] input[type="radio"] { accent-color: var(--dm-accent); }
+
+/* Buttons and interactive states */
+html[data-theme="dark"] .btn:not(.primary):not(.lime),
+html[data-theme="dark"] button.btn:not(.primary):not(.lime),
+html[data-theme="dark"] .btn.ghost,
+html[data-theme="dark"] .switch,
+html[data-theme="dark"] .profile-tab,
+html[data-theme="dark"] .admin-sidebar a,
+html[data-theme="dark"] .side-menu a {
+  background: var(--dm-surface-raised) !important;
+  color: var(--dm-text-soft) !important;
+  border-color: var(--dm-border) !important;
+}
+html[data-theme="dark"] .btn.primary,
+html[data-theme="dark"] .btn.lime,
+html[data-theme="dark"] .switch.on,
+html[data-theme="dark"] .profile-tab.active,
+html[data-theme="dark"] .admin-sidebar a.active,
+html[data-theme="dark"] .side-menu a.active {
+  background: var(--dm-accent) !important;
+  color: var(--dm-accent-ink) !important;
+  border-color: var(--dm-accent) !important;
+}
+html[data-theme="dark"] button:hover,
+html[data-theme="dark"] .btn:not(.primary):not(.lime):hover,
+html[data-theme="dark"] .admin-sidebar a:hover,
+html[data-theme="dark"] .side-menu a:hover {
+  border-color: var(--dm-border-strong);
+}
+html[data-theme="dark"] button:focus-visible,
+html[data-theme="dark"] a:focus-visible {
+  outline: 2px solid var(--dm-accent) !important;
+  outline-offset: 3px;
+}
+
+/* Tables, separators, badges and status text */
+html[data-theme="dark"] .data-table th,
+html[data-theme="dark"] .data-table td,
+html[data-theme="dark"] .table-wrap,
+html[data-theme="dark"] hr,
+html[data-theme="dark"] .divider,
+html[data-theme="dark"] .setting-row {
+  border-color: var(--dm-border) !important;
+}
+html[data-theme="dark"] .data-table th { background: var(--dm-bg-elevated) !important; }
+html[data-theme="dark"] .data-table tr:hover td { background: var(--dm-surface-raised) !important; }
+html[data-theme="dark"] .pill,
+html[data-theme="dark"] .badge {
+  border-color: var(--dm-border) !important;
+}
+html[data-theme="dark"] .success,
+html[data-theme="dark"] .status-success { color: var(--dm-success) !important; }
+html[data-theme="dark"] .error,
+html[data-theme="dark"] .status-error { color: var(--dm-danger) !important; }
+
+/* Homepage category rails and discovery sections */
+html[data-theme="dark"] .game-rail-section,
+html[data-theme="dark"] .category-band,
+html[data-theme="dark"] .division-featured-today,
+html[data-theme="dark"] .all-games-section,
+html[data-theme="dark"] .popular-games-section,
+html[data-theme="dark"] .new-games-section,
+html[data-theme="dark"] .play-together-section {
+  background: var(--dm-surface) !important;
+  color: var(--dm-text) !important;
+  border-color: var(--dm-border) !important;
+}
+html[data-theme="dark"] .category-band:nth-of-type(2n),
+html[data-theme="dark"] .category-band:nth-of-type(3n),
+html[data-theme="dark"] .category-band:nth-of-type(4n) {
+  background: var(--dm-surface) !important;
+}
+html[data-theme="dark"] .game-card .game-thumb,
+html[data-theme="dark"] .game-card .game-thumb.image-missing {
+  background-color: var(--dm-surface-raised) !important;
+}
+html[data-theme="dark"] .game-card,
+html[data-theme="dark"] .game-card .game-name {
+  color: var(--dm-text) !important;
+}
+
+/* Auth, profile, community and game detail pages */
+html[data-theme="dark"] .auth-wrap,
+html[data-theme="dark"] .auth-side,
+html[data-theme="dark"] .profile-page,
+html[data-theme="dark"] .profile-content,
+html[data-theme="dark"] .community-layout,
+html[data-theme="dark"] .comments-section,
+html[data-theme="dark"] .game-page,
+html[data-theme="dark"] .game-description,
+html[data-theme="dark"] .game-instructions,
+html[data-theme="dark"] .game-controls {
+  color: var(--dm-text) !important;
+}
+html[data-theme="dark"] .profile-tab-panel,
+html[data-theme="dark"] .profile-settings-card,
+html[data-theme="dark"] .comment-card,
+html[data-theme="dark"] .notification-item {
+  background: var(--dm-surface) !important;
+}
+html[data-theme="dark"] .profile-avatar,
+html[data-theme="dark"] .avatar { border-color: var(--dm-border-strong) !important; }
+
+/* Keep intentional media, embeds and game artwork untouched. */
+html[data-theme="dark"] img,
+html[data-theme="dark"] video,
+html[data-theme="dark"] iframe,
+html[data-theme="dark"] canvas,
+html[data-theme="dark"] .game-thumb img,
+html[data-theme="dark"] .game-cover {
+  filter: none !important;
+}
+html[data-theme="dark"] ::selection {
+  color: var(--dm-accent-ink);
+  background: var(--dm-accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="dark"] *,
+  html[data-theme="dark"] *::before,
+  html[data-theme="dark"] *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
