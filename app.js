@@ -103,15 +103,19 @@ const recentIds=[...new Set([...localRecent,...historyIds])].slice(0,12);
 const recent=recentIds.map(id=>games.find(g=>String(g.id)===String(id))).filter(Boolean).slice(0,8);
 const recentMarkup=recent.length?gameCards(recent,'recent-card'):'';
 const ranked=[...games].sort((a,b)=>homepageGameScore(b)-homepageGameScore(a)||new Date(b.created_at||0)-new Date(a.created_at||0));
-const featured=games.filter(g=>g.featured===true).sort((a,b)=>homepageGameScore(b)-homepageGameScore(a)||new Date(b.created_at||0)-new Date(a.created_at||0)).slice(0,5);
-const popular=games.filter(g=>g.popular===true).sort((a,b)=>homepageGameScore(b)-homepageGameScore(a)||new Date(b.created_at||0)-new Date(a.created_at||0)).slice(0,12);
-const hot=games.filter(g=>g.is_hot===true).sort((a,b)=>homepageGameScore(b)-homepageGameScore(a)||new Date(b.created_at||0)-new Date(a.created_at||0)).slice(0,12);
-const newest=games.slice(0,12);
+/* Give every main homepage discovery rail its own games. Priority is intentional:
+   Featured → Hot → Popular → New → Play Together → category rails. */
+const usedOnHome=new Set(recent.map(g=>String(g.id)));
+const takeUnique=(list,limit)=>{const picked=[];for(const game of list){const id=String(game.id);if(usedOnHome.has(id))continue;usedOnHome.add(id);picked.push(game);if(picked.length>=limit)break}return picked};
+const featured=takeUnique(ranked.filter(g=>g.featured===true),5);
+const hot=takeUnique(ranked.filter(g=>g.is_hot===true),8);
+const popular=takeUnique(ranked.filter(g=>g.popular===true),8);
+const newest=takeUnique([...games].sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0)),7);
 const actualCategories=[...new Set(games.map(g=>String(g.category||'').trim()).filter(Boolean))];
 const preferred=['Adventure','Skill Games','Action','IO Games','Puzzle','Platform','Driving','Racing','Sports','Simulation','Shooting','Fighting'];
 actualCategories.sort((a,b)=>{const ai=preferred.findIndex(x=>x.toLowerCase()===a.toLowerCase()),bi=preferred.findIndex(x=>x.toLowerCase()===b.toLowerCase());return (ai<0?999:ai)-(bi<0?999:bi)||a.localeCompare(b)});
-const together=games.filter(g=>/multi|co.?op|together/i.test(String(g.category||''))||g.multiplayer===true||g.is_multiplayer===true).slice(0,12);
-const categoryMarkup=actualCategories.filter(cat=>!/multi|co.?op|together/i.test(cat)).map((cat,index)=>{const list=games.filter(g=>String(g.category||'').toLowerCase()===cat.toLowerCase());if(!list.length)return '';const title=cat.replace(/\b\w/g,c=>c.toUpperCase())+(/games?$/i.test(cat)?'':' Games');return '<section class="category-game-section category-band" data-category-section="'+esc(cat)+'"><div class="category-game-head"><h2>'+esc(title)+'</h2><a class="see-all-category" href="explore.html?category='+encodeURIComponent(cat)+'"><svg class="see-all-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3ZM5 5h6v2H7v10h10v-4h2v6H5V5Z" fill="currentColor"/></svg><span class="sr-only">See all</span></a></div><div class="game-rail category-game-rail" id="categoryRail'+index+'">'+gameCards(list.slice(0,14),'category-card')+'</div></section>'}).join('');
+const together=takeUnique(ranked.filter(g=>/multi|co.?op|together/i.test(String(g.category||''))||g.multiplayer===true||g.is_multiplayer===true),8);
+const categoryMarkup=actualCategories.filter(cat=>!/multi|co.?op|together/i.test(cat)).map((cat,index)=>{const list=takeUnique(ranked.filter(g=>String(g.category||'').toLowerCase()===cat.toLowerCase()),14);if(!list.length)return '';const title=cat.replace(/\b\w/g,c=>c.toUpperCase())+(/games?$/i.test(cat)?'':' Games');return '<section class="category-game-section category-band" data-category-section="'+esc(cat)+'"><div class="category-game-head"><h2>'+esc(title)+'</h2><a class="see-all-category" href="explore.html?category='+encodeURIComponent(cat)+'"><svg class="see-all-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3ZM5 5h6v2H7v10h10v-4h2v6H5V5Z" fill="currentColor"/></svg><span class="sr-only">See all</span></a></div><div class="game-rail category-game-rail" id="categoryRail'+index+'">'+gameCards(list.slice(0,14),'category-card')+'</div></section>'}).join('');
 const sidebarCategoryMarkup=actualCategories.filter(cat=>!/multi|co.?op|together/i.test(cat)).map((cat,index)=>{const low=cat.toLowerCase();const icon=/action|shoot|fight/.test(low)?'fa-bolt':/driv|racing/.test(low)?'fa-car-side':/sport/.test(low)?'fa-trophy':/puzz|skill|brain/.test(low)?'fa-puzzle-piece':/advent/.test(low)?'fa-compass':/simulat/.test(low)?'fa-gamepad':/platform/.test(low)?'fa-shapes':'fa-dice';return '<a class="division-side-link division-category-link" href="explore.html?category='+encodeURIComponent(cat)+'" title="View all '+esc(cat)+' games"><i class="fa-solid '+icon+'" aria-hidden="true"></i><span>'+esc(cat)+'</span></a>'}).join('');
 const adminSideLink=currentProfile?.role==='admin'&&user()?.email?.toLowerCase()==='admin.division.games@gmail.com'?'<a class="division-side-link" href="admin.html"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Admin Studio</span></a>':'';
 const sidebarMarkup='<button class="division-sidebar-backdrop" type="button" aria-label="Close navigation" hidden></button><aside class="division-sidebar" id="divisionSidebar" aria-label="Game navigation"><div class="division-sidebar-top"><span class="division-sidebar-label">PLAY</span><button class="division-sidebar-collapse" id="divisionSidebarCollapse" type="button" aria-label="Collapse sidebar" title="Collapse sidebar"><i class="fa-solid fa-angles-left" aria-hidden="true"></i></button></div><nav class="division-sidebar-nav"><a class="division-side-link is-active" href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span></a><a class="division-side-link" href="explore.html"><i class="fa-solid fa-compass" aria-hidden="true"></i><span>Explore games</span></a>'+(recent.length?'<a class="division-side-link" href="#recently-played"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i><span>Recently played</span></a>':'')+'<div class="division-sidebar-divider"></div><div class="division-sidebar-label division-sidebar-categories-label">CATEGORIES</div>'+sidebarCategoryMarkup+'</nav><div class="division-sidebar-bottom">'+adminSideLink+'<a class="division-side-link" href="settings.html"><i class="fa-solid fa-gear" aria-hidden="true"></i><span>Settings</span></a><a class="division-side-link" href="profile.html"><i class="fa-solid fa-user" aria-hidden="true"></i><span>Profile</span></a></div></aside>';
@@ -352,8 +356,24 @@ if(error||!Array.isArray(data))return;
 const counts={};data.forEach(row=>{counts[row.game_id]=(counts[row.game_id]||0)+1});
 games.forEach(g=>g.play_count=counts[g.id]||0);
 if(page==='home'){
- const topGrid=document.querySelector('.division-featured-mosaic');
- if(topGrid){const rankedNow=[...games].sort((a,b)=>homepageGameScore(b)-homepageGameScore(a)||new Date(b.created_at||0)-new Date(a.created_at||0));const picks=rankedNow.filter(g=>g.featured===true);topGrid.innerHTML=picks.slice(0,5).map(g=>gameCards([g],'today-featured-card')).join('')}
+ /* Refresh rankings without re-rendering the page or disturbing scroll.
+    Reuse the same exclusion order as the initial homepage render. */
+ const recentIds=new Set((()=>{try{return JSON.parse(localStorage.getItem('division_recent_games')||'[]').map(String)}catch{return []}})());
+ const rankedNow=[...games].sort((a,b)=>homepageGameScore(b)-homepageGameScore(a)||new Date(b.created_at||0)-new Date(a.created_at||0));
+ const used=new Set(recentIds);
+ const take=(list,limit)=>{const out=[];for(const game of list){const id=String(game.id);if(used.has(id))continue;used.add(id);out.push(game);if(out.length>=limit)break}return out};
+ const featuredNow=take(rankedNow.filter(g=>g.featured===true),5);
+ const hotNow=take(rankedNow.filter(g=>g.is_hot===true),8);
+ const popularNow=take(rankedNow.filter(g=>g.popular===true),8);
+ const newNow=take([...games].sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0)),7);
+ const featuredEl=document.querySelector('.division-featured-mosaic');
+ const hotEl=document.getElementById('hotGamesRail');
+ const popularEl=document.getElementById('popularGamesRail');
+ const newEl=document.getElementById('newGamesRail');
+ if(featuredEl)featuredEl.innerHTML=gameCards(featuredNow,'today-featured-card');
+ if(hotEl)hotEl.innerHTML=gameCards(hotNow,'hot-card');
+ if(popularEl)popularEl.innerHTML=gameCards(popularNow,'popular-card');
+ if(newEl)newEl.innerHTML=gameCards(newNow,'new-release-card');
 }
 }).catch(error=>console.info('Division play counts unavailable:',error?.message||error));
 return true;
