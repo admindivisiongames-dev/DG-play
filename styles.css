@@ -18790,3 +18790,125 @@ body[data-page="home"] .home-discovery .recently-played-grid > a.recent-card .ga
     max-height: 52px !important;
   }
 }
+
+
+/* Game page discovery rails: related games and local play history */
+body[data-page="game"] .game-discovery-section {
+  margin: 22px 0 0;
+  padding: 20px;
+  border-radius: 24px;
+  background: var(--surface, #f7fffd);
+  color: var(--ink, #101b49);
+  border: 1px solid var(--border, #d4e9e3);
+  min-width: 0;
+}
+body[data-page="game"] .game-discovery-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0 0 14px;
+}
+body[data-page="game"] .game-discovery-heading h2 {
+  margin: 0;
+  color: inherit;
+  font: 700 23px 'Space Grotesk', sans-serif;
+  letter-spacing: -.7px;
+}
+body[data-page="game"] .game-discovery-heading p {
+  margin: 4px 0 0;
+  color: var(--muted, #64746f);
+  font-size: 13px;
+}
+body[data-page="game"] .game-discovery-see-all {
+  flex: 0 0 auto;
+  color: var(--ink, #101b49);
+  font-size: 13px;
+  font-weight: 700;
+}
+body[data-page="game"] .game-discovery-rail {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 2px 12px;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+body[data-page="game"] .game-discovery-rail > .game-related-card {
+  display: flex;
+  flex: 0 0 clamp(165px, 22vw, 230px);
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 17px;
+  background: var(--surface-2, #edf6f3);
+  color: var(--ink, #101b49);
+  box-shadow: none;
+  scroll-snap-align: start;
+}
+body[data-page="game"] .game-discovery-rail > .game-related-card:hover {
+  transform: translateY(-3px);
+}
+body[data-page="game"] .game-discovery-rail .game-thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  min-height: 0;
+  object-fit: cover;
+  background: #dcece7;
+}
+body[data-page="game"] .game-discovery-rail .game-thumb-placeholder {
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(135deg, #15285d, #387f89);
+  font: 700 28px 'Space Grotesk', sans-serif;
+}
+body[data-page="game"] .game-discovery-rail .game-card-copy {
+  display: block;
+  padding: 11px 12px 13px;
+  min-width: 0;
+}
+body[data-page="game"] .game-discovery-rail .game-name {
+  display: -webkit-box;
+  overflow: hidden;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+:root[data-theme="dark"] body[data-page="game"] .game-discovery-section {
+  background: var(--surface, #151f25);
+  color: var(--ink, #f2f7f8);
+  border-color: var(--border, #2b3a42);
+}
+:root[data-theme="dark"] body[data-page="game"] .game-discovery-rail > .game-related-card {
+  background: var(--surface-2, #202d34);
+  color: #f2f7f8;
+}
+@media (max-width: 600px) {
+  body[data-page="game"] .game-discovery-section {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 18px;
+  }
+  body[data-page="game"] .game-discovery-heading h2 {
+    font-size: 20px;
+  }
+  body[data-page="game"] .game-discovery-rail {
+    gap: 10px;
+  }
+  body[data-page="game"] .game-discovery-rail > .game-related-card {
+    flex-basis: min(66vw, 205px);
+  }
+}
