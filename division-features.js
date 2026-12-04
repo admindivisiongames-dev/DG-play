@@ -128,46 +128,6 @@ function addHomeFeatures() {
     '<div class="division-request-list"></div>';
   dashboard.insertAdjacentElement('afterend', modal);
 
-  // A predictable daily pick: every visitor sees the same game for their local day.
-  const dayKey = () => {
-    const now = new Date();
-    return [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
-  };
-  const today = dayKey();
-  const dailyPool = [...cards].sort((a, b) => String(idOf(a)).localeCompare(String(idOf(b))));
-  const dailyIndex = Math.floor(new Date(today + 'T12:00:00').getTime() / 86400000) % dailyPool.length;
-  const dailyPick = dailyPool[dailyIndex];
-  if (dailyPick) {
-    const dailySection = document.createElement('section');
-    dailySection.className = 'division-game-of-day';
-    const pickCard = dailyPick.cloneNode(true);
-    pickCard.className = 'game-card division-game-of-day-card';
-    pickCard.removeAttribute('data-explore-id');
-    dailySection.innerHTML =
-      '<div class="division-feature-copy"><span class="eyebrow">TODAY’S PICK</span>' +
-      '<h2>Game of<br><em>the day.</em></h2>' +
-      '<a class="division-pick-cta" href="' + escapeHTML(pickCard.href) + '">Play now <span aria-hidden="true">↗</span></a></div>' +
-      '<div class="division-pick-art-wrap"></div>';
-    dailySection.append(pickCard);
-    dashboard.append(dailySection);
-  }
-
-  const daily = stored.daily && stored.daily.date === today
-    ? stored.daily
-    : { date: today, unique: [] };
-  const dailyUnique = Array.isArray(daily.unique) ? daily.unique : [];
-  const challenge = document.createElement('section');
-  challenge.className = 'division-daily-challenge panel';
-  challenge.innerHTML =
-    '<div class="mission-copy"><h2>Daily challenge</h2><p>Play 3 different games today.</p></div>' +
-    '<div class="division-challenge-progress"><div class="mission-progress-top"><span>PROGRESS</span><strong>' +
-    Math.min(dailyUnique.length, 3) + '<small> / 3</small></strong></div>' +
-    '<div class="mission-steps">' +
-      [0,1,2].map(step => '<span class="mission-step' + (dailyUnique.length > step ? ' is-complete' : '') + '">' +
-        (dailyUnique.length > step ? '✓' : String(step + 1)) + '</span>').join('') +
-    '</div><div class="division-challenge-track"><span style="width:' +
-    Math.min(dailyUnique.length, 3) / 3 * 100 + '%"></span></div></div>';
-  dashboard.append(challenge);
   if (recent.length && recentNode) dashboard.insertAdjacentElement('afterend', recentNode);
   else if (recent.length && !recentNode) {
     const createdRecent = home.querySelector('#recently-played');
