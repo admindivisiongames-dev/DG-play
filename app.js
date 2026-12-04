@@ -300,6 +300,29 @@ const values={
 'GAME_DEVELOPER':esc(g.developer_name||'Division')
 };
 for(const [key,value] of Object.entries(values))markup=markup.replace('<!-- '+key+' -->',value);
+
+// Game-page recommendations use the published catalogue and the current game's category/tags.
+const currentId=String(g.id);
+const currentCategory=normalizeSearchText(g.category||'');
+const currentTags=(Array.isArray(g.tags)?g.tags:String(g.tags||'').split(/[;,]/)).map(normalizeSearchText).filter(Boolean);
+const similarRanked=games.filter(item=>String(item.id)!==currentId).map(item=>{
+  const categoryMatch=!!currentCategory&&normalizeSearchText(item.category||'')===currentCategory;
+  const itemTags=(Array.isArray(item.tags)?item.tags:String(item.tags||'').split(/[;,]/)).map(normalizeSearchText).filter(Boolean);
+  const sharedTags=itemTags.filter(tag=>currentTags.includes(tag)).length;
+  const score=(categoryMatch?100:0)+(sharedTags*25)+(item.recommended===true?12:0)+(item.popular===true?8:0)+(item.featured===true?5:0)+(item.is_hot===true?3:0);
+  return {item,score};
+}).sort((a,b)=>b.score-a.score||Number(b.item.play_count||0)-Number(a.item.play_count||0));
+const similar=(similarRanked.some(entry=>entry.score>0)?similarRanked.filter(entry=>entry.score>0):similarRanked).slice(0,8).map(entry=>entry.item);
+const similarMarkup=similar.length?gameCards(similar,'game-related-card'):'';
+
+// Combine this browser's recent plays with the signed-in user's synced play history.
+const localRecent=(()=>{try{const saved=JSON.parse(localStorage.getItem('division_recent_games')||'[]');return Array.isArray(saved)?saved:[]}catch{return []}})();
+const recentIds=[...new Set([...localRecent,...historyIds].map(String))].filter(gameId=>gameId!==currentId);
+const recentlyPlayed=recentIds.map(gameId=>games.find(item=>String(item.id)===gameId)).filter(Boolean).slice(0,8);
+const recentMarkup=recentlyPlayed.length?gameCards(recentlyPlayed,'game-related-card'):'';
+markup=markup.replace('<!-- GAME_SIMILAR_GAMES -->',similarMarkup).replace('<!-- GAME_RECENTLY_PLAYED -->',recentMarkup);
+if(!similar.length)markup=markup.replace(/<section\\b(?=[^>]*\\bid=["']similar-games-section["'])[\\s\\S]*?<\\/section>/i,'');
+if(!recentlyPlayed.length)markup=markup.replace(/<section\\b(?=[^>]*\\bid=["']recently-played-section["'])[\\s\\S]*?<\\/section>/i,'');
 return shell(markup);
 }
 function toast(msg){let t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.append(t);setTimeout(()=>t.remove(),2600)}
