@@ -19468,3 +19468,284 @@ body[data-page="home"] .home-discovery .division-about-content .division-about-c
     padding-left:12px !important;
   }
 }
+
+
+/* =========================================================
+   DIVISION DARK THEME — final theme layer
+   Controlled by html[data-theme="dark"]; all existing layouts
+   and game artwork remain unchanged.
+   ========================================================= */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg:#101512;
+  --panel:#171e1a;
+  --panel2:#202923;
+  --line:#354139;
+  --text:#f1f5f1;
+  --muted:#a5b2aa;
+  --orange:#ff8aa8;
+  --green:#a9e66d;
+  --surface:#171e1a;
+  --surface-2:#202923;
+  --surface-3:#29352d;
+  --ink:#f1f5f1;
+  --ink-soft:#c0cbc3;
+  --border:#354139;
+  --muted-ink:#a5b2aa;
+  --arc-bg:#101512;
+  --arc-panel:#171e1a;
+  --arc-panel-soft:#202923;
+  --arc-text:#f1f5f1;
+  --arc-muted:#a5b2aa;
+  --arc-line:#354139;
+}
+html[data-theme="dark"] body,
+html[data-theme="dark"] body[data-page="home"],
+html[data-theme="dark"] body[data-page] {
+  background:#101512 !important;
+  color:#f1f5f1 !important;
+}
+html[data-theme="dark"] #division-shell,
+html[data-theme="dark"] #app,
+html[data-theme="dark"] main,
+html[data-theme="dark"] .home-discovery,
+html[data-theme="dark"] .page,
+html[data-theme="dark"] .game-shell,
+html[data-theme="dark"] .explore-page,
+html[data-theme="dark"] .profile-content,
+html[data-theme="dark"] .settings-layout,
+html[data-theme="dark"] .admin-layout {
+  background:transparent !important;
+  color:#f1f5f1 !important;
+}
+html[data-theme="dark"] #division-header .topbar,
+html[data-theme="dark"] .topbar,
+html[data-theme="dark"] .division-sidebar,
+html[data-theme="dark"] .side-menu,
+html[data-theme="dark"] .admin-sidebar,
+html[data-theme="dark"] .profile-tabs,
+html[data-theme="dark"] .settings-nav {
+  background:#171e1a !important;
+  color:#f1f5f1 !important;
+  border-color:#354139 !important;
+  box-shadow:0 8px 28px rgba(0,0,0,.22) !important;
+}
+html[data-theme="dark"] #app [class*="card"],
+html[data-theme="dark"] #app [class*="panel"],
+html[data-theme="dark"] #app [class*="modal"],
+html[data-theme="dark"] #app [class*="tile"],
+html[data-theme="dark"] #app [class*="metric"],
+html[data-theme="dark"] #app [class*="stat"],
+html[data-theme="dark"] #app [class*="box"],
+html[data-theme="dark"] #app [class*="section"][class*="feature"],
+html[data-theme="dark"] #app .game-rail-section,
+html[data-theme="dark"] #app .all-games-section,
+html[data-theme="dark"] #app .category-game-section,
+html[data-theme="dark"] #app .division-about,
+html[data-theme="dark"] #app .division-featured-today,
+html[data-theme="dark"] #app .division-popular-browse,
+html[data-theme="dark"] #app .division-xp-card,
+html[data-theme="dark"] #app .public-profile-head,
+html[data-theme="dark"] #app .admin-private-profile,
+html[data-theme="dark"] #app .empty-state,
+html[data-theme="dark"] #app .game-detail-bar,
+html[data-theme="dark"] #app .game-about,
+html[data-theme="dark"] #app .developer-card,
+html[data-theme="dark"] #app .comments-panel,
+html[data-theme="dark"] #app .profile-head,
+html[data-theme="dark"] #app .profile-tab-panel,
+html[data-theme="dark"] #app .profile-settings-card,
+html[data-theme="dark"] #app .auth-box,
+html[data-theme="dark"] #app .auth-card,
+html[data-theme="dark"] #app .panic-setup-card,
+html[data-theme="dark"] #app .division-request-form,
+html[data-theme="dark"] #app .division-request-board,
+html[data-theme="dark"] #app .division-report-form,
+html[data-theme="dark"] #app .division-feature-panel {
+  background:#171e1a !important;
+  color:#f1f5f1 !important;
+  border-color:#354139 !important;
+  box-shadow:0 10px 30px rgba(0,0,0,.18) !important;
+}
+html[data-theme="dark"] #app [class*="card"] [class*="card"],
+html[data-theme="dark"] #app [class*="panel"] [class*="panel"],
+html[data-theme="dark"] #app .metric,
+html[data-theme="dark"] #app .stat,
+html[data-theme="dark"] #app .division-stat-grid>div,
+html[data-theme="dark"] #app .division-admin-item,
+html[data-theme="dark"] #app .profile-setting-summary,
+html[data-theme="dark"] #app .game-card-copy {
+  background:#202923 !important;
+  color:#f1f5f1 !important;
+  border-color:#354139 !important;
+}
+html[data-theme="dark"] #app *,
+html[data-theme="dark"] #division-header *,
+html[data-theme="dark"] #division-footer * {
+  border-color:inherit;
+}
+html[data-theme="dark"] #app h1,
+html[data-theme="dark"] #app h2,
+html[data-theme="dark"] #app h3,
+html[data-theme="dark"] #app h4,
+html[data-theme="dark"] #app strong,
+html[data-theme="dark"] #app label,
+html[data-theme="dark"] #app .section-head,
+html[data-theme="dark"] #app .game-name,
+html[data-theme="dark"] #app .page-title,
+html[data-theme="dark"] #app .profile-username,
+html[data-theme="dark"] #app .admin-title,
+html[data-theme="dark"] #division-header .brand,
+html[data-theme="dark"] #division-header .nav,
+html[data-theme="dark"] #division-header .account-name,
+html[data-theme="dark"] #division-footer {
+  color:#f1f5f1 !important;
+}
+html[data-theme="dark"] #app p,
+html[data-theme="dark"] #app small,
+html[data-theme="dark"] #app .muted,
+html[data-theme="dark"] #app .subtitle,
+html[data-theme="dark"] #app .description,
+html[data-theme="dark"] #app .help-text,
+html[data-theme="dark"] #app .section-head p,
+html[data-theme="dark"] #app .division-about-lead,
+html[data-theme="dark"] #app .division-about-content>p,
+html[data-theme="dark"] #app .division-admin-item small,
+html[data-theme="dark"] #app .division-request-vote p,
+html[data-theme="dark"] #app .division-request-vote small {
+  color:#a5b2aa !important;
+}
+html[data-theme="dark"] #app a:not(.btn):not(.game-card):not(.division-about-cta),
+html[data-theme="dark"] #division-header a {
+  color:#c5e99a;
+}
+html[data-theme="dark"] #app input,
+html[data-theme="dark"] #app textarea,
+html[data-theme="dark"] #app select,
+html[data-theme="dark"] #division-header input,
+html[data-theme="dark"] #app .field,
+html[data-theme="dark"] #app .header-search,
+html[data-theme="dark"] #division-header .header-search {
+  background:#202923 !important;
+  color:#f1f5f1 !important;
+  border-color:#46554b !important;
+  box-shadow:none !important;
+}
+html[data-theme="dark"] #app input::placeholder,
+html[data-theme="dark"] #app textarea::placeholder,
+html[data-theme="dark"] #division-header input::placeholder {
+  color:#87958c !important;
+}
+html[data-theme="dark"] #app button:not(.btn):not(.chip),
+html[data-theme="dark"] #app .chip,
+html[data-theme="dark"] #division-header .header-icon-link,
+html[data-theme="dark"] #division-header .panic-key {
+  background:#26332b !important;
+  color:#eaf2eb !important;
+  border-color:#46554b !important;
+}
+html[data-theme="dark"] #app .btn.primary,
+html[data-theme="dark"] #app button.primary,
+html[data-theme="dark"] #app .division-about-cta,
+html[data-theme="dark"] #division-header .btn.primary {
+  background:#a9e66d !important;
+  color:#172316 !important;
+  border-color:#a9e66d !important;
+}
+html[data-theme="dark"] #app .btn:not(.primary),
+html[data-theme="dark"] #division-header .btn:not(.primary) {
+  background:#26332b !important;
+  color:#edf4ee !important;
+  border-color:#46554b !important;
+}
+html[data-theme="dark"] #app .eyebrow,
+html[data-theme="dark"] #app .category-label,
+html[data-theme="dark"] #app .verified-badge {
+  color:#b9ed88 !important;
+}
+html[data-theme="dark"] #app .division-about {
+  background:linear-gradient(135deg,#18231e 0%,#1a2228 100%) !important;
+  border:1px solid #35483d !important;
+}
+html[data-theme="dark"] #app .division-about-content>.eyebrow {
+  background:#253b30 !important;
+  color:#b9ed88 !important;
+  border-color:#3d5c48 !important;
+}
+html[data-theme="dark"] #app .division-about-content>h2,
+html[data-theme="dark"] #app .division-about-content>h3 {
+  color:#f1f5f1 !important;
+}
+html[data-theme="dark"] #app .division-about-content .division-about-cta {
+  background:#a9e66d !important;
+  color:#172316 !important;
+  border-color:#a9e66d !important;
+}
+html[data-theme="dark"] #app .game-card,
+html[data-theme="dark"] #app .explore-card,
+html[data-theme="dark"] #app .game-rail .game-card {
+  background:#171e1a !important;
+  border-color:#354139 !important;
+}
+html[data-theme="dark"] #app .game-thumb-placeholder {
+  background:#29352d !important;
+  color:#dce8dd !important;
+}
+html[data-theme="dark"] #app .data-table,
+html[data-theme="dark"] #app table,
+html[data-theme="dark"] #app th,
+html[data-theme="dark"] #app td {
+  background:#171e1a !important;
+  color:#eaf1eb !important;
+  border-color:#354139 !important;
+}
+html[data-theme="dark"] #app tr:nth-child(even) td {
+  background:#202923 !important;
+}
+html[data-theme="dark"] #division-footer {
+  background:#141b17 !important;
+  color:#a5b2aa !important;
+  border-color:#354139 !important;
+}
+html[data-theme="dark"] .division-notification-panel,
+html[data-theme="dark"] .header-search-results,
+html[data-theme="dark"] .category-overlay,
+html[data-theme="dark"] .panic-setup-card,
+html[data-theme="dark"] .toast,
+html[data-theme="dark"] .division-feature-toast {
+  background:#1b241e !important;
+  color:#f1f5f1 !important;
+  border-color:#46554b !important;
+}
+html[data-theme="dark"] #divisionThemeToggle {
+  min-width:38px;
+  min-height:38px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:8px 10px;
+  border:1px solid #46554b;
+  border-radius:11px;
+  background:#26332b;
+  color:#dff2d1;
+  cursor:pointer;
+}
+html[data-theme="dark"] #divisionThemeToggle:hover {
+  background:#314337;
+}
+html:not([data-theme="dark"]) #divisionThemeToggle {
+  min-width:38px;
+  min-height:38px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:8px 10px;
+  border:1px solid #d5e8e1;
+  border-radius:11px;
+  background:#f0fbf7;
+  color:#173a35;
+  cursor:pointer;
+}
+@media(max-width:560px) {
+  #divisionThemeToggle { min-width:34px !important; min-height:34px !important; padding:7px !important; }
+}
