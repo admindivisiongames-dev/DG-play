@@ -18620,7 +18620,6 @@ body[data-page="explore"] .explore-all-grid > a.game-card.explore-card-image-onl
     margin:0 !important;
   }
   #division-header .topbar .panic-key,
-  #division-header .topbar .division-theme-toggle,
   #division-header .topbar .actions > a {
     flex:0 0 auto !important;
     min-height:38px !important;
@@ -18629,60 +18628,8 @@ body[data-page="explore"] .explore-all-grid > a.game-card.explore-card-image-onl
     margin-left:0 !important;
     gap:7px !important;
   }
-  #division-header .division-theme-toggle {
-    width:auto !important;
-    min-width:94px !important;
-    height:38px !important;
-    padding:0 12px !important;
-    border-radius:22px !important;
-    gap:8px !important;
-  }
-  #division-header .division-theme-toggle svg {
-    width:16px !important;
-    height:16px !important;
-    flex:0 0 16px !important;
-  }
-  #division-header .header-action-label {
-    display:inline-flex !important;
-    align-items:center !important;
-    font-size:12px !important;
-    font-weight:650 !important;
-    line-height:1 !important;
-    white-space:nowrap !important;
-  }
-  #division-header .account-pill {
-    display:inline-flex !important;
-    align-items:center !important;
-    justify-content:flex-start !important;
-    gap:8px !important;
-    min-height:38px !important;
-    max-width:190px !important;
-    padding:3px 12px 3px 4px !important;
-  }
-  #division-header .account-pill .avatar {
-    width:30px !important;
-    height:30px !important;
-    flex:0 0 30px !important;
-  }
-  #division-header .account-name {
-    display:block !important;
-    max-width:126px !important;
-    overflow:hidden !important;
-    text-overflow:ellipsis !important;
-    white-space:nowrap !important;
-    font-size:13px !important;
-    line-height:1.2 !important;
-  }
-  #division-shell { padding-top:80px !important; }
-  body[data-page="home"] .division-sidebar {
-    top:80px !important;
-    height:calc(100vh - 96px) !important;
-    max-height:calc(100vh - 96px) !important;
-  }
-}
-@media (min-width:901px) and (max-width:1120px) {
+  @media (min-width:901px) and (max-width:1120px) {
   #division-header .account-name,
-  #division-header .division-theme-toggle .header-action-label,
   #division-header .topbar .actions > a .header-action-label {
     display:none !important;
   }
@@ -18692,14 +18639,7 @@ body[data-page="explore"] .explore-all-grid > a.game-card.explore-card-image-onl
     padding:3px !important;
     justify-content:center !important;
   }
-  #division-header .division-theme-toggle {
-    width:38px !important;
-    min-width:38px !important;
-    padding:0 !important;
-    justify-content:center !important;
-  }
-}
-@media (max-width:900px) {
+  @media (max-width:900px) {
   #division-header .header-action-label,
   #division-header .account-name { display:none !important; }
 }
@@ -18878,7 +18818,6 @@ body[data-page="signup"] .auth-box > p {
 }
 #division-header .topbar .actions > a > i,
 #division-header .topbar .actions > a > svg,
-#division-header .division-theme-toggle > svg,
 #division-header .panic-key > i {
   display:block !important;
   width:16px !important;
