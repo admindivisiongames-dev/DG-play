@@ -16,9 +16,13 @@
     if (meta) meta.setAttribute('content', dark ? '#101512' : '#74ead5');
     const button = document.getElementById('divisionThemeToggle');
     if (button) {
-      button.innerHTML = dark
-        ? '<i class="fa-solid fa-sun" aria-hidden="true"></i>'
-        : '<i class="fa-solid fa-moon" aria-hidden="true"></i>';
+      const mode = dark ? 'dark' : 'light';
+      if (button.dataset.mode !== mode) {
+        button.innerHTML = dark
+          ? '<i class="fa-solid fa-sun" aria-hidden="true"></i>'
+          : '<i class="fa-solid fa-moon" aria-hidden="true"></i>';
+        button.dataset.mode = mode;
+      }
       button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
       button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
       button.setAttribute('aria-pressed', String(dark));
