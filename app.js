@@ -325,8 +325,8 @@ const recentIds=[...new Set([...localRecent,...historyIds].map(String))].filter(
 const recentlyPlayed=recentIds.map(gameId=>games.find(item=>String(item.id)===gameId)).filter(Boolean).slice(0,8);
 const recentMarkup=recentlyPlayed.length?gameCards(recentlyPlayed,'game-related-card'):'';
 markup=markup.replace('<!-- GAME_SIMILAR_GAMES -->',similarMarkup).replace('<!-- GAME_RECENTLY_PLAYED -->',recentMarkup);
-if(!similar.length)markup=markup.replace(/<section\\b(?=[^>]*\\bid=["']similar-games-section["'])[\\s\\S]*?<\\/section>/i,'');
-if(!recentlyPlayed.length)markup=markup.replace(/<section\\b(?=[^>]*\\bid=["']recently-played-section["'])[\\s\\S]*?<\\/section>/i,'');
+if(!similar.length)markup=markup.replace(/<section\b(?=[^>]*\bid=["']similar-games-section["'])[\s\S]*?<\/section>/i,'');
+if(!recentlyPlayed.length)markup=markup.replace(/<section\b(?=[^>]*\bid=["']recently-played-section["'])[\s\S]*?<\/section>/i,'');
 return shell(markup);
 }
 function toast(msg){let t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.append(t);setTimeout(()=>t.remove(),2600)}
