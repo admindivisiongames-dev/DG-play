@@ -228,7 +228,7 @@ let u=user();
 if(!u||u.email.toLowerCase()!=='admin.division.games@gmail.com'||currentProfile?.role!=='admin')return shell('<div class="page"><div class="panel"><h1 class="page-title">Admin access restricted</h1><p class="muted">Sign in with the authorized administrator account to continue.</p><a class="btn primary" href="login.html">Admin Login</a></div></div>');
 const template=document.getElementById('admin-template');
 if(!template)return shell('<div class="page"><div class="panel"><h1>Admin template missing</h1></div></div>');
-const rows=games.map(g=>'<tr><td>'+esc(g.name)+'</td><td>'+esc(g.category)+'</td><td class="status">'+(g.published?'Published':'Draft')+'</td><td><button class="btn" data-edit="'+esc(g.id)+'">Edit</button> <button class="btn" data-toggle="'+esc(g.id)+'">'+(g.published?'Unpublish':'Publish')+'</button> <button class="btn" data-remove="'+esc(g.id)+'">Delete</button></td></tr>').join('');
+const rows=games.map(g=>'<tr data-game-status="'+(g.published?'published':'unpublished')+'" data-game-search="'+esc((g.name+' '+g.category).toLowerCase())+'"><td>'+esc(g.name)+'</td><td>'+esc(g.category)+'</td><td class="status">'+(g.published?'Published':'Unpublished')+'</td><td><button class="btn" data-edit="'+esc(g.id)+'">Edit</button> <button class="btn" data-toggle="'+esc(g.id)+'">'+(g.published?'Unpublish':'Publish')+'</button> <button class="btn" data-remove="'+esc(g.id)+'">Delete</button></td></tr>').join('');
 return shell(template.innerHTML.replace('<!-- ADMIN_GAME_ROWS -->',rows));
 }
 function setGameSeo(game){
@@ -472,7 +472,16 @@ document.querySelectorAll('.home-discovery>[data-category-section],.home-discove
 const explore=$('#popular');if(explore)explore.hidden=false;
 
 }
-function bind(){setupDivisionNotifications();if(page==='admin')setupAdminBroadcast();
+function setupAdminGameFilters(){
+const search=$('#adminGameSearch'),status=$('#adminGameStatusFilter'),body=$('#adminGames'),count=$('#adminGameFilterCount');
+if(!body||(!search&&!status))return;
+const apply=()=>{const q=String(search?.value||'').trim().toLowerCase(),s=String(status?.value||'all');let visible=0,total=0;
+body.querySelectorAll('tr[data-game-status]').forEach(row=>{total++;const matchesStatus=s==='all'||row.dataset.gameStatus===s;const matchesSearch=!q||String(row.dataset.gameSearch||'').includes(q);const show=matchesStatus&&matchesSearch;row.hidden=!show;if(show)visible++});
+if(count)count.textContent='Showing '+visible+' of '+total+' games';
+};
+search?.addEventListener('input',apply);status?.addEventListener('change',apply);apply();
+}
+function bind(){setupDivisionNotifications();if(page==='admin'){setupAdminBroadcast();setupAdminGameFilters();}
 const panic=$('#panicKey');if(panic)panic.onclick=()=>{try{panicGo()}catch{openPanicSetup(true)}};
 const top=$('#topSearch'),clearTop=$('#clearTopSearch');
 const initialSearch=new URLSearchParams(location.search).get('search')||'';
