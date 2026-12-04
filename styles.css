@@ -15152,333 +15152,7 @@ body[data-page="home"] .home-discovery .section-head h2 {
   filter: brightness(.96);
 }
 
-html[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #121723;
-  --panel: #1b2230;
-  --panel2: #222b3a;
-  --line: #303b4d;
-  --text: #f3f5fb;
-  --muted: #a8b3c5;
-}
-
-html[data-theme="dark"] body {
-  background: #121723!important;
-  color: #f3f5fb!important;
-}
-
-html[data-theme="dark"] #division-header {
-  background: #171e2b!important;
-  border-bottom-color: #2d3748!important;
-  box-shadow: 0 5px 18px #0003!important;
-}
-
-html[data-theme="dark"] #division-header .topbar {
-  background: #171e2b!important;
-  color: #f3f5fb!important;
-}
-
-html[data-theme="dark"] #division-header .brand {
-  color: #f3f5fb!important;
-}
-
-html[data-theme="dark"] #division-header .header-search {
-  background: #222b3a!important;
-  border-color: #354155!important;
-  color: #b7c3d5!important;
-}
-
-html[data-theme="dark"] #division-header .header-search input {
-  color: #f3f5fb!important;
-}
-
-html[data-theme="dark"] #division-header .header-search input::placeholder {
-  color: #9aa8bc!important;
-}
-
-html[data-theme="dark"] #division-header .division-theme-toggle {
-  background: #303b4d!important;
-  color: #ffe48a!important;
-}
-
-html[data-theme="dark"] #division-header .btn.ghost {
-  background: #273144!important;
-  color: #f3f5fb!important;
-}
-
-html[data-theme="dark"] #division-header .account-pill {
-  background: #303b4d!important;
-  color: #f3f5fb!important;
-}
-
-html[data-theme="dark"] .division-sidebar {
-  background: #171e2b!important;
-  border-color: #2d3748!important;
-  color: #eaf0fa!important;
-}
-
-html[data-theme="dark"] .division-side-link {
-  color: #c2ccdc!important;
-}
-
-html[data-theme="dark"] .division-side-link:hover,html[data-theme="dark"] .division-side-link.is-active {
-  background: #2a3548!important;
-  color: #74ead5!important;
-}
-
-html[data-theme="dark"] .division-sidebar-divider {
-  background: #303b4d!important;
-}
-
-html[data-theme="dark"] .home-discovery .section-head h2,html[data-theme="dark"] .all-games-section .section-head h2,html[data-theme="dark"] .game-rail-section .section-head h2 {
-  color: #f3f5fb!important;
-}
-
-html[data-theme="dark"] .game-name {
-  color: #f3f5fb!important;
-}
-
-html[data-theme="dark"] .game-card .game-thumb {
-  background: #263044!important;
-}
-
-html[data-theme="dark"] .game-card .game-thumb.image-missing {
-  background: #263044!important;
-}
-
-html[data-theme="dark"] .popular-games-section {
-  background: #51471c!important;
-  border-color: #655824!important;
-  color: #fff4b8!important;
-}
-
-html[data-theme="dark"] .popular-games-section .section-head h2 {
-  color: #fff4b8!important;
-}
-
-html[data-theme="dark"] .new-games-section {
-  background: #302544!important;
-  border-color: #47345f!important;
-}
-
-html[data-theme="dark"] .new-games-section .section-head h2 {
-  color: #eadbff!important;
-}
-
-html[data-theme="dark"] .play-together-section {
-  background: #3a2432!important;
-  border-color: #563447!important;
-  border-radius: 22px;
-  padding: 14px 18px;
-}
-
-html[data-theme="dark"] .play-together-section .section-head h2 {
-  color: #ffd0e5!important;
-}
-
-html[data-theme="dark"] .category-band {
-  border-radius: 22px;
-  padding: 14px 18px;
-  margin: 12px 0 22px;
-  background: #24364a!important;
-  color: #edf5ff!important;
-}
-
-html[data-theme="dark"] .category-band:nth-of-type(2n) {
-  background: #283b34!important;
-}
-
-html[data-theme="dark"] .category-band:nth-of-type(3n) {
-  background: #3a2d48!important;
-}
-
-html[data-theme="dark"] .category-band:nth-of-type(4n) {
-  background: #49302f!important;
-}
-
-html[data-theme="dark"] .category-band .section-head h2,html[data-theme="dark"] .category-band h2 {
-  color: #f3f5fb!important;
-}
-
-html[data-theme="dark"] #popular {
-  background: #39351b!important;
-  color: #f5f0cf!important;
-}
-
-html[data-theme="dark"] #popular .game-card {
-  background: transparent!important;
-}
-
-html[data-theme="dark"] .all-games-section {
-  color: #f3f5fb!important;
-}
-
-html[data-theme="dark"] .panel,html[data-theme="dark"] .settings-layout>.panel,html[data-theme="dark"] .side-menu {
-  background: #1b2230!important;
-  color: #f3f5fb!important;
-  border-color: #303b4d!important;
-  box-shadow: none!important;
-}
-
-html[data-theme="dark"] .page-title,html[data-theme="dark"] .panel h1,html[data-theme="dark"] .panel h2,html[data-theme="dark"] .panel h3 {
-  color: #f3f5fb!important;
-}
-
-html[data-theme="dark"] .muted,html[data-theme="dark"] .page p.muted {
-  color: #a8b3c5!important;
-}
-
-html[data-theme="dark"] .field,html[data-theme="dark"] input,html[data-theme="dark"] textarea,html[data-theme="dark"] select {
-  background: #222b3a!important;
-  color: #f3f5fb!important;
-  border-color: #3a465a!important;
-}
-
-html[data-theme="dark"] .field::placeholder,html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder {
-  color: #94a3b8!important;
-}
-
-html[data-theme="dark"] .btn:not(.primary):not(.lime) {
-  background: #2b3548!important;
-  color: #f3f5fb!important;
-  border-color: #3b465a!important;
-}
-
-html[data-theme="dark"] .side-menu a {
-  color: #c2ccdc!important;
-}
-
-html[data-theme="dark"] .side-menu a.active,html[data-theme="dark"] .side-menu a:hover {
-  background: #34445b!important;
-  color: #74ead5!important;
-}
-
-html[data-theme="dark"] .setting-row {
-  border-color: #303b4d!important;
-}
-
-html[data-theme="dark"] .profile-head,html[data-theme="dark"] .profile-tabs,html[data-theme="dark"] .profile-tab-panel,html[data-theme="dark"] .profile-settings-card {
-  background: #1b2230!important;
-  color: #f3f5fb!important;
-}
-
-html[data-theme="dark"] .profile-tab-panel h2,html[data-theme="dark"] .profile-settings-card h2 {
-  color: #f3f5fb!important;
-}
-
-html[data-theme="dark"] .profile-setting-summary {
-  color: #f3f5fb!important;
-  border-color: #303b4d!important;
-}
-
-html[data-theme="dark"] .profile-setting-summary span {
-  background: #222b3a!important;
-  color: #c2ccdc!important;
-}
-
-html[data-theme="dark"] .stat {
-  background: #263246!important;
-  color: #f3f5fb!important;
-}
-
-html[data-theme="dark"] .stat:nth-child(2) {
-  background: #302744!important;
-}
-
-html[data-theme="dark"] .stat:nth-child(3) {
-  background: #24394a!important;
-}
-
-html[data-theme="dark"] .stat strong,html[data-theme="dark"] .stat span {
-  color: #f3f5fb!important;
-}
-
-html[data-theme="dark"] .data-table th,html[data-theme="dark"] .data-table td {
-  color: #dce5f2!important;
-  border-color: #303b4d!important;
-}
-
-html[data-theme="dark"] .table-wrap,html[data-theme="dark"] .metric {
-  background: #1b2230!important;
-  color: #f3f5fb!important;
-}
-
-html[data-theme="dark"] .game-player-card,html[data-theme="dark"] .game-detail-bar,html[data-theme="dark"] .game-about,html[data-theme="dark"] .developer-card,html[data-theme="dark"] .comments-panel {
-  background: #1b2230!important;
-  color: #f3f5fb!important;
-}
-
-html[data-theme="dark"] .game-title-block h1,html[data-theme="dark"] .game-about h2,html[data-theme="dark"] .game-about h3,html[data-theme="dark"] .developer-card h2,html[data-theme="dark"] .comments-panel h2 {
-  color: #f3f5fb!important;
-}
-
-html[data-theme="dark"] .game-about p {
-  color: #c2ccdc!important;
-}
-
-html[data-theme="dark"] .comment-item {
-  background: #263246!important;
-  color: #f3f5fb!important;
-}
-
-html[data-theme="dark"] .comment-reply {
-  background: #1b2230!important;
-}
-
-html[data-theme="dark"] .footer {
-  border-color: #303b4d!important;
-  color: #93a1b5!important;
-}
-
-html[data-theme="dark"] .empty-state,html[data-theme="dark"] .game-grid .empty-state {
-  background: #1b2230!important;
-  color: #f3f5fb!important;
-  border-color: #3a465a!important;
-}
-
-html[data-theme="dark"] .header-search-results,html[data-theme="dark"] .division-notification-panel,html[data-theme="dark"] .panic-setup-card {
-  background: #1b2230!important;
-  color: #f3f5fb!important;
-  border-color: #303b4d!important;
-}
-
-html[data-theme="dark"] .division-featured-today {
-  background: #1b2230!important;
-  color: #f3f5fb!important;
-}
-
-html[data-theme="dark"] .division-featured-heading h2 {
-  color: #f3f5fb!important;
-}
-
-html[data-theme="dark"] .division-discovery-tile {
-  background: #202b3a!important;
-  color: #f3f5fb!important;
-}
-
-html[data-theme="dark"] .division-discovery-tile strong,html[data-theme="dark"] .division-discovery-tile span {
-  color: #f3f5fb!important;
-}
-
-html[data-theme="dark"] .rail-arrow {
-  background: #263246!important;
-  color: #f3f5fb!important;
-  border-color: #3a465a!important;
-}
-
-html[data-theme="dark"] .game-rail::-webkit-scrollbar-track {
-  background: #202b3a!important;
-}
-
-html[data-theme="dark"] .game-rail::-webkit-scrollbar-thumb {
-  background: #46556d!important;
-}
-
 @media(max-width:600px) {
-  html[data-theme="dark"] .category-band {
-    padding: 12px 13px;
-    border-radius: 18px;
-  }
 }
 
 @media(max-width:600px) {
@@ -15909,86 +15583,6 @@ body[data-page="home"] .home-discovery .popular-games-section .game-rail>.game-c
   }
 }
 
-/* Dark-mode contrast and softer surfaces across homepage UI */
-
-html[data-theme="dark"] body[data-page="home"] .home-discovery,
-html[data-theme="dark"] body[data-page="home"] .all-games-section,
-html[data-theme="dark"] body[data-page="home"] .popular-games-section,
-html[data-theme="dark"] body[data-page="home"] .for-you-section {
-  color: #eef3fb!important;
-}
-
-html[data-theme="dark"] body[data-page="home"] .home-discovery h1,
-html[data-theme="dark"] body[data-page="home"] .home-discovery h2,
-html[data-theme="dark"] body[data-page="home"] .home-discovery h3,
-html[data-theme="dark"] body[data-page="home"] .home-discovery .section-title,
-html[data-theme="dark"] body[data-page="home"] .home-discovery .section-head,
-html[data-theme="dark"] body[data-page="home"] .home-discovery .category-game-head,
-html[data-theme="dark"] body[data-page="home"] .all-games-section h2,
-html[data-theme="dark"] body[data-page="home"] .all-games-section h3 {
-  color: #f4f7fc!important;
-}
-
-html[data-theme="dark"] body[data-page="home"] .home-discovery p,
-html[data-theme="dark"] body[data-page="home"] .home-discovery small,
-html[data-theme="dark"] body[data-page="home"] .home-discovery .muted,
-html[data-theme="dark"] body[data-page="home"] .home-discovery .section-subtitle {
-  color: #c1ccdc!important;
-}
-
-html[data-theme="dark"] body[data-page="home"] .all-games-section #gameGrid>a.game-card.explore-card,
-html[data-theme="dark"] body[data-page="home"] .home-discovery #gameGrid>a.game-card.explore-card,
-html[data-theme="dark"] body[data-page="home"] .home-discovery .for-you-grid .for-you-card {
-  background: #202b3a!important;
-  color: #f3f5fb!important;
-}
-
-html[data-theme="dark"] body[data-page="home"] .all-games-section #gameGrid>a.game-card.explore-card .game-name,
-html[data-theme="dark"] body[data-page="home"] .home-discovery #gameGrid>a.game-card.explore-card .game-name,
-html[data-theme="dark"] body[data-page="home"] .home-discovery .for-you-grid .for-you-card .game-name {
-  color: #f3f5fb!important;
-  background: transparent!important;
-}
-
-html[data-theme="dark"] body[data-page="home"] .home-discovery .popular-games-section,
-html[data-theme="dark"] body[data-page="home"] .home-discovery .for-you-section,
-html[data-theme="dark"] body[data-page="home"] .home-discovery .recently-played-section,
-html[data-theme="dark"] body[data-page="home"] .home-discovery .category-game-section {
-  background: rgba(27,34,48,.72)!important;
-  border-color: #303b4d!important;
-  color: #eef3fb!important;
-}
-
-html[data-theme="dark"] body[data-page="home"] .home-discovery .division-about,
-html[data-theme="dark"] body[data-page="home"] .home-discovery .division-faq-card {
-  background: #202b3a!important;
-  border-color: #344256!important;
-}
-
-html[data-theme="dark"] body[data-page="home"] .home-discovery .division-about-intro h2,
-html[data-theme="dark"] body[data-page="home"] .home-discovery .division-about-intro>p,
-html[data-theme="dark"] body[data-page="home"] .home-discovery .division-faq-card h3,
-html[data-theme="dark"] body[data-page="home"] .home-discovery .division-faq-card p {
-  color: #eef3fb!important;
-}
-
-html[data-theme="dark"] body[data-page="home"] .home-discovery .explore-search .field {
-  background: #263246!important;
-  color: #f3f5fb!important;
-  border: 1px solid #3a465a!important;
-}
-
-html[data-theme="dark"] body[data-page="home"] .home-discovery input,
-html[data-theme="dark"] body[data-page="home"] .home-discovery select,
-html[data-theme="dark"] body[data-page="home"] .home-discovery textarea {
-  color: #f3f5fb!important;
-}
-
-html[data-theme="dark"] body[data-page="home"] .home-discovery input::placeholder,
-html[data-theme="dark"] body[data-page="home"] .home-discovery textarea::placeholder {
-  color: #9eabc0!important;
-}
-
 /* Division theme repair — centralized dark surfaces and readable text */
 
 :root {
@@ -16000,275 +15594,6 @@ html[data-theme="dark"] body[data-page="home"] .home-discovery textarea::placeho
   --ink-soft: #435d65;
   --border: #d5e8e1;
   --muted-ink: #617873;
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #0c1115;
-  --panel: #151e24;
-  --panel2: #1b2830;
-  --line: #2a3942;
-  --text: #f2f7f8;
-  --muted: #a8b7bd;
-  --surface: #151e24;
-  --surface-2: #1b2830;
-  --surface-3: #22313a;
-  --ink: #f2f7f8;
-  --ink-soft: #c0cdd1;
-  --border: #30414a;
-  --muted-ink: #a8b7bd;
-}
-
-:root[data-theme="dark"] body {
-  background: #0c1115!important;
-  color: #f2f7f8!important;
-}
-
-:root[data-theme="dark"] .topbar,
-:root[data-theme="dark"] .panel,
-:root[data-theme="dark"] .game-info,
-:root[data-theme="dark"] .game-card,
-:root[data-theme="dark"] .profile-head,
-:root[data-theme="dark"] .profile-tabs,
-:root[data-theme="dark"] .profile-tab-panel,
-:root[data-theme="dark"] .profile-settings-card,
-:root[data-theme="dark"] .side-menu,
-:root[data-theme="dark"] .metric,
-:root[data-theme="dark"] .table-wrap,
-:root[data-theme="dark"] .game-player-card,
-:root[data-theme="dark"] .game-detail-bar,
-:root[data-theme="dark"] .game-about,
-:root[data-theme="dark"] .developer-card,
-:root[data-theme="dark"] .comments-panel,
-:root[data-theme="dark"] .comment-item,
-:root[data-theme="dark"] .comment-reply,
-:root[data-theme="dark"] .empty-state,
-:root[data-theme="dark"] .game-grid .empty-state,
-:root[data-theme="dark"] .division-notification-panel {
-  background: var(--surface)!important;
-  color: var(--ink)!important;
-  border-color: var(--border)!important;
-  box-shadow: 0 8px 24px #0003!important;
-}
-
-:root[data-theme="dark"] .topbar {
-  background: #141d23!important;
-}
-
-:root[data-theme="dark"] .section-head h2,
-:root[data-theme="dark"] .game-rail-section .section-head h2,
-:root[data-theme="dark"] .all-games-section .section-head h2,
-:root[data-theme="dark"] .page-title,
-:root[data-theme="dark"] .game-info h3,
-:root[data-theme="dark"] .game-title-block h1,
-:root[data-theme="dark"] .game-about h2,
-:root[data-theme="dark"] .game-about h3,
-:root[data-theme="dark"] .developer-card h2,
-:root[data-theme="dark"] .comments-panel h2,
-:root[data-theme="dark"] .profile-display-name,
-:root[data-theme="dark"] .auth-box h2,
-:root[data-theme="dark"] .setting-row,
-:root[data-theme="dark"] .metric strong,
-:root[data-theme="dark"] .data-table th,
-:root[data-theme="dark"] .data-table td,
-:root[data-theme="dark"] .division-popular-heading h2,
-:root[data-theme="dark"] .division-popular-link,
-:root[data-theme="dark"] .category-game-head h2 {
-  color: #f2f7f8!important;
-}
-
-:root[data-theme="dark"] p,
-:root[data-theme="dark"] .muted,
-:root[data-theme="dark"] .section-head p,
-:root[data-theme="dark"] .game-rail-section .section-head p,
-:root[data-theme="dark"] .all-games-section .section-head p,
-:root[data-theme="dark"] .game-info small,
-:root[data-theme="dark"] .game-meta .muted,
-:root[data-theme="dark"] .game-title-block span,
-:root[data-theme="dark"] .game-about p,
-:root[data-theme="dark"] .developer-card p,
-:root[data-theme="dark"] .data-table small,
-:root[data-theme="dark"] .profile-setting-summary,
-:root[data-theme="dark"] .profile-setting-summary span,
-:root[data-theme="dark"] .side-menu a,
-:root[data-theme="dark"] .form-stack label {
-  color: #b8c7cc!important;
-}
-
-:root[data-theme="dark"] .field,
-:root[data-theme="dark"] .header-search,
-:root[data-theme="dark"] .header-search input,
-:root[data-theme="dark"] .game-editor-grid .field,
-:root[data-theme="dark"] textarea,
-:root[data-theme="dark"] input,
-:root[data-theme="dark"] select {
-  background: #10181e!important;
-  color: #f2f7f8!important;
-  border-color: #344750!important;
-}
-
-:root[data-theme="dark"] input::placeholder,
-:root[data-theme="dark"] textarea::placeholder {
-  color: #91a3aa!important;
-}
-
-:root[data-theme="dark"] .btn,
-:root[data-theme="dark"] .chip,
-:root[data-theme="dark"] .rail-arrow,
-:root[data-theme="dark"] .see-all-category,
-:root[data-theme="dark"] .avatar-upload-btn {
-  background: #263740!important;
-  color: #f2f7f8!important;
-  border-color: #3b505a!important;
-}
-
-:root[data-theme="dark"] .btn.primary,
-:root[data-theme="dark"] .chip.active,
-:root[data-theme="dark"] .chip:hover,
-:root[data-theme="dark"] .side-menu a.active,
-:root[data-theme="dark"] .side-menu a:hover {
-  background: #74ead5!important;
-  color: #10221f!important;
-}
-
-:root[data-theme="dark"] .game-grid .explore-card,
-:root[data-theme="dark"] .game-rail .game-card,
-:root[data-theme="dark"] .category-game-rail .category-card {
-  background: #17232a!important;
-  border: 1px solid #2c414a!important;
-}
-
-:root[data-theme="dark"] .game-card .game-name,
-:root[data-theme="dark"] .all-games-section #gameGrid .explore-card .game-name {
-  color: #fff!important;
-}
-
-:root[data-theme="dark"] .footer {
-  border-color: #2b3b43!important;
-  color: #9eafb5!important;
-}
-
-:root[data-theme="dark"] .data-table th,
-:root[data-theme="dark"] .data-table td {
-  border-color: #30414a!important;
-}
-
-:root[data-theme="dark"] .comment-reply {
-  border-left-color: #74ead5!important;
-}
-
-:root[data-theme="dark"] .new-games-section,
-:root[data-theme="dark"] .feature-section,
-:root[data-theme="dark"] .popular-section,
-:root[data-theme="dark"] .new-section,
-:root[data-theme="dark"] #popular,
-:root[data-theme="dark"] #popular+.section-head {
-  background: #121c22!important;
-  border-color: #2b3b43!important;
-  color: #f2f7f8!important;
-}
-
-:root[data-theme="dark"] .feature-section .section-head h2,
-:root[data-theme="dark"] .popular-section .section-head h2,
-:root[data-theme="dark"] .new-section .section-head h2,
-:root[data-theme="dark"] #popular .section-head h2,
-:root[data-theme="dark"] #popular+.section-head h2 {
-  color: #f2f7f8!important;
-}
-
-:root[data-theme="dark"] .division-popular-games {
-  background: linear-gradient(135deg,#111a24,#17212e 65%,#10242a)!important;
-  border-color: #344752!important;
-  color: #f2f7f8!important;
-}
-
-:root[data-theme="dark"] .division-popular-link {
-  background: #1b2932!important;
-  border-color: #344752!important;
-}
-
-:root[data-theme="dark"] .division-about {
-  background: linear-gradient(135deg,#121c22,#17232c)!important;
-  border-color: #344752!important;
-  color: #f2f7f8!important;
-}
-
-:root[data-theme="dark"] .division-faq-card,
-:root[data-theme="dark"] .division-faq-card:hover {
-  background: transparent!important;
-  border-color: transparent!important;
-}
-
-:root[data-theme="dark"] .division-faq-card h3 {
-  color: #f2f7f8!important;
-}
-
-:root[data-theme="dark"] .division-faq-card p {
-  color: #b8c7cc!important;
-}
-
-:root[data-theme="dark"] .game-editor-modal,
-:root[data-theme="dark"] .category-overlay-panel {
-  background: #151e24!important;
-  color: #f2f7f8!important;
-  border-color: #30414a!important;
-}
-
-:root[data-theme="dark"] .game-editor-head h2,
-:root[data-theme="dark"] .game-editor-grid label {
-  color: #f2f7f8!important;
-}
-
-:root[data-theme="dark"] .game-editor-head p,
-:root[data-theme="dark"] .game-editor-grid small,
-:root[data-theme="dark"] .game-image-help {
-  color: #b8c7cc!important;
-}
-
-:root[data-theme="dark"] .game-image-preview-wrap {
-  background: #1b2830!important;
-  border-color: #3b505a!important;
-}
-
-:root[data-theme="dark"] .game-image-preview {
-  background: #10181e!important;
-  color: #b8c7cc!important;
-}
-
-:root[data-theme="dark"] .game-editor-close,
-:root[data-theme="dark"] .category-overlay-close {
-  background: #263740!important;
-  color: #fff!important;
-  border-color: #3b505a!important;
-}
-
-:root[data-theme="dark"] .public-profile-head {
-  background: linear-gradient(135deg,#111b2b,#172d37)!important;
-  border-color: #344752!important;
-}
-
-:root[data-theme="dark"] .public-profile-fullname {
-  color: #c0cdd1!important;
-}
-
-:root[data-theme="dark"] .public-profile-meta span {
-  background: #1b2830!important;
-  border-color: #344752!important;
-  color: #c0cdd1!important;
-}
-
-:root[data-theme="dark"] .topbar .brand.brand-wordmark {
-  color: #f2f7f8!important;
-}
-
-:root[data-theme="dark"] .official-site-label {
-  background: #1e3d3b!important;
-  color: #9ff2dc!important;
-}
-
-:root[data-theme="dark"] .panic-key {
-  background: #512638!important;
-  color: #ffd9e5!important;
 }
 
 /* Restore readable, consistent card proportions in Trending rails and Explore */
@@ -16560,23 +15885,6 @@ body[data-page="game"] .game-loading-state {
   aspect-ratio: 16/10;
   object-fit: cover;
 }
-:root[data-theme="dark"] .division-game-of-day,
-:root[data-theme="dark"] .division-daily-challenge,
-:root[data-theme="dark"] .division-recommendations {
-  background: #151e24;
-  color: #f2f7f8;
-  border-color: #30414a;
-  box-shadow: 0 8px 24px #0003;
-}
-:root[data-theme="dark"] .division-feature-copy p,
-:root[data-theme="dark"] .division-daily-challenge p,
-:root[data-theme="dark"] .division-challenge-progress small,
-:root[data-theme="dark"] .division-challenge-progress>strong span {
-  color: #b8c7cc;
-}
-:root[data-theme="dark"] .division-feature-copy .eyebrow,
-:root[data-theme="dark"] .division-daily-challenge .eyebrow { color: #74ead5; }
-:root[data-theme="dark"] .division-challenge-track { background: #263740; }
 @media(max-width:600px) {
   .division-game-of-day,
   .division-daily-challenge { align-items: stretch; flex-direction: column; gap: 14px; }
@@ -16694,17 +16002,6 @@ body[data-page="game"] .game-loading-state {
   0% { transform: translateX(-120%); }
   100% { transform: translateX(340%); }
 }
-:root[data-theme="dark"] .division-page-loader {
-  background: #101722;
-  color: #f1f5f4;
-}
-:root[data-theme="dark"] .division-loader-content small { color: #9baaa6; }
-:root[data-theme="dark"] .division-loader-halo {
-  border-color: rgba(116,234,213,.16);
-  background: radial-gradient(circle,rgba(116,234,213,.1) 0%,rgba(116,234,213,.035) 48%,transparent 72%);
-}
-:root[data-theme="dark"] .division-loader-track { background: rgba(116,234,213,.14); }
-:root[data-theme="dark"] .division-loader-track span { background: #74ead5; }
 @media (prefers-reduced-motion: reduce) {
   .division-loader-content,
   .division-loader-halo,
@@ -16763,98 +16060,6 @@ body[data-page="game"] .game-loading-state {
   }
 }
 
-/* Dark mode: remove loud section colour blocks while preserving game images */
-html[data-theme="dark"] .popular-games-section,
-html[data-theme="dark"] .new-games-section,
-html[data-theme="dark"] .play-together-section,
-html[data-theme="dark"] .category-band,
-html[data-theme="dark"] .category-band:nth-of-type(2n),
-html[data-theme="dark"] .category-band:nth-of-type(3n),
-html[data-theme="dark"] .category-band:nth-of-type(4n),
-html[data-theme="dark"] #popular,
-html[data-theme="dark"] #popular .game-card {
-  background: #171f2d!important;
-  border-color: #2b374a!important;
-  color: #eef4fb!important;
-  box-shadow: none!important;
-}
-html[data-theme="dark"] .popular-games-section .section-head h2,
-html[data-theme="dark"] .new-games-section .section-head h2,
-html[data-theme="dark"] .play-together-section .section-head h2,
-html[data-theme="dark"] .category-band .section-head h2,
-html[data-theme="dark"] .category-band h2,
-html[data-theme="dark"] #popular .section-head h2 {
-  color: #f3f7fc!important;
-}
-html[data-theme="dark"] .category-band .section-head p,
-html[data-theme="dark"] .popular-games-section p,
-html[data-theme="dark"] .new-games-section p {
-  color: #aab7c9!important;
-}
-
-/* Profile: one calm surface system, mint used only as an accent */
-html[data-theme="dark"] body[data-page="profile"] {
-  background: #101722!important;
-  color: #edf3fa!important;
-}
-html[data-theme="dark"] body[data-page="profile"] .profile-head,
-html[data-theme="dark"] body[data-page="profile"] .profile-tabs,
-html[data-theme="dark"] body[data-page="profile"] .profile-tab-panel,
-html[data-theme="dark"] body[data-page="profile"] .profile-settings-card {
-  background: #192332!important;
-  border: 1px solid #2b394d!important;
-  color: #edf3fa!important;
-  box-shadow: 0 8px 28px #050a1280!important;
-}
-html[data-theme="dark"] body[data-page="profile"] .profile-big {
-  background: linear-gradient(145deg,#74ead5,#43bcae)!important;
-  color: #101b49!important;
-  border: 3px solid #2b394d!important;
-}
-html[data-theme="dark"] body[data-page="profile"] .profile-display-name,
-html[data-theme="dark"] body[data-page="profile"] .profile-identity h1,
-html[data-theme="dark"] body[data-page="profile"] .profile-tab-panel h2,
-html[data-theme="dark"] body[data-page="profile"] .profile-settings-card h2 {
-  color: #f3f7fc!important;
-}
-html[data-theme="dark"] body[data-page="profile"] .profile-bio,
-html[data-theme="dark"] body[data-page="profile"] .profile-joined,
-html[data-theme="dark"] body[data-page="profile"] .profile-settings-card p,
-html[data-theme="dark"] body[data-page="profile"] .profile-setting-summary {
-  color: #aebbd0!important;
-}
-html[data-theme="dark"] body[data-page="profile"] .profile-stats .stat,
-html[data-theme="dark"] body[data-page="profile"] .profile-stats .stat:nth-child(2),
-html[data-theme="dark"] body[data-page="profile"] .profile-stats .stat:nth-child(3) {
-  background: #222e40!important;
-  border: 1px solid #34445a!important;
-  color: #f3f7fc!important;
-}
-html[data-theme="dark"] body[data-page="profile"] .profile-stats .stat strong {
-  color: #74ead5!important;
-}
-html[data-theme="dark"] body[data-page="profile"] .profile-stats .stat span {
-  color: #aebbd0!important;
-}
-html[data-theme="dark"] body[data-page="profile"] .profile-tabs .chip {
-  background: #222e40!important;
-  color: #c5d0df!important;
-  border: 1px solid #34445a!important;
-}
-html[data-theme="dark"] body[data-page="profile"] .profile-tabs .chip.active,
-html[data-theme="dark"] body[data-page="profile"] .profile-tabs .chip:hover {
-  background: #74ead5!important;
-  border-color: #74ead5!important;
-  color: #101b49!important;
-}
-html[data-theme="dark"] body[data-page="profile"] .profile-setting-summary {
-  border-color: #34445a!important;
-}
-html[data-theme="dark"] body[data-page="profile"] .profile-setting-summary span {
-  background: #222e40!important;
-  color: #d7e1ed!important;
-}
-
 
 /* Division leaderboard — podium and ranked player list */
 body[data-page="leaderboard"] { background:#f2fffc; color:#101b49; }
@@ -16902,15 +16107,6 @@ body[data-page="leaderboard"] .leaderboard-page { max-width:1040px; margin:0 aut
 .your-rank-copy p { margin:0; color:#647e7b; font-size:13px; }
 .leaderboard-your-rank .btn.primary { flex:0 0 auto; border:0; border-radius:999px; padding:13px 19px; background:#08a98b; color:#fff; }
 .leaderboard-loading,.leaderboard-empty { grid-column:1/-1; padding:28px 14px; color:#55716f; text-align:center; font-weight:600; }
-:root[data-theme="dark"] body[data-page="leaderboard"] { background:#101722; color:#edf3fa; }
-:root[data-theme="dark"] body[data-page="leaderboard"] .leaderboard-heading .page-title,:root[data-theme="dark"] body[data-page="leaderboard"] .leaderboard-list-heading h2,:root[data-theme="dark"] body[data-page="leaderboard"] .leaderboard-player-row,:root[data-theme="dark"] body[data-page="leaderboard"] .leaderboard-player-xp,:root[data-theme="dark"] body[data-page="leaderboard"] .your-rank-copy h2 { color:#edf3fa; }
-:root[data-theme="dark"] body[data-page="leaderboard"] .leaderboard-heading .muted,:root[data-theme="dark"] body[data-page="leaderboard"] .leaderboard-list-heading p,:root[data-theme="dark"] body[data-page="leaderboard"] .your-rank-copy p { color:#aebbd0; }
-:root[data-theme="dark"] .leaderboard-season,:root[data-theme="dark"] .leaderboard-list-panel { background:#192332; border-color:#2b394d; color:#74ead5; }
-:root[data-theme="dark"] .leaderboard-player-row { border-color:#2b394d; }
-:root[data-theme="dark"] .leaderboard-player-row:hover { background:#202e40; }
-:root[data-theme="dark"] .leaderboard-level { background:#203d3a; color:#8debd8; }
-:root[data-theme="dark"] .leaderboard-your-rank { background:#192c31; border-color:#2d514e; }
-:root[data-theme="dark"] .your-rank-copy .eyebrow { color:#74ead5; }
 @media(max-width:700px) {
  body[data-page="leaderboard"] .leaderboard-page { padding:26px 0 42px; }
  .leaderboard-heading { align-items:flex-start; flex-direction:column; gap:13px; }
@@ -16978,16 +16174,6 @@ body[data-page="leaderboard"] .leaderboard-avatar img {
   font: 800 22px 'Space Grotesk', sans-serif;
   letter-spacing: -.06em;
 }
-:root[data-theme="dark"] .game-thumb-placeholder {
-  background:
-    radial-gradient(circle at 78% 22%, rgba(116,234,213,.18), transparent 34%),
-    linear-gradient(135deg, #1b3940 0%, #172a38 55%, #20253b 100%);
-}
-:root[data-theme="dark"] .game-thumb-placeholder > span {
-  background: rgba(18,30,42,.82);
-  border-color: rgba(116,234,213,.24);
-  color: #74ead5;
-}
 .game-open-external { white-space: nowrap; }
 
 /* Dedicated Explore library page */
@@ -17008,14 +16194,6 @@ body[data-page="leaderboard"] .leaderboard-avatar img {
 .explore-results-line{display:flex;justify-content:space-between;gap:12px;margin:22px 0 15px;color:var(--muted-ink,#617873);font-size:12px}
 .explore-all-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:16px}
 .explore-all-grid .game-card{min-width:0}
-:root[data-theme="dark"] .explore-page-heading h1{color:#f3f7fc}
-:root[data-theme="dark"] .explore-page-heading p,:root[data-theme="dark"] .explore-results-line{color:#aebbd0}
-:root[data-theme="dark"] .explore-total{background:#192c31;border-color:#2d514e;color:#74ead5}
-:root[data-theme="dark"] .explore-library{background:#192332;border-color:#2b394d}
-:root[data-theme="dark"] .explore-inline-search{background:#121c29;border-color:#34445a;color:#aebbd0}
-:root[data-theme="dark"] .explore-inline-search input{color:#edf3fa}
-:root[data-theme="dark"] .explore-filter-chip{border-color:#34445a;color:#d7e1ed}
-:root[data-theme="dark"] .explore-filter-chip.is-active{background:#087e69;border-color:#087e69;color:#fff}
 @media(max-width:650px){.explore-page{width:calc(100% - 28px);padding:22px 0 48px}.explore-page-heading{align-items:flex-start;padding:12px 0 22px}.explore-total{padding:9px 12px}.explore-library{padding:14px;border-radius:19px}.explore-all-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.explore-results-line span:last-child{display:none}}
 
 
@@ -17041,10 +16219,6 @@ body[data-page="explore"] .explore-all-grid .game-card-copy{display:flex!importa
 body[data-page="explore"] .explore-all-grid .game-name{display:-webkit-box!important;position:static!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:hidden!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;margin:0!important;padding:0!important;color:var(--ink,#101b49)!important;font-size:15px!important;font-weight:750!important;line-height:1.35!important;white-space:normal!important;text-overflow:ellipsis!important}
 body[data-page="explore"] .explore-all-grid .explore-card-category{display:block!important;color:var(--muted-ink,#617873)!important;font-size:11px!important;font-weight:600!important;line-height:1.3!important}
 body[data-page="explore"] .explore-all-grid>.empty-state{grid-column:1/-1}
-:root[data-theme="dark"] body[data-page="explore"] .explore-page-heading h1{color:#f3f7fc}
-:root[data-theme="dark"] body[data-page="explore"] .explore-inline-search,:root[data-theme="dark"] body[data-page="explore"] .explore-filter-chip,:root[data-theme="dark"] body[data-page="explore"] .explore-all-grid>a.game-card{background:#1b2230!important;border-color:#34445a!important}
-:root[data-theme="dark"] body[data-page="explore"] .explore-all-grid .game-name{color:#f3f7fc!important}
-:root[data-theme="dark"] body[data-page="explore"] .explore-all-grid .explore-card-category{color:#aebbd0!important}
 @media(max-width:1050px){body[data-page="explore"] .explore-all-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){body[data-page="explore"] .explore-page{width:calc(100% - 28px);padding:22px 0 54px}body[data-page="explore"] .explore-page-heading{align-items:flex-start;padding:8px 0 20px}body[data-page="explore"] .explore-page-heading h1{font-size:34px}body[data-page="explore"] .explore-total{padding:9px 12px}body[data-page="explore"] .explore-all-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 11px}body[data-page="explore"] .explore-all-grid .game-card-copy{padding:9px 10px 11px!important}body[data-page="explore"] .explore-all-grid .game-name{font-size:13px!important}body[data-page="explore"] .explore-results-line span:last-child{display:none}}
 
@@ -17066,17 +16240,12 @@ body[data-page="explore"] .explore-all-grid>a.game-card.explore-card-image-only>
 body[data-page="explore"] .explore-all-grid>a.game-card.explore-card-image-only>.game-thumb-placeholder{
  display:grid!important;place-items:center!important;
 }
-:root[data-theme="dark"] body[data-page="explore"] .explore-all-grid>a.game-card.explore-card-image-only{
- background:#1b2230!important;border-color:rgba(220,235,255,.12)!important;
-}
 
 /* Game page comment shortcut */
 .game-detail-bar .game-vote-group .comment-jump-button{display:inline-flex;align-items:center;justify-content:center;gap:0;width:42px;min-width:42px;height:42px;padding:0;border:1px solid var(--line,#d4e9e3);border-radius:12px;background:var(--panel,#fff);color:var(--ink,#101b49);cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease}
 .game-detail-bar .game-vote-group .comment-jump-button svg{display:block;width:21px;height:21px}
 .game-detail-bar .game-vote-group .comment-jump-button:hover{background:#e8f5f1;border-color:#74ead5;transform:translateY(-1px)}
 .comments-panel{scroll-margin-top:24px}
-:root[data-theme="dark"] .game-detail-bar .game-vote-group .comment-jump-button{background:#222b3a;border-color:#34445a;color:#f3f7fc}
-:root[data-theme="dark"] .game-detail-bar .game-vote-group .comment-jump-button:hover{background:#263b42;border-color:#74ead5}
 
 
 /* Division legal/support footer */
@@ -17112,16 +16281,6 @@ body[data-page="explore"] .explore-all-grid>a.game-card.explore-card-image-only>
 .home-discovery .category-row .chip:hover {
   background: var(--panel2, #ecefec)!important;
 }
-:root[data-theme="dark"] .home-discovery .category-row .chip,
-:root[data-theme="dark"] .home-discovery .category-row .chip.active,
-:root[data-theme="dark"] .home-discovery .category-row .chip:hover {
-  background: #17232a!important;
-  color: #f2f7f8!important;
-  border-color: #34434a!important;
-}
-:root[data-theme="dark"] .home-discovery .category-row .chip.active {
-  background: #263740!important;
-}
 
 
 /* Homepage: remove the coloured panels behind game shelves.
@@ -17135,36 +16294,6 @@ body[data-page="home"] .home-discovery > [data-category-section] {
   background: transparent!important;
   border: 0!important;
   box-shadow: none!important;
-}
-
-
-/* Dark mode: homepage game shelves stay transparent too. */
-html[data-theme="dark"] body[data-page="home"] .home-discovery > .popular-games-section,
-html[data-theme="dark"] body[data-page="home"] .home-discovery > .new-games-section,
-html[data-theme="dark"] body[data-page="home"] .home-discovery > .play-together-section,
-html[data-theme="dark"] body[data-page="home"] .home-discovery > .category-game-section,
-html[data-theme="dark"] body[data-page="home"] .home-discovery > .category-band,
-html[data-theme="dark"] body[data-page="home"] .home-discovery > [data-category-section] {
-  background: transparent!important;
-  border: 0!important;
-  box-shadow: none!important;
-}
-
-
-/* Dark-mode homepage category headings: ensure titles have clear contrast. */
-html[data-theme="dark"] body[data-page="home"] .home-discovery > [data-category-section] .category-game-head h2,
-html[data-theme="dark"] body[data-page="home"] .home-discovery > .category-game-section .category-game-head h2,
-html[data-theme="dark"] body[data-page="home"] .home-discovery > .category-band .section-head h2,
-html[data-theme="dark"] body[data-page="home"] .home-discovery > .category-band h2 {
-  color: #ffffff!important;
-}
-
-
-/* Dark-mode homepage shelf headings: Popular, New and Play Together. */
-html[data-theme="dark"] body[data-page="home"] .home-discovery > .popular-games-section .section-head h2,
-html[data-theme="dark"] body[data-page="home"] .home-discovery > .new-games-section .section-head h2,
-html[data-theme="dark"] body[data-page="home"] .home-discovery > .play-together-section .section-head h2 {
-  color: #ffffff!important;
 }
 
 
@@ -17253,18 +16382,6 @@ body[data-page="home"] .division-challenge-progress>strong {
 body[data-page="home"] .division-challenge-track {
   height:8px;
   border-radius:99px;
-}
-html[data-theme="dark"] body[data-page="home"] .division-quick-btn,
-html[data-theme="dark"] body[data-page="home"] .division-xp-card,
-html[data-theme="dark"] body[data-page="home"] .division-game-of-day,
-html[data-theme="dark"] body[data-page="home"] .division-daily-challenge {
-  background:#151e24;
-  border-color:#30414a;
-  color:#f2f7f8;
-  box-shadow:none;
-}
-html[data-theme="dark"] body[data-page="home"] .division-quick-btn:hover {
-  border-color:#74ead5;
 }
 @media(max-width:600px) {
   body[data-page="home"] .division-quick-actions {gap:8px;}
@@ -17551,11 +16668,6 @@ body[data-page="home"] .division-challenge-progress small {
   color:#93a6b5;
   font-size:12px;
 }
-html[data-theme="dark"] body[data-page="home"] .division-quick-actions,
-html[data-theme="dark"] body[data-page="home"] .division-game-of-day,
-html[data-theme="dark"] body[data-page="home"] .division-daily-challenge {
-  background-color:#101c2a;
-}
 @media(max-width:640px) {
   body[data-page="home"] .division-quick-actions {gap:8px;padding:10px;border-radius:18px;}
   body[data-page="home"] .division-quick-btn {min-height:44px;padding:0 12px;font-size:12px;}
@@ -17677,10 +16789,6 @@ body[data-page="home"] .division-challenge-progress{width:100%;padding:14px}
  --arc-muted:#657985;--arc-line:#dce6e8;--arc-accent:#00bfa5;--arc-accent-ink:#063b39;
  --arc-shadow:0 14px 38px rgba(18,42,55,.07);
 }
-html[data-theme="dark"]{
- --arc-bg:#07111f;--arc-panel:#0e1b2c;--arc-panel-soft:#13243a;--arc-text:#f3f8fc;
- --arc-muted:#9aafc1;--arc-line:#26394d;--arc-accent:#36e5c0;--arc-accent-ink:#062b2b;
-}
 html body[data-page="home"]{background:var(--arc-bg)!important;color:var(--arc-text)!important}
 body[data-page="home"] #app{background:transparent!important}
 body[data-page="home"] .home-discovery{max-width:1440px;margin:0 auto;padding:22px clamp(14px,2.5vw,34px) 70px}
@@ -17773,20 +16881,6 @@ body[data-page="home"] .mission-step.is-complete{border-color:var(--arc-accent);
 body[data-page="home"] .division-challenge-track{height:7px;border-radius:99px;background:var(--arc-line);overflow:hidden}
 body[data-page="home"] .division-challenge-track span{display:block;height:100%;border-radius:inherit;background:var(--arc-accent);transition:width .25s ease}
 body[data-page="home"] .mission-status{display:block;margin-top:10px;color:var(--arc-muted);font-size:10px}
-html[data-theme="dark"] body[data-page="home"] .division-game-of-day{background:radial-gradient(circle at 82% 20%,rgba(38,190,169,.18),transparent 35%),linear-gradient(120deg,#0e1b2c,#132a3d 70%,#103b3b)}
-html[data-theme="dark"] body[data-page="home"] .division-feature-copy,
-html[data-theme="dark"] body[data-page="home"] .division-feature-copy h2,
-html[data-theme="dark"] body[data-page="home"] .mission-copy h2{color:#f5f9fc}
-html[data-theme="dark"] body[data-page="home"] .division-feature-copy p,
-html[data-theme="dark"] body[data-page="home"] .mission-copy p{color:#a9bdcc}
-html[data-theme="dark"] body[data-page="home"] .division-daily-challenge{background:linear-gradient(120deg,#0e1b2c,#12283b)}
-html[data-theme="dark"] body[data-page="home"] .division-challenge-progress{background:#091726;border-color:#2b4155}
-html[data-theme="dark"] body[data-page="home"] .division-quick-btn{background:#0e1b2c;color:#f3f8fc;border-color:#2a4055}
-html[data-theme="dark"] body[data-page="home"] .division-quick-btn .quick-btn-copy small{color:#9aafc1}
-html[data-theme="dark"] body[data-page="home"] .division-xp-card{background:linear-gradient(145deg,#493b13,#30270f);border-color:#79601c;color:#ffe18a}
-html[data-theme="dark"] body[data-page="home"] .division-xp-card strong{color:#ffe18a}
-html[data-theme="dark"] body[data-page="home"] .division-xp-label,
-html[data-theme="dark"] body[data-page="home"] .xp-caption{color:#cdbb7e}
 @media(max-width:760px){
  body[data-page="home"] .home-discovery{padding:12px 13px 48px}
  body[data-page="home"] .division-quick-actions{grid-template-columns:1fr 1fr;gap:8px}
@@ -17873,17 +16967,6 @@ body[data-page="home"] .mission-step.is-complete{border-color:#16b99b;background
 body[data-page="home"] .division-challenge-track{height:6px;border-radius:99px;background:var(--border-color,#dfe7e9);overflow:hidden}
 body[data-page="home"] .division-challenge-track span{display:block;height:100%;border-radius:inherit;background:#16b99b;transition:width .25s ease}
 body[data-page="home"] .mission-status{display:block;margin-top:9px;color:var(--muted,#71808c);font-size:9px}
-html[data-theme="dark"] body[data-page="home"] .division-quick-actions,
-html[data-theme="dark"] body[data-page="home"] .division-game-of-day,
-html[data-theme="dark"] body[data-page="home"] .division-daily-challenge{background:#101c2b;border-color:#273a4d;box-shadow:0 10px 28px rgba(0,0,0,.16)}
-html[data-theme="dark"] body[data-page="home"] .division-welcome strong,
-html[data-theme="dark"] body[data-page="home"] .division-feature-copy h2,
-html[data-theme="dark"] body[data-page="home"] .mission-copy h2,
-html[data-theme="dark"] body[data-page="home"] .division-xp-card strong{color:#f2f7fa}
-html[data-theme="dark"] body[data-page="home"] .division-quick-btn{background:#0b1725;border-color:#2b4054;color:#f2f7fa}
-html[data-theme="dark"] body[data-page="home"] .division-quick-btn:hover{background:#15283a}
-html[data-theme="dark"] body[data-page="home"] .division-challenge-progress{background:#0b1725;border-color:#2b4054}
-html[data-theme="dark"] body[data-page="home"] .division-game-of-day-card{border-color:#24384b!important}
 @media(max-width:700px){
  body[data-page="home"] .division-home-dashboard{gap:11px;margin:12px 0 23px}
  body[data-page="home"] .division-quick-actions{grid-template-columns:1fr 1fr;gap:10px;padding:13px;border-radius:18px}
@@ -18181,53 +17264,6 @@ body[data-page="home"] .see-all-icon { width: 17px; height: 17px; display: block
 body[data-page="home"] .see-all-category .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
-}
-
-
-/* LOGIN PAGE — restore readable dark theme on small screens */
-html[data-theme="dark"] body[data-page="login"],
-html[data-theme="dark"] body[data-page="login"] #division-shell,
-html[data-theme="dark"] body[data-page="login"] #app,
-html[data-theme="dark"] body[data-page="login"] .auth-wrap,
-html[data-theme="dark"] body[data-page="login"] .auth-main {
-  background:#0c0d0d!important;
-  color:#f3f5f2!important;
-}
-html[data-theme="dark"] body[data-page="login"] .auth-wrap {
-  min-height:100vh;
-}
-html[data-theme="dark"] body[data-page="login"] .auth-box,
-html[data-theme="dark"] body[data-page="login"] .auth-box h2 {
-  color:#f3f5f2!important;
-}
-html[data-theme="dark"] body[data-page="login"] .auth-box .muted,
-html[data-theme="dark"] body[data-page="login"] .auth-box p,
-html[data-theme="dark"] body[data-page="login"] .auth-box label {
-  color:#aeb8b1!important;
-}
-html[data-theme="dark"] body[data-page="login"] .auth-box a {
-  color:#74e6cf;
-}
-html[data-theme="dark"] body[data-page="login"] .auth-box .field {
-  background:#151a18!important;
-  color:#f3f5f2!important;
-  border:1px solid #343d37!important;
-}
-html[data-theme="dark"] body[data-page="login"] .auth-box .field::placeholder {
-  color:#7f8b83!important;
-}
-html[data-theme="dark"] body[data-page="login"] .auth-box .btn.ghost {
-  background:#202724!important;
-  color:#f3f5f2!important;
-  border-color:#343d37!important;
-}
-html[data-theme="dark"] body[data-page="login"] .auth-box .btn.primary {
-  background:#74e6cf!important;
-  color:#09201b!important;
-  border-color:#74e6cf!important;
-}
-html[data-theme="dark"] body[data-page="login"] .auth-divider {
-  color:#829087;
 }
 
 
@@ -18886,15 +17922,6 @@ body[data-page="game"] .game-discovery-rail .game-name {
   overflow-wrap: anywhere;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-}
-:root[data-theme="dark"] body[data-page="game"] .game-discovery-section {
-  background: var(--surface, #151f25);
-  color: var(--ink, #f2f7f8);
-  border-color: var(--border, #2b3a42);
-}
-:root[data-theme="dark"] body[data-page="game"] .game-discovery-rail > .game-related-card {
-  background: var(--surface-2, #202d34);
-  color: #f2f7f8;
 }
 @media (max-width: 600px) {
   body[data-page="game"] .game-discovery-section {
@@ -20184,33 +19211,32 @@ body[data-page="home"] .division-request-list .muted {color:#85919c;background:t
   body[data-page="home"] #divisionRequestForm input,
   body[data-page="home"] #divisionRequestForm textarea {transition:none}
 }
+@media (prefers-reduced-motion: reduce) {
+}
 
 
-
-/* ==========================================================================
-   DIVISION DARK THEME — unified design tokens and component surfaces
-   Applied after legacy page styles so every page uses the same palette.
-   ========================================================================== */
+/* ==========================================================
+   DIVISION DARK THEME — single source of truth
+   All dark-mode styling lives in this section only.
+   ========================================================== */
 html[data-theme="dark"] {
   color-scheme: dark;
   --dm-bg: #0d1117;
-  --dm-bg-elevated: #111923;
-  --dm-surface: #151e29;
-  --dm-surface-raised: #1b2734;
-  --dm-surface-hover: #243343;
-  --dm-border: #2a3949;
-  --dm-border-strong: #3a4c60;
-  --dm-text: #edf3f8;
-  --dm-text-soft: #c2ced9;
-  --dm-muted: #91a1b1;
-  --dm-placeholder: #788a9b;
-  --dm-accent: #74ead5;
-  --dm-accent-strong: #9af4e4;
-  --dm-accent-ink: #09231f;
-  --dm-link: #8cebd9;
-  --dm-danger: #ff8585;
-  --dm-success: #75d9a5;
-  --dm-warning: #f5c76b;
+  --dm-bg-raised: #111a25;
+  --dm-surface: #151f2b;
+  --dm-surface-2: #1c2a38;
+  --dm-surface-hover: #26384a;
+  --dm-border: #2c3d4f;
+  --dm-border-strong: #40566d;
+  --dm-text: #f1f5f9;
+  --dm-text-soft: #c7d2de;
+  --dm-muted: #9aaabd;
+  --dm-placeholder: #8192a5;
+  --dm-accent: #79e8d2;
+  --dm-accent-ink: #08251f;
+  --dm-danger: #ff9292;
+  --dm-success: #82ddb0;
+  --dm-warning: #f4ca72;
   background: var(--dm-bg);
   color: var(--dm-text);
   accent-color: var(--dm-accent);
@@ -20221,65 +19247,45 @@ html[data-theme="dark"] body {
   background: var(--dm-bg) !important;
   color: var(--dm-text) !important;
 }
-html[data-theme="dark"] body,
-html[data-theme="dark"] #division-shell,
 html[data-theme="dark"] #app,
+html[data-theme="dark"] #division-shell,
 html[data-theme="dark"] main,
 html[data-theme="dark"] .page,
 html[data-theme="dark"] .home-discovery,
 html[data-theme="dark"] .division-home-layout,
-html[data-theme="dark"] .division-home-main {
-  background-color: transparent;
-}
-html[data-theme="dark"] #division-shell { color: var(--dm-text) !important; }
+html[data-theme="dark"] .division-home-main { color: var(--dm-text) !important; }
 html[data-theme="dark"] #division-header,
 html[data-theme="dark"] #division-header .topbar,
 html[data-theme="dark"] .division-sidebar,
 html[data-theme="dark"] .division-footer {
-  background: var(--dm-bg-elevated) !important;
+  background: var(--dm-bg-raised) !important;
   color: var(--dm-text) !important;
   border-color: var(--dm-border) !important;
-  box-shadow: 0 8px 28px rgba(0,0,0,.22);
 }
 html[data-theme="dark"] #division-header .brand,
-html[data-theme="dark"] #division-header .topbar,
 html[data-theme="dark"] #division-header .header-action-label,
-html[data-theme="dark"] #division-header .account-name {
-  color: var(--dm-text) !important;
-}
+html[data-theme="dark"] #division-header .account-name,
+html[data-theme="dark"] .division-sidebar-label,
+html[data-theme="dark"] .division-side-link { color: var(--dm-text-soft) !important; }
 html[data-theme="dark"] #division-header .header-search,
 html[data-theme="dark"] #division-header .header-search input,
 html[data-theme="dark"] #division-header .account-pill,
 html[data-theme="dark"] #division-header .division-theme-toggle,
 html[data-theme="dark"] #division-header .panic-key {
-  background: var(--dm-surface-raised) !important;
+  background: var(--dm-surface-2) !important;
   color: var(--dm-text) !important;
   border-color: var(--dm-border) !important;
 }
-html[data-theme="dark"] #division-header .header-search input::placeholder {
-  color: var(--dm-placeholder) !important;
-}
-html[data-theme="dark"] #division-header .division-theme-toggle {
-  color: var(--dm-warning) !important;
-}
-html[data-theme="dark"] .division-sidebar {
-  border-right: 1px solid var(--dm-border) !important;
-}
-html[data-theme="dark"] .division-sidebar-label,
-html[data-theme="dark"] .division-side-link {
-  color: var(--dm-text-soft) !important;
-}
+html[data-theme="dark"] #division-header .header-search input::placeholder { color: var(--dm-placeholder) !important; }
+html[data-theme="dark"] .division-theme-toggle { color: var(--dm-warning) !important; }
 html[data-theme="dark"] .division-side-link:hover,
 html[data-theme="dark"] .division-side-link.is-active {
   background: var(--dm-surface-hover) !important;
   color: var(--dm-accent) !important;
 }
-html[data-theme="dark"] .division-sidebar-divider { background: var(--dm-border) !important; }
-
-/* Common containers and cards */
 html[data-theme="dark"] .panel,
-html[data-theme="dark"] .side-menu,
-html[data-theme="dark"] .settings-layout > .panel,
+html[data-theme="dark"] .admin-sidebar,
+html[data-theme="dark"] .admin-content,
 html[data-theme="dark"] .profile-head,
 html[data-theme="dark"] .profile-tabs,
 html[data-theme="dark"] .profile-tab-panel,
@@ -20287,223 +19293,144 @@ html[data-theme="dark"] .profile-settings-card,
 html[data-theme="dark"] .setting-row,
 html[data-theme="dark"] .stat,
 html[data-theme="dark"] .metric,
-html[data-theme="dark"] .admin-sidebar,
-html[data-theme="dark"] .admin-content,
-html[data-theme="dark"] .auth-box,
+html[data-theme="dark"] .auth-wrap,
 html[data-theme="dark"] .auth-main,
-html[data-theme="dark"] .game-details,
-html[data-theme="dark"] .game-info-panel,
-html[data-theme="dark"] .comment-card,
-html[data-theme="dark"] .notification-item,
-html[data-theme="dark"] .achievement-card,
-html[data-theme="dark"] .empty-state,
+html[data-theme="dark"] .game-player-card,
+html[data-theme="dark"] .game-detail-bar,
+html[data-theme="dark"] .game-about,
+html[data-theme="dark"] .developer-card,
+html[data-theme="dark"] .comments-panel,
+html[data-theme="dark"] .comment-item,
+html[data-theme="dark"] .comment-reply,
+html[data-theme="dark"] .header-search-results,
+html[data-theme="dark"] .division-notification-panel,
+html[data-theme="dark"] .panic-setup-card,
 html[data-theme="dark"] .modal-content,
 html[data-theme="dark"] .dropdown-menu,
 html[data-theme="dark"] .popover,
-html[data-theme="dark"] .search-results,
-html[data-theme="dark"] .game-request-card {
-  background-color: var(--dm-surface) !important;
+html[data-theme="dark"] .empty-state {
+  background: var(--dm-surface) !important;
   color: var(--dm-text) !important;
   border-color: var(--dm-border) !important;
-  box-shadow: 0 10px 30px rgba(0,0,0,.14);
+  box-shadow: none;
 }
-html[data-theme="dark"] .panel,
-html[data-theme="dark"] .profile-tab-panel,
-html[data-theme="dark"] .profile-settings-card { background-image: none !important; }
-html[data-theme="dark"] .panel h1,
-html[data-theme="dark"] .panel h2,
-html[data-theme="dark"] .panel h3,
-html[data-theme="dark"] .page-title,
 html[data-theme="dark"] .section-head h2,
 html[data-theme="dark"] .category-game-head h2,
-html[data-theme="dark"] .division-featured-heading h2,
-html[data-theme="dark"] .profile-head h1,
-html[data-theme="dark"] .profile-tab-panel h2,
-html[data-theme="dark"] .profile-settings-card h2,
-html[data-theme="dark"] .admin-content h1,
-html[data-theme="dark"] .admin-content h2,
-html[data-theme="dark"] .admin-content h3,
-html[data-theme="dark"] .auth-box h1,
-html[data-theme="dark"] .auth-box h2 {
-  color: var(--dm-text) !important;
-}
+html[data-theme="dark"] .page-title,
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] .game-name,
+html[data-theme="dark"] .profile-display-name,
+html[data-theme="dark"] .profile-identity h1,
+html[data-theme="dark"] .admin-content strong { color: var(--dm-text) !important; }
 html[data-theme="dark"] p,
 html[data-theme="dark"] li,
 html[data-theme="dark"] label,
-html[data-theme="dark"] .setting-row b,
-html[data-theme="dark"] .game-name,
-html[data-theme="dark"] .profile-setting-summary,
-html[data-theme="dark"] .profile-setting-summary span,
-html[data-theme="dark"] .data-table td,
-html[data-theme="dark"] .side-menu a {
-  color: var(--dm-text-soft) !important;
-}
-html[data-theme="dark"] .muted,
+html[data-theme="dark"] td,
+html[data-theme="dark"] .profile-bio,
+html[data-theme="dark"] .profile-joined,
+html[data-theme="dark"] .game-about p { color: var(--dm-text-soft); }
 html[data-theme="dark"] small,
+html[data-theme="dark"] .muted,
 html[data-theme="dark"] .eyebrow,
 html[data-theme="dark"] .field-hint,
 html[data-theme="dark"] .helper-text,
-html[data-theme="dark"] .profile-meta,
-html[data-theme="dark"] .stat small,
-html[data-theme="dark"] .metric small,
-html[data-theme="dark"] .data-table th {
-  color: var(--dm-muted) !important;
-}
-html[data-theme="dark"] a:not(.btn):not(.division-side-link):not(.game-card):not(.division-about-cta) {
-  color: var(--dm-link);
-}
-html[data-theme="dark"] a:not(.btn):hover { color: var(--dm-accent-strong); }
-
-/* Form controls: readable value, placeholder, focus and disabled states */
+html[data-theme="dark"] th { color: var(--dm-muted) !important; }
+html[data-theme="dark"] a:not(.btn):not(.game-card) { color: var(--dm-accent); }
+html[data-theme="dark"] a:not(.btn):not(.game-card):hover { color: #a7f5e8; }
 html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
 html[data-theme="dark"] textarea,
 html[data-theme="dark"] select,
-html[data-theme="dark"] .field,
-html[data-theme="dark"] .admin-game-filters input,
-html[data-theme="dark"] .admin-game-filters select {
-  background: var(--dm-bg-elevated) !important;
+html[data-theme="dark"] .field {
+  background: var(--dm-bg-raised) !important;
   color: var(--dm-text) !important;
   border: 1px solid var(--dm-border-strong) !important;
   caret-color: var(--dm-accent);
 }
 html[data-theme="dark"] input::placeholder,
-html[data-theme="dark"] textarea::placeholder {
-  color: var(--dm-placeholder) !important;
-  opacity: 1;
-}
+html[data-theme="dark"] textarea::placeholder { color: var(--dm-placeholder) !important; opacity: 1; }
 html[data-theme="dark"] input:focus,
 html[data-theme="dark"] textarea:focus,
 html[data-theme="dark"] select:focus,
 html[data-theme="dark"] .field:focus {
   outline: none !important;
   border-color: var(--dm-accent) !important;
-  box-shadow: 0 0 0 3px rgba(116,234,213,.16) !important;
+  box-shadow: 0 0 0 3px rgba(121,232,210,.17) !important;
 }
 html[data-theme="dark"] input:disabled,
 html[data-theme="dark"] textarea:disabled,
-html[data-theme="dark"] select:disabled {
-  color: var(--dm-muted) !important;
-  background: #111820 !important;
-  opacity: .72;
-}
+html[data-theme="dark"] select:disabled { color: var(--dm-muted) !important; opacity: .7; }
 html[data-theme="dark"] input[type="checkbox"],
 html[data-theme="dark"] input[type="radio"] { accent-color: var(--dm-accent); }
-
-/* Buttons and interactive states */
 html[data-theme="dark"] .btn:not(.primary):not(.lime),
-html[data-theme="dark"] button.btn:not(.primary):not(.lime),
 html[data-theme="dark"] .btn.ghost,
-html[data-theme="dark"] .switch,
 html[data-theme="dark"] .profile-tab,
 html[data-theme="dark"] .admin-sidebar a,
-html[data-theme="dark"] .side-menu a {
-  background: var(--dm-surface-raised) !important;
+html[data-theme="dark"] .side-menu a,
+html[data-theme="dark"] .chip {
+  background: var(--dm-surface-2) !important;
   color: var(--dm-text-soft) !important;
   border-color: var(--dm-border) !important;
 }
 html[data-theme="dark"] .btn.primary,
 html[data-theme="dark"] .btn.lime,
-html[data-theme="dark"] .switch.on,
 html[data-theme="dark"] .profile-tab.active,
 html[data-theme="dark"] .admin-sidebar a.active,
-html[data-theme="dark"] .side-menu a.active {
+html[data-theme="dark"] .side-menu a.active,
+html[data-theme="dark"] .chip.active {
   background: var(--dm-accent) !important;
   color: var(--dm-accent-ink) !important;
   border-color: var(--dm-accent) !important;
 }
-html[data-theme="dark"] button:hover,
-html[data-theme="dark"] .btn:not(.primary):not(.lime):hover,
-html[data-theme="dark"] .admin-sidebar a:hover,
-html[data-theme="dark"] .side-menu a:hover {
-  border-color: var(--dm-border-strong);
-}
 html[data-theme="dark"] button:focus-visible,
-html[data-theme="dark"] a:focus-visible {
-  outline: 2px solid var(--dm-accent) !important;
-  outline-offset: 3px;
-}
-
-/* Tables, separators, badges and status text */
+html[data-theme="dark"] a:focus-visible { outline: 2px solid var(--dm-accent) !important; outline-offset: 3px; }
 html[data-theme="dark"] .data-table th,
 html[data-theme="dark"] .data-table td,
 html[data-theme="dark"] .table-wrap,
-html[data-theme="dark"] hr,
-html[data-theme="dark"] .divider,
-html[data-theme="dark"] .setting-row {
+html[data-theme="dark"] .setting-row,
+html[data-theme="dark"] hr { border-color: var(--dm-border) !important; }
+html[data-theme="dark"] .data-table th { background: var(--dm-bg-raised) !important; }
+html[data-theme="dark"] .data-table tr:hover td { background: var(--dm-surface-2) !important; }
+html[data-theme="dark"] .popular-games-section,
+html[data-theme="dark"] .new-games-section,
+html[data-theme="dark"] .play-together-section,
+html[data-theme="dark"] .category-band,
+html[data-theme="dark"] .division-featured-today,
+html[data-theme="dark"] .all-games-section,
+html[data-theme="dark"] .game-rail-section,
+html[data-theme="dark"] #popular {
+  background: var(--dm-bg) !important;
+  color: var(--dm-text) !important;
+  border-color: transparent !important;
+}
+html[data-theme="dark"] .game-card,
+html[data-theme="dark"] .game-card .game-name,
+html[data-theme="dark"] .game-card .game-info,
+html[data-theme="dark"] .explore-all-grid .game-card {
+  background: var(--dm-surface) !important;
+  color: var(--dm-text) !important;
   border-color: var(--dm-border) !important;
 }
-html[data-theme="dark"] .data-table th { background: var(--dm-bg-elevated) !important; }
-html[data-theme="dark"] .data-table tr:hover td { background: var(--dm-surface-raised) !important; }
-html[data-theme="dark"] .pill,
-html[data-theme="dark"] .badge {
+html[data-theme="dark"] .game-card .game-thumb,
+html[data-theme="dark"] .game-card .game-thumb.image-missing { background-color: var(--dm-surface-2) !important; }
+html[data-theme="dark"] .auth-side { background: var(--dm-surface-2) !important; color: var(--dm-text) !important; }
+html[data-theme="dark"] .profile-stats .stat,
+html[data-theme="dark"] .profile-stats .stat:nth-child(2),
+html[data-theme="dark"] .profile-stats .stat:nth-child(3) {
+  background: var(--dm-surface-2) !important;
+  color: var(--dm-text) !important;
   border-color: var(--dm-border) !important;
 }
 html[data-theme="dark"] .success,
 html[data-theme="dark"] .status-success { color: var(--dm-success) !important; }
 html[data-theme="dark"] .error,
 html[data-theme="dark"] .status-error { color: var(--dm-danger) !important; }
-
-/* Homepage category rails and discovery sections */
-html[data-theme="dark"] .game-rail-section,
-html[data-theme="dark"] .category-band,
-html[data-theme="dark"] .division-featured-today,
-html[data-theme="dark"] .all-games-section,
-html[data-theme="dark"] .popular-games-section,
-html[data-theme="dark"] .new-games-section,
-html[data-theme="dark"] .play-together-section {
-  background: var(--dm-surface) !important;
-  color: var(--dm-text) !important;
-  border-color: var(--dm-border) !important;
-}
-html[data-theme="dark"] .category-band:nth-of-type(2n),
-html[data-theme="dark"] .category-band:nth-of-type(3n),
-html[data-theme="dark"] .category-band:nth-of-type(4n) {
-  background: var(--dm-surface) !important;
-}
-html[data-theme="dark"] .game-card .game-thumb,
-html[data-theme="dark"] .game-card .game-thumb.image-missing {
-  background-color: var(--dm-surface-raised) !important;
-}
-html[data-theme="dark"] .game-card,
-html[data-theme="dark"] .game-card .game-name {
-  color: var(--dm-text) !important;
-}
-
-/* Auth, profile, community and game detail pages */
-html[data-theme="dark"] .auth-wrap,
-html[data-theme="dark"] .auth-side,
-html[data-theme="dark"] .profile-page,
-html[data-theme="dark"] .profile-content,
-html[data-theme="dark"] .community-layout,
-html[data-theme="dark"] .comments-section,
-html[data-theme="dark"] .game-page,
-html[data-theme="dark"] .game-description,
-html[data-theme="dark"] .game-instructions,
-html[data-theme="dark"] .game-controls {
-  color: var(--dm-text) !important;
-}
-html[data-theme="dark"] .profile-tab-panel,
-html[data-theme="dark"] .profile-settings-card,
-html[data-theme="dark"] .comment-card,
-html[data-theme="dark"] .notification-item {
-  background: var(--dm-surface) !important;
-}
-html[data-theme="dark"] .profile-avatar,
-html[data-theme="dark"] .avatar { border-color: var(--dm-border-strong) !important; }
-
-/* Keep intentional media, embeds and game artwork untouched. */
 html[data-theme="dark"] img,
 html[data-theme="dark"] video,
 html[data-theme="dark"] iframe,
-html[data-theme="dark"] canvas,
-html[data-theme="dark"] .game-thumb img,
-html[data-theme="dark"] .game-cover {
-  filter: none !important;
-}
-html[data-theme="dark"] ::selection {
-  color: var(--dm-accent-ink);
-  background: var(--dm-accent);
-}
+html[data-theme="dark"] canvas { filter: none !important; }
+html[data-theme="dark"] ::selection { color: var(--dm-accent-ink); background: var(--dm-accent); }
 @media (prefers-reduced-motion: reduce) {
   html[data-theme="dark"] *,
   html[data-theme="dark"] *::before,
