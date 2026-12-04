@@ -19749,3 +19749,35 @@ html:not([data-theme="dark"]) #divisionThemeToggle {
 @media(max-width:560px) {
   #divisionThemeToggle { min-width:34px !important; min-height:34px !important; padding:7px !important; }
 }
+
+/* DIVISION HOT BADGE — refreshed visual treatment */
+.game-card .game-hot-tag {
+  top: 11px;
+  left: 11px;
+  min-height: 27px;
+  gap: 6px;
+  padding: 6px 11px 6px 9px;
+  border: 1px solid rgba(255,255,255,.34);
+  border-radius: 999px;
+  background: linear-gradient(115deg,#ff385c 0%,#f04438 48%,#ff7a35 100%);
+  color: #fff;
+  font: 900 10px/1 'DM Sans',sans-serif;
+  letter-spacing: .12em;
+  text-shadow: 0 1px 1px rgba(100,0,0,.2);
+  box-shadow: 0 3px 10px rgba(240,55,55,.28), inset 0 1px 0 rgba(255,255,255,.22);
+  backdrop-filter: blur(8px);
+}
+.game-card .game-hot-tag::before {
+  content: "\\f06d";
+  display: inline-block;
+  font: 900 11px/1 'Font Awesome 6 Free';
+  color: #fff4bd;
+}
+html[data-theme="dark"] .game-card .game-hot-tag {
+  border-color: rgba(255,255,255,.38);
+  box-shadow: 0 3px 13px rgba(255,61,73,.34), 0 0 0 1px rgba(255,105,76,.12), inset 0 1px 0 rgba(255,255,255,.25);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .game-card .game-hot-tag { transition: transform .18s ease, box-shadow .18s ease; }
+  .game-card:hover .game-hot-tag { transform: translateY(-1px); box-shadow: 0 5px 15px rgba(240,55,55,.34), inset 0 1px 0 rgba(255,255,255,.24); }
+}
