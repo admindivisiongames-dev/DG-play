@@ -18628,7 +18628,8 @@ body[data-page="explore"] .explore-all-grid > a.game-card.explore-card-image-onl
     margin-left:0 !important;
     gap:7px !important;
   }
-  @media (min-width:901px) and (max-width:1120px) {
+}
+@media (min-width:901px) and (max-width:1120px) {
   #division-header .account-name,
   #division-header .topbar .actions > a .header-action-label {
     display:none !important;
@@ -18639,7 +18640,8 @@ body[data-page="explore"] .explore-all-grid > a.game-card.explore-card-image-onl
     padding:3px !important;
     justify-content:center !important;
   }
-  @media (max-width:900px) {
+}
+@media (max-width:900px) {
   #division-header .header-action-label,
   #division-header .account-name { display:none !important; }
 }
