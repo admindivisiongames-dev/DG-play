@@ -19606,3 +19606,83 @@ body[data-page="explore"] .explore-all-grid > a.game-card.explore-card-image-onl
     transition: none !important;
   }
 }
+
+
+/* Compact desktop header: reduce empty height and label important icon actions */
+@media (min-width:901px) {
+  #division-header .topbar {
+    height:64px !important;
+    min-height:64px !important;
+    padding-inline:clamp(16px,2vw,26px) !important;
+    gap:clamp(9px,1vw,14px) !important;
+  }
+  #division-shell { padding-top:78px !important; }
+  body[data-page="home"] .division-sidebar {
+    top:78px !important;
+    height:calc(100vh - 94px) !important;
+    max-height:calc(100vh - 94px) !important;
+  }
+  #division-header .header-search {
+    height:40px !important;
+    max-width:520px !important;
+  }
+  #division-header .division-theme-toggle,
+  #division-header .panic-key,
+  #division-header .topbar .actions > a {
+    min-height:38px !important;
+  }
+  #division-header .division-theme-toggle {
+    width:auto !important;
+    min-width:40px !important;
+    flex:0 0 auto !important;
+    padding:0 11px !important;
+    border-radius:22px !important;
+    gap:8px !important;
+  }
+  #division-header .division-theme-toggle svg { width:16px !important; height:16px !important; }
+  #division-header .header-action-label {
+    display:inline-flex;
+    align-items:center;
+    font-size:12px;
+    font-weight:650;
+    line-height:1;
+    white-space:nowrap;
+  }
+  #division-header .account-pill {
+    gap:8px !important;
+    padding:3px 12px 3px 4px !important;
+    min-height:38px !important;
+    max-width:190px !important;
+  }
+  #division-header .account-pill .avatar {
+    width:30px !important;
+    height:30px !important;
+    flex:0 0 30px !important;
+  }
+  #division-header .account-name {
+    display:block;
+    max-width:126px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    font-size:13px;
+    font-weight:700;
+  }
+}
+@media (min-width:901px) and (max-width:1100px) {
+  #division-header .account-name,
+  #division-header .division-theme-toggle .header-action-label,
+  #division-header .topbar .actions > a .header-action-label {
+    display:none !important;
+  }
+  #division-header .account-pill {
+    width:38px !important;
+    max-width:38px !important;
+    padding:3px !important;
+    justify-content:center !important;
+  }
+}
+@media (max-width:900px) {
+  #division-header .header-action-label,
+  #division-header .account-name { display:none !important; }
+}
