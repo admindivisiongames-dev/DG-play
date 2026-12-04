@@ -19438,3 +19438,57 @@ p, h1, h2, h3, a, span, small, strong { overflow-wrap:anywhere; }
     transition-duration:.01ms !important;
   }
 }
+
+
+/* Consistent game-card hover: subtle lift + image focus on mouse/trackpad */
+@media (hover: hover) and (pointer: fine) {
+  .game-card {
+    transition:
+      transform .22s cubic-bezier(.2,.7,.2,1),
+      box-shadow .22s ease,
+      border-color .22s ease;
+    will-change: transform;
+  }
+
+  .game-card .game-thumb {
+    transition:
+      transform .32s cubic-bezier(.2,.7,.2,1),
+      filter .25s ease;
+  }
+
+  .game-card:hover,
+  .game-card:focus-visible {
+    transform: translateY(-4px);
+  }
+
+  .game-card:hover .game-thumb,
+  .game-card:focus-visible .game-thumb {
+    transform: scale(1.045);
+    filter: brightness(.92) saturate(1.08);
+  }
+
+  .game-card:focus-visible {
+    outline: 2px solid var(--arc-accent, #18b99d);
+    outline-offset: 3px;
+  }
+}
+
+/* Touchscreens should not retain a fake hover state after tapping */
+@media (hover: none), (pointer: coarse) {
+  .game-card {
+    transform: none;
+    will-change: auto;
+  }
+
+  .game-card .game-thumb {
+    transform: none;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-card,
+  .game-card .game-thumb {
+    transition: none !important;
+  }
+}
