@@ -116,16 +116,24 @@ function addHomeFeatures() {
   modal.id = 'divisionRequestPanel';
   modal.hidden = true;
   modal.innerHTML =
-    '<div class="division-request-head"><h2>Request a game</h2>' +
-    '<button type="button" id="divisionRequestClose" aria-label="Close">×</button></div>' +
-    '<p>Suggest a game for the Division library. Your request is saved on this device.</p>' +
-    '<form id="divisionRequestForm">' +
-    '<input name="game" maxlength="90" placeholder="Game title" required>' +
-    '<input name="link" type="url" placeholder="Official game or embed link (optional)">' +
-    '<textarea name="reason" maxlength="350" rows="3" placeholder="Why should we add it? (optional)"></textarea>' +
-    '<button class="btn primary" type="submit">Save request</button>' +
-    '<p class="division-request-status" aria-live="polite"></p></form>' +
-    '<div class="division-request-list"></div>';
+    '<div class="request-art-panel">' +
+      '<div class="request-art-top"><span class="request-kicker">DIVISION COMMUNITY</span>' +
+        '<button type="button" id="divisionRequestClose" aria-label="Close request form">×</button></div>' +
+      '<div class="request-art-copy"><span class="request-orbit" aria-hidden="true">＋</span>' +
+        '<p class="request-eyebrow">YOUR NEXT FAVOURITE</p><h2>What should<br>we play next?</h2>' +
+        '<p>Know a game that belongs on Division? Put it on our radar.</p>' +
+        '<span class="request-local-note">Saved privately on this device</span></div>' +
+    '</div>' +
+    '<div class="request-form-side"><form id="divisionRequestForm">' +
+      '<label class="request-field-label" for="divisionRequestGame">GAME TITLE</label>' +
+      '<input id="divisionRequestGame" name="game" maxlength="90" placeholder="e.g. Pako Highway" required>' +
+      '<label class="request-field-label" for="divisionRequestLink">GAME LINK <span>OPTIONAL</span></label>' +
+      '<input id="divisionRequestLink" name="link" type="url" placeholder="https://...">' +
+      '<label class="request-field-label" for="divisionRequestReason">WHY THIS GAME? <span>OPTIONAL</span></label>' +
+      '<textarea id="divisionRequestReason" name="reason" maxlength="350" rows="3" placeholder="Tell us what makes it worth adding..."></textarea>' +
+      '<button class="request-submit" type="submit"><span>Send game suggestion</span><span aria-hidden="true">↗</span></button>' +
+      '<p class="division-request-status" aria-live="polite"></p>' +
+    '</form><div class="division-request-list"></div></div>';
   dashboard.insertAdjacentElement('afterend', modal);
 
   if (recent.length && recentNode) dashboard.insertAdjacentElement('afterend', recentNode);
