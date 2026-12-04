@@ -1,0 +1,252 @@
+/* Division dark theme — intentionally restrained, with the existing accent colours preserved. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #101512;
+  --panel: #191f1b;
+  --panel2: #222a24;
+  --line: #303b33;
+  --text: #eef4ef;
+  --muted: #a0ada4;
+  --orange: #ff825d;
+  --green: #a9e86d;
+  --navy: #eef4ef;
+  --mint: #101512;
+  --pink: #ff9fc6;
+  --yellow: #d8c54a;
+  --lavender: #252231;
+}
+html[data-theme="dark"] body {
+  background: #101512 !important;
+  color: #eef4ef !important;
+}
+html[data-theme="dark"] body,
+html[data-theme="dark"] body * {
+  scrollbar-color: #46534a #151b17;
+}
+html[data-theme="dark"] #division-shell,
+html[data-theme="dark"] .shell,
+html[data-theme="dark"] main,
+html[data-theme="dark"] .home-discovery {
+  color: #eef4ef;
+}
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] h5,
+html[data-theme="dark"] strong,
+html[data-theme="dark"] label,
+html[data-theme="dark"] .page-title,
+html[data-theme="dark"] .section-head h2 {
+  color: #eef4ef;
+}
+html[data-theme="dark"] p,
+html[data-theme="dark"] small,
+html[data-theme="dark"] .muted,
+html[data-theme="dark"] .section-head p,
+html[data-theme="dark"] .game-info small {
+  color: #a0ada4;
+}
+html[data-theme="dark"] a { color: inherit; }
+html[data-theme="dark"] .topbar,
+html[data-theme="dark"] .division-sidebar,
+html[data-theme="dark"] .division-sidebar-panel,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .game-card,
+html[data-theme="dark"] .profile-head,
+html[data-theme="dark"] .profile-tab-panel,
+html[data-theme="dark"] .profile-settings-card,
+html[data-theme="dark"] .settings-card,
+html[data-theme="dark"] .admin-sidebar,
+html[data-theme="dark"] .admin-content-card,
+html[data-theme="dark"] .game-about,
+html[data-theme="dark"] .developer-card,
+html[data-theme="dark"] .comments-panel,
+html[data-theme="dark"] .game-detail-bar,
+html[data-theme="dark"] .division-about,
+html[data-theme="dark"] .division-feature-panel,
+html[data-theme="dark"] .division-report-form,
+html[data-theme="dark"] .division-request-page .division-request-form,
+html[data-theme="dark"] .division-request-page .division-request-board,
+html[data-theme="dark"] .division-notification-panel,
+html[data-theme="dark"] .category-overlay-panel,
+html[data-theme="dark"] .panic-setup-card,
+html[data-theme="dark"] .auth-wrap,
+html[data-theme="dark"] .auth-main {
+  background: #191f1b !important;
+  color: #eef4ef !important;
+  border-color: #303b33 !important;
+  box-shadow: 0 8px 28px #0003;
+}
+html[data-theme="dark"] .topbar {
+  background: #171d19 !important;
+  border: 1px solid #303b33 !important;
+}
+html[data-theme="dark"] .division-about {
+  background: linear-gradient(145deg,#1b2922,#191f1b 68%) !important;
+}
+html[data-theme="dark"] #popular,
+html[data-theme="dark"] .popular-games-section {
+  background: #20251d !important;
+  color: #eef4ef !important;
+}
+html[data-theme="dark"] #popular .chip {
+  background: #30372b !important;
+  color: #e9f0e9 !important;
+}
+html[data-theme="dark"] #popular .chip.active,
+html[data-theme="dark"] #popular .chip:hover {
+  background: #a9e86d !important;
+  color: #152014 !important;
+}
+html[data-theme="dark"] #popular + .section-head {
+  background: #242131 !important;
+}
+html[data-theme="dark"] .hot-games-section {
+  background: #1c2527 !important;
+}
+html[data-theme="dark"] .new-games-section {
+  background: #28231f !important;
+}
+html[data-theme="dark"] [data-category-section] {
+  background: #1c2420 !important;
+  color: #eef4ef !important;
+}
+html[data-theme="dark"] .game-card {
+  background: #1b221d !important;
+  border: 1px solid #303b33 !important;
+  box-shadow: 0 7px 20px #0002 !important;
+}
+html[data-theme="dark"] .game-card:hover {
+  border-color: #596c5d !important;
+  box-shadow: 0 10px 24px #0004 !important;
+}
+html[data-theme="dark"] .game-info h3,
+html[data-theme="dark"] .division-featured-heading h2,
+html[data-theme="dark"] .division-about h2,
+html[data-theme="dark"] .division-about h3 {
+  color: #eef4ef !important;
+}
+html[data-theme="dark"] .game-meta .pill,
+html[data-theme="dark"] .pill,
+html[data-theme="dark"] .chip,
+html[data-theme="dark"] .profile-tabs,
+html[data-theme="dark"] .side-menu a,
+html[data-theme="dark"] .admin-sidebar a {
+  background: #252e28 !important;
+  color: #dce7de !important;
+  border-color: #364239 !important;
+}
+html[data-theme="dark"] .chip.active,
+html[data-theme="dark"] .chip:hover,
+html[data-theme="dark"] .side-menu a.active,
+html[data-theme="dark"] .admin-sidebar a.active {
+  background: #a9e86d !important;
+  color: #172116 !important;
+}
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select,
+html[data-theme="dark"] .field,
+html[data-theme="dark"] .header-search,
+html[data-theme="dark"] .header-search input {
+  background: #121814 !important;
+  color: #eef4ef !important;
+  border-color: #3a473e !important;
+}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #89978d !important;
+  opacity: 1;
+}
+html[data-theme="dark"] .btn,
+html[data-theme="dark"] button.btn,
+html[data-theme="dark"] .division-theme-toggle {
+  background: #28332c;
+  color: #edf4ee;
+  border: 1px solid #3b4a40;
+}
+html[data-theme="dark"] .btn.primary,
+html[data-theme="dark"] .searchbar .btn {
+  background: #a9e86d !important;
+  color: #172116 !important;
+  border-color: #a9e86d !important;
+}
+html[data-theme="dark"] .btn.lime {
+  background: #78c95a !important;
+  color: #13200f !important;
+}
+html[data-theme="dark"] .btn.ghost {
+  background: #232d26 !important;
+  color: #edf4ee !important;
+}
+html[data-theme="dark"] .btn:hover,
+html[data-theme="dark"] button:hover {
+  filter: brightness(1.12);
+}
+html[data-theme="dark"] .footer,
+html[data-theme="dark"] .division-footer {
+  color: #9eaaa1 !important;
+  border-color: #303b33 !important;
+}
+html[data-theme="dark"] .stat,
+html[data-theme="dark"] .metric,
+html[data-theme="dark"] .division-stat-grid > div,
+html[data-theme="dark"] .division-admin-item,
+html[data-theme="dark"] .comment-item,
+html[data-theme="dark"] .comment-reply,
+html[data-theme="dark"] .admin-broadcast-history-item {
+  background: #202821 !important;
+  color: #eef4ef !important;
+  border-color: #354138 !important;
+}
+html[data-theme="dark"] .data-table th,
+html[data-theme="dark"] .data-table td,
+html[data-theme="dark"] .setting-row {
+  border-color: #303b33 !important;
+  color: #e5ede6;
+}
+html[data-theme="dark"] .data-table th {
+  color: #aab7ad !important;
+}
+html[data-theme="dark"] .toast {
+  background: #263a2b !important;
+  color: #eff8ed !important;
+  border: 1px solid #466447;
+}
+html[data-theme="dark"] .game-frame,
+html[data-theme="dark"] .game-player-wrap,
+html[data-theme="dark"] .game-loading-state {
+  background: #151c17 !important;
+  border-color: #303b33 !important;
+}
+html[data-theme="dark"] .division-theme-toggle {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  box-shadow: none;
+}
+html[data-theme="dark"] .division-theme-toggle:hover {
+  border-color: #a9e86d;
+}
+html[data-theme="dark"] .division-feature-toast {
+  background: #202821;
+  color: #eef4ef;
+  border-color: #3a473e;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-theme="dark"] body,
+  html[data-theme="dark"] .topbar,
+  html[data-theme="dark"] .panel,
+  html[data-theme="dark"] .game-card,
+  html[data-theme="dark"] .division-theme-toggle {
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+  }
+}
