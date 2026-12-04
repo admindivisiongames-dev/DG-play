@@ -18912,3 +18912,207 @@ body[data-page="game"] .game-discovery-rail .game-name {
     flex-basis: min(66vw, 205px);
   }
 }
+
+
+/* RESPONSIVE REPAIR — laptop and desktop widths */
+@media (min-width: 901px) and (max-width: 1440px) {
+  body[data-page="home"] #division-shell,
+  #division-shell {
+    width: 100%;
+    max-width: 100%;
+    padding-left: clamp(16px, 2vw, 28px) !important;
+    padding-right: clamp(16px, 2vw, 28px) !important;
+  }
+
+  body[data-page="home"] .division-home-layout {
+    grid-template-columns: 196px minmax(0, 1fr) !important;
+    gap: clamp(16px, 1.8vw, 24px) !important;
+  }
+
+  body[data-page="home"] .division-sidebar {
+    width: 100%;
+    min-width: 0;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  body[data-page="home"] .division-home-main,
+  body[data-page="home"] .home-discovery,
+  body[data-page="home"] .home-discovery > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  body[data-page="home"] .home-discovery {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: clamp(20px, 2.2vw, 30px) !important;
+    width: 100% !important;
+  }
+
+  body[data-page="home"] .home-discovery > * {
+    width: 100% !important;
+    grid-column: auto !important;
+    grid-row: auto !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  body[data-page="home"] .division-featured-mosaic {
+    grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(2, clamp(120px, 12vw, 170px)) !important;
+    gap: 10px !important;
+  }
+
+  body[data-page="home"] .division-featured-mosaic > .today-featured-card:first-child {
+    grid-column: 1 !important;
+    grid-row: 1 / span 2 !important;
+  }
+
+  body[data-page="home"] .division-featured-mosaic > .today-featured-card:not(:first-child) {
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+
+  body[data-page="home"] .home-discovery .for-you-grid,
+  body[data-page="home"] .home-discovery .game-rail {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  #division-header .topbar {
+    gap: clamp(8px, 1.2vw, 16px) !important;
+    min-width: 0;
+  }
+
+  #division-header .header-search {
+    flex: 1 1 260px !important;
+    min-width: 120px !important;
+    max-width: 520px !important;
+  }
+
+  #division-header .topbar .actions {
+    gap: 6px !important;
+  }
+}
+
+/* General fluid grids: keep cards inside their columns at every laptop width. */
+.game-grid,
+.explore-all-grid,
+.category-overlay-grid,
+.profile-tab-panel .game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
+  align-items: stretch;
+  min-width: 0;
+  width: 100%;
+}
+
+.game-grid > *,
+.explore-all-grid > *,
+.category-overlay-grid > *,
+.profile-tab-panel .game-grid > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.game-card,
+.explore-card,
+.game-related-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.game-card img,
+.explore-card img,
+.game-related-card img {
+  max-width: 100%;
+}
+
+#app,
+#app > *,
+.page-content,
+.page-container,
+.explore-page,
+.profile-page,
+.game-page,
+.game-layout,
+.game-main,
+.game-sidebar {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (min-width: 901px) and (max-width: 1200px) {
+  .game-grid,
+  .explore-all-grid,
+  .category-overlay-grid,
+  .profile-tab-panel .game-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  body[data-page="home"] .division-featured-mosaic {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: 190px 145px !important;
+  }
+
+  body[data-page="home"] .division-featured-mosaic > .today-featured-card:first-child {
+    grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
+  }
+}
+
+@media (max-width: 900px) {
+  #division-shell {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  #app,
+  .division-home-main,
+  .home-discovery,
+  .explore-all-grid,
+  .game-grid {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .game-grid,
+  .explore-all-grid,
+  .category-overlay-grid,
+  .profile-tab-panel .game-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 155px), 1fr)) !important;
+    gap: 10px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  #division-shell {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+
+  .game-grid,
+  .explore-all-grid,
+  .category-overlay-grid,
+  .profile-tab-panel .game-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+}
+
+@media (min-width: 1441px) {
+  body[data-page="home"] .division-home-layout {
+    grid-template-columns: 232px minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  body[data-page="home"] .home-discovery {
+    min-width: 0;
+  }
+}
