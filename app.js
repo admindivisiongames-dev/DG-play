@@ -196,6 +196,25 @@ const values={
 'PROFILE_SETTING_EMAIL':esc(u.email)
 };
 for(const [key,value] of Object.entries(values))markup=markup.replace('<!-- '+key+' -->',value);
+
+const currentId=String(g.id);
+const localRecent=(()=>{try{const saved=JSON.parse(localStorage.getItem('division_recent_games')||'[]');return Array.isArray(saved)?saved:[]}catch{return []}})();
+const recentIds=[...new Set([...localRecent,...historyIds].map(String))].filter(gameId=>gameId!==currentId);
+const recentlyPlayed=recentIds.map(gameId=>games.find(item=>String(item.id)===gameId)).filter(Boolean).slice(0,8);
+const recentMarkup=recentlyPlayed.length?gameCards(recentlyPlayed,'game-related-card'):'';
+const currentCategory=normalizeSearchText(g.category||'');
+const currentTags=(Array.isArray(g.tags)?g.tags:String(g.tags||'').split(/[;,]/)).map(normalizeSearchText).filter(Boolean);
+const similar=games.filter(item=>String(item.id)!==currentId).map(item=>{
+  const categoryMatch=currentCategory&&normalizeSearchText(item.category||'')===currentCategory;
+  const itemTags=(Array.isArray(item.tags)?item.tags:String(item.tags||'').split(/[;,]/)).map(normalizeSearchText).filter(Boolean);
+  const sharedTags=itemTags.filter(tag=>currentTags.includes(tag)).length;
+  const score=(categoryMatch?100:0)+(sharedTags*25)+(item.recommended===true?8:0)+(item.popular===true?5:0)+(item.featured===true?3:0);
+  return {item,score};
+}).filter(entry=>entry.score>0).sort((a,b)=>b.score-a.score||Number(b.item.play_count||0)-Number(a.item.play_count||0)).slice(0,8).map(entry=>entry.item);
+const similarMarkup=similar.length?gameCards(similar,'game-related-card'):'';
+markup=markup.replace('<!-- GAME_SIMILAR_GAMES -->',similarMarkup).replace('<!-- GAME_RECENTLY_PLAYED -->',recentMarkup);
+if(!similar.length)markup=markup.replace(/<section\\b(?=[^>]*\\bid=["']similar-games-section["'])[\\s\\S]*?<\\/section>/i,'');
+if(!recentlyPlayed.length)markup=markup.replace(/<section\\b(?=[^>]*\\bid=["']recently-played-section["'])[\\s\\S]*?<\\/section>/i,'');
 return shell(markup);
 }
 let publicProfileRequest='',publicProfileLoaded='',publicProfileData=null,countryDetectionStarted=false;
@@ -321,17 +340,18 @@ async function fetchPublicGameById(id){
 if(!sb){gamesLoadState='error';render();return false}
 gamesLoadState='loading';render();
 try{
-const request=sb.from('games').select('*').eq('id',id).eq('published',true).maybeSingle();
-const result=await Promise.race([request,new Promise(resolve=>setTimeout(()=>resolve({error:{message:'Game request timed out'}}),12000))]);
+/* The game page needs the published catalogue for recommendations and recently played cards. */
+const request=sb.from('games').select('*').eq('published',true).order('created_at',{ascending:false});
+const result=await Promise.race([request,new Promise(resolve=>setTimeout(()=>resolve({error:{message:'Game library request timed out'}}),12000))]);
 if(result.error)throw result.error;
-if(!result.data){games.splice(0,games.length);gamesLoadState='ready';render();return false}
-const game=result.data;
-games.splice(0,games.length,{...game,name:game.title,color:game.cover_color||'c1',play_count:0});
-gamesLoadState='ready';render();
-return true;
+const catalogue=(result.data||[]).map(game=>({...game,name:game.title,color:game.cover_color||'c1',play_count:0}));
+games.splice(0,games.length,...catalogue);
+gamesLoadState='ready';
+render();
+return games.some(game=>String(game.id)===String(id));
 }catch(error){
 gamesLoadState='error';
-console.error('Division game lookup failed:',error?.message||error);
+console.error('Division game library lookup failed:',error?.message||error);
 render();
 return false;
 }
