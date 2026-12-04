@@ -10,7 +10,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function verifiedBadge(role){return role==='admin'?'<span class="verified-badge" title="Verified official Division account" aria-label="Verified official Division account"><span aria-hidden="true">✓</span></span>':''}
 function profileAvatarMarkup(p,sizeClass='profile-avatar-small'){const name=String(p?.username||'Player');return '<span class="'+sizeClass+'">'+(p?.avatar_url?'<img src="'+esc(p.avatar_url)+'" alt="">':esc(name.charAt(0).toUpperCase()))+'</span>'}
 function brand(){return '<a class="brand brand-wordmark division-brand" href="index.html" aria-label="Division home"><img src="assets/division-fox-logo.png" alt="" width="42" height="42"><span>Division</span></a>'}
-function header(){let u=user();const fa=(name)=>'<i class="fa-solid '+name+'" aria-hidden="true"></i>';const search=fa('fa-magnifying-glass'),panic=fa('fa-triangle-exclamation');const profile=u?'<a class="account-pill header-icon-link" href="profile.html" aria-label="Profile: '+esc(u.username||'Player')+'" title="Open '+esc(u.username||'Player')+' profile">'+profileAvatarMarkup(u,'avatar')+'<span class="account-name">'+esc(u.username||'Player')+'</span></a>':'<a class="btn ghost header-icon-link" href="login.html" aria-label="Log in" title="Log in">'+fa('fa-right-to-bracket')+'<span class="header-action-label">Log in</span></a><a class="btn primary header-icon-link" href="signup.html" aria-label="Join" title="Join">'+fa('fa-user-plus')+'<span class="header-action-label">Join</span></a>';const admin=currentProfile?.role==='admin'&&u?.email?.toLowerCase()==='admin.division.games@gmail.com'?'<a class="btn ghost header-icon-link" href="admin.html" aria-label="Admin" title="Admin">'+fa('fa-shield-halved')+'</a>':'';const links='';return '<header class="topbar"><button class="division-menu-toggle header-icon-link" id="divisionMenuToggle" type="button" aria-label="Open navigation" title="Navigation"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>'+brand()+'<label class="header-search">'+search+'<input id="topSearch" type="search" placeholder="Search games..." aria-label="Search games" autocomplete="off"><button class="search-clear" id="clearTopSearch" type="button" aria-label="Clear search" hidden>×</button><div class="header-search-results" id="headerSearchResults" hidden></div></label><button class="panic-key header-icon-link" type="button" id="panicKey" aria-label="Panic key" title="Panic key">'+panic+'<span class="panic-key-label">Panic Key</span></button><div class="actions">'+links+admin+profile+'</div></header>'}
+function header(){let u=user();const fa=(name)=>'<i class="fa-solid '+name+'" aria-hidden="true"></i>';const search=fa('fa-magnifying-glass'),panic=fa('fa-triangle-exclamation');const profile=u?'<a class="account-pill header-icon-link" href="profile.html" aria-label="Profile: '+esc(u.username||'Player')+'" title="Open '+esc(u.username||'Player')+' profile">'+profileAvatarMarkup(u,'avatar')+'<span class="account-name">'+esc(u.username||'Player')+'</span></a>':'<a class="btn ghost header-icon-link" href="login.html" aria-label="Log in" title="Log in">'+fa('fa-right-to-bracket')+'<span class="header-action-label">Log in</span></a><a class="btn primary header-icon-link" href="signup.html" aria-label="Join" title="Join">'+fa('fa-user-plus')+'<span class="header-action-label">Join</span></a>';const admin=currentProfile?.role==='admin'&&u?.email?.toLowerCase()==='admin.division.games@gmail.com'?'<a class="btn ghost header-icon-link" href="admin.html" aria-label="Admin" title="Admin">'+fa('fa-shield-halved')+'</a>':'';const links='';return '<header class="topbar"><button class="division-menu-toggle header-icon-link" id="divisionMenuToggle" type="button" aria-label="Open navigation" title="Navigation"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>'+brand()+'<label class="header-search">'+search+'<input id="topSearch" type="search" placeholder="Search games..." aria-label="Search games" autocomplete="off"><button class="search-clear" id="clearTopSearch" type="button" aria-label="Clear search" hidden>×</button><div class="header-search-results" id="headerSearchResults" hidden></div></label><button class="panic-key header-icon-link" type="button" id="panicKey" aria-label="Panic key" title="Panic key">'+panic+'<span class="panic-key-label">Panic Key</span></button><div class="actions">'+links+admin+'<button class="header-icon-link" id="divisionThemeToggle" type="button" aria-label="Switch to dark mode" title="Switch theme"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>'+profile+'</div></header>'}
 function footer(){return '<footer class="footer division-footer"><span>© 2026 Division. Play different.</span><nav class="division-footer-links" aria-label="Footer links"><a href="about.html">About</a><a href="developer.html">Developer</a><a href="new-games.html">New games</a><a href="contact.html">Contact</a><a href="report.html">Report a problem</a><a href="request-game.html">Request a game</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="cookies.html">Cookies</a><a href="community-guidelines.html">Community rules</a><a href="copyright.html">Copyright</a><a href="game-disclaimer.html">Game disclaimer</a><a href="account-data.html">Account & data</a><a href="settings.html">Settings</a></nav><span><strong class="official-footer-label">Official Division website</strong></span></footer>'}
 function shell(content){return content}
 function mountPage(markup) {
@@ -24,6 +24,26 @@ function mountPage(markup) {
 
   if (head) {
     head.innerHTML = authPage ? '' : header();
+    const themeButton = document.getElementById('divisionThemeToggle');
+    const applyTheme = (dark, persist = false) => {
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      if (persist) { try { localStorage.setItem('division_theme', dark ? 'dark' : 'light'); } catch {} }
+      if (themeButton) {
+        themeButton.innerHTML = dark
+          ? '<i class="fa-solid fa-sun" aria-hidden="true"></i>'
+          : '<i class="fa-solid fa-moon" aria-hidden="true"></i>';
+        themeButton.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+        themeButton.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      }
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) themeMeta.content = dark ? '#101512' : '#69dfcb';
+    };
+    let savedTheme = 'light';
+    try { savedTheme = localStorage.getItem('division_theme') || 'light'; } catch {}
+    applyTheme(savedTheme === 'dark');
+    if (themeButton) themeButton.addEventListener('click', () => {
+      applyTheme(document.documentElement.dataset.theme !== 'dark', true);
+    });
     if (page === 'home') {
       const source = $('#home-header-search');
       const generated = head.querySelector('.header-search');
