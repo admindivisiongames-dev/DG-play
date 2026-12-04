@@ -19530,3 +19530,79 @@ body[data-page="explore"] .explore-all-grid > a.game-card.explore-card-image-onl
     gap: 9px !important;
   }
 }
+
+/* ==========================================================
+   DIVISION GAME CARDS — consistent, polished motion system
+   Applies to homepage, Explore, rails, profiles and related games.
+   ========================================================== */
+.game-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 15px !important;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 220ms cubic-bezier(.2,.72,.25,1),
+    box-shadow 220ms ease,
+    border-color 220ms ease,
+    filter 220ms ease !important;
+}
+.game-card .game-thumb {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transform: scale(1.001);
+  transform-origin: center;
+  transition:
+    transform 360ms cubic-bezier(.2,.72,.25,1),
+    filter 260ms ease !important;
+}
+.game-card .game-thumb-placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+}
+.game-card .game-card-copy {
+  min-width: 0;
+}
+.game-card .game-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.game-card:focus-visible {
+  outline: 2px solid var(--arc-accent, #18b99d);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .game-card:hover {
+    transform: translateY(-3px) translateZ(0);
+    box-shadow: 0 10px 24px rgba(0,0,0,.16);
+  }
+  .game-card:hover .game-thumb {
+    transform: scale(1.055);
+    filter: saturate(1.08) brightness(.96);
+  }
+  .game-card:active {
+    transform: translateY(-1px) scale(.992) translateZ(0);
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .game-card,
+  .game-card .game-thumb {
+    transform: none !important;
+    filter: none;
+  }
+  .game-card:active {
+    transform: scale(.985) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .game-card,
+  .game-card .game-thumb {
+    transition: none !important;
+  }
+}
