@@ -23,9 +23,7 @@
     <meta name="twitter:title" content="Division — Free Online Browser Games">
     <meta name="twitter:description" content="Discover free browser games across action, racing, driving, puzzle, simulation and multiplayer.">
     <meta name="twitter:image" content="https://dg-play.vercel.app/assets/division-mint-background.jpg">
-    <title>
-      Division — Free Online Browser Games
-    </title>
+    <title>Division — Free Online Browser Games</title>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
     <noscript>
@@ -35,7 +33,7 @@
   </head>
   <body data-page="home">
     <!-- EDITABLE HOME PAGE: change headings, text, sections and containers here. -->
-    <template id="home-template">
+    <div id="home-template" hidden>
       <div class="home-discovery">
         <section class="game-rail-section recently-played-section" id="recently-played">
           <div class="section-head">
@@ -204,11 +202,11 @@
           </div>
         </div>
       </div>
-    </template>
+    </div>
     <div class="shell" id="division-shell">
       <header id="division-header">
       </header>
-      <template id="home-header-search">
+      <div id="home-header-search" hidden>
         <label class="header-search">
           <i class="fa-solid fa-magnifying-glass" aria-hidden="true">
           </i>
@@ -219,7 +217,7 @@
           <div class="header-search-results" id="headerSearchResults" hidden>
           </div>
         </label>
-      </template>
+      </div>
       <main id="app">
         <noscript>
           <h1>
