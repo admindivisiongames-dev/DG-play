@@ -5188,3 +5188,36 @@ body[data-page="signup"] .auth-box a[style]{color:#c52d61!important}
   right: 12px;
   z-index: 10001;
 }
+
+
+/* =========================================================
+   HTML utility classes
+   Keep page spacing and auth form styling in this stylesheet.
+========================================================= */
+
+.auth-form-heading {
+  margin-top: 30px;
+}
+
+.auth-form-note {
+  text-align: center;
+}
+
+.auth-form-link {
+  color: var(--orange);
+}
+
+.auth-form-footnote {
+  font-size: 11px;
+  text-align: center;
+}
+
+.auth-terms-text {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+
+.settings-layout-spaced {
+  margin-top: 25px;
+}
