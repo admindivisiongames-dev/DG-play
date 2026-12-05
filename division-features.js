@@ -251,10 +251,7 @@ function updateScrollRailArrows(rail, controls) {
   if (!left || !right) return;
   left.disabled = rail.scrollLeft <= 3;
   right.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 3;
-  const host = controls.parentElement;
-  const railRect = rail.getBoundingClientRect();
-  const hostRect = host.getBoundingClientRect();
-  controls.style.top = Math.max(0, railRect.top - hostRect.top + rail.clientHeight / 2 - 22) + 'px';
+  // CSS keeps the arrows vertically centered over the game rail.
 }
 
 function boot() {
