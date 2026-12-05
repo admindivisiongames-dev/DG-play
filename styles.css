@@ -5169,3 +5169,21 @@ body[data-page="login"] .auth-side .muted,
 body[data-page="signup"] .auth-side .muted{color:#526b72!important}
 body[data-page="login"] .auth-box a[style],
 body[data-page="signup"] .auth-box a[style]{color:#c52d61!important}
+
+
+/* Admin Studio spacing — keep layout styling in CSS */
+.admin-layout-spaced {
+  margin-top: 24px;
+}
+
+.admin-panel-spaced {
+  margin-top: 20px;
+}
+
+/* Panic Key panel placement */
+.panic-setup-card.panic-quick-panel {
+  position: fixed;
+  top: 82px;
+  right: 12px;
+  z-index: 10001;
+}
