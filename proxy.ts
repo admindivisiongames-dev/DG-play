@@ -1,3 +1,5 @@
+import { next } from "@vercel/functions";
+
 const PUBLIC_PATHS = new Set([
   "/coming-soon.html",
   "/coming-soon.css",
@@ -9,15 +11,14 @@ const PUBLIC_PATHS = new Set([
 ]);
 
 export default function proxy(request: Request) {
-  const url = new URL(request.url);
-  const path = url.pathname;
+  const path = new URL(request.url).pathname;
 
-  // Keep the admin studio and its sign-in page reachable.
-  // Admin data/actions must still be protected by Supabase RLS.
+  // Admin access remains available; Supabase must enforce admin permissions
+  // for every privileged database operation.
   if (PUBLIC_PATHS.has(path)) {
-    return Response.next ? Response.next() : new Response(null, { status: 204 });
+    return next();
   }
 
-  // Every other route, including old game/profile/signup pages, is closed.
-  return Response.redirect(new URL("/coming-soon.html", url), 307);
+  // Close all public app pages and direct routes at the request layer.
+  return Response.redirect(new URL("/coming-soon.html", request.url), 307);
 }
