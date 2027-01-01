@@ -97,3 +97,18 @@ h2,h3{font-family:var(--display);letter-spacing:-.3px}h2{font-size:20px}h3{font-
 .game-action-buttons{margin-left:auto;flex-wrap:wrap}
 @media(max-width:900px){.topbar>.header-search{max-width:none}.division-theme-toggle{margin-left:auto}}
 @media(max-width:620px){.actions{margin-left:auto}.topbar>.header-search{order:5}.game-action-buttons{margin-left:0}.game-rail{grid-auto-columns: minmax(155px,65vw)}}
+
+html[data-theme="light"]{color-scheme:light;--bg:#f4f6fa;--surface:#fff;--surface-2:#f0f3f8;--surface-3:#e7edf5;--line:rgba(27,44,68,.11);--text:#172235;--muted:#6d7b8e;--blue:#356fe8;--blue-strong:#356fe8;--blue-soft:rgba(53,111,232,.09)}
+html[data-theme="light"] body{background:var(--bg);color:var(--text)}
+html[data-theme="light"] body:before{background:radial-gradient(ellipse at 72% -15%,rgba(53,111,232,.08),transparent 42%)}
+html[data-theme="light"] #division-header{background:rgba(255,255,255,.88)}
+html[data-theme="light"] .header-search,html[data-theme="light"] .field,html[data-theme="light"] input.field,html[data-theme="light"] textarea.field,html[data-theme="light"] select.field{background:#f8faff;color:var(--text)}
+html[data-theme="light"] .division-sidebar{background:#fff}
+html[data-theme="light"] .home-intro{background:linear-gradient(110deg,#eaf1ff,#f3f6ff 60%,#e8f0ff);border-color:rgba(53,111,232,.15)}
+html[data-theme="light"] .home-intro h1{color:#172235}
+html[data-theme="light"] .home-intro h1 span,html[data-theme="light"] .eyebrow{color:#356fe8}
+html[data-theme="light"] .home-intro p,html[data-theme="light"] .home-library-stat span{color:#66758b}
+html[data-theme="light"] .home-library-stat{background:rgba(255,255,255,.7);border-color:rgba(27,44,68,.1)}
+html[data-theme="light"] .home-library-stat strong{color:#172235}
+html[data-theme="light"] .game-card{background:linear-gradient(135deg,#e1e9f5,#cdd9e9);border-color:rgba(27,44,68,.12)}
+html[data-theme="light"] .division-notification-panel,html[data-theme="light"] .header-search-results{background:#fff}
