@@ -258,7 +258,6 @@ function updateScrollRailArrows(rail, controls) {
 }
 
 function boot() {
-  addHomeFeatures();
   trackRecent();
   setupScrollRailArrows();
 }
