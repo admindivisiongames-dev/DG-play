@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://i.postimg.cc" crossorigin>
   <link rel="preconnect" href="https://abjiexysxihygcbjfkok.supabase.co" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <meta name="theme-color" content="#74ead5">
+  <meta name="theme-color" content="#070312">
   <meta name="google-site-verification" content="GutuiuJX8E5CHEL_tUNdkpGS0PcS2KvTnRPuazjHeUQ">
   <script type="application/ld+json">
   {
@@ -24,7 +24,7 @@
   <meta property="og:url" content="https://divisiongames.vercel.app/">
   <meta property="og:title" content="Division — Free Online Browser Games">
   <meta property="og:description" content="Discover free browser games across action, racing, driving, puzzle, simulation and multiplayer. Find a game and play on Division.">
-  <meta property="og:image" content="https://divisiongames.vercel.app/assets/division-mint-background.jpg">
+  <meta property="og:image" content="https://divisiongames.vercel.app/assets/division-midnight-preview.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Division — Free Online Browser Games">
   <meta name="twitter:description" content="Discover free browser games across action, racing, driving, puzzle, simulation and multiplayer.">
@@ -36,19 +36,15 @@
 <body data-page="home">
   <!-- EDITABLE HOME PAGE: change headings, text, sections and containers here. -->
   <template id="home-template">
-    <div class="home-discovery">
-      <section class="all-games-section" id="popular">
-        <div class="all-games-heading">
-          <div>
-            <span class="eyebrow">THE DIVISION ARCADE</span>
-            <h1>All Games</h1>
-            <p>Find something to play. Every game, all in one place.</p>
-          </div>
-          <span class="game-count" id="gameCount"></span>
+    <main class="home-discovery">
+      <section class="library-section full-library" id="all-games">
+        <div class="section-heading">
+          <div><h2 id="allGamesHeading">All Games</h2></div>
+          <span class="section-count" id="gameCount"></span>
         </div>
-        <div class="game-grid" id="gameGrid"><!-- ALL_GAMES_CARDS --></div>
+        <div class="game-grid compact-grid" id="gameGrid"></div>
       </section>
-    </div>
+    </main>
   </template>
 
   <div class="shell" id="division-shell">
