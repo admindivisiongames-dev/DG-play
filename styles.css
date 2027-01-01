@@ -157,3 +157,11 @@ input,select,textarea,button,.panic-quick-panel,.panic-quick-panel .field{
 .info-footer nav a{color:#929ba6;text-decoration:none}
 .info-footer nav a:hover{color:#fff}
 @media(max-width:650px){.info-header{width:calc(100% - 28px)}.info-page{width:calc(100% - 32px);margin:32px auto 50px}.info-lead{font-size:14px;margin-bottom:32px}.info-footer{width:calc(100% - 28px);align-items:flex-start;flex-direction:column}.info-footer nav{gap:10px 14px}}
+
+
+/* Ensure footer navigation is always an interactive layer */
+#division-footer{position:relative;z-index:5;isolation:isolate;pointer-events:auto}
+#division-footer .site-footer,#division-footer .footer-main,#division-footer .footer-column,#division-footer .footer-bottom{position:relative;z-index:1;pointer-events:auto}
+#division-footer a{position:relative;z-index:2;display:inline-flex;align-items:center;min-height:24px;pointer-events:auto;cursor:pointer}
+#division-footer .footer-column a{width:max-content;max-width:100%;padding:2px 0}
+#division-footer .footer-brand{min-height:30px}
