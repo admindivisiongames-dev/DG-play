@@ -279,10 +279,10 @@ return (name===q?1000:0)+(name.startsWith(q)?300:0)+(name.includes(q)?150:0)+q.s
 function searchResultsMarkup(query){
 const q=String(query||'').trim();
 if(!q)return '';
-const matches=games.filter(g=>gameMatchesSearch(g,q)).sort((a,b)=>gameSearchScore(b,a)>gameSearchScore(a,b)?1:-1).slice(0,7);
+const matches=games.filter(g=>gameMatchesSearch(g,q)).sort((a,b)=>gameSearchScore(b,q)-gameSearchScore(a,q)).slice(0,7);
 const count=games.filter(g=>gameMatchesSearch(g,q)).length;
 const heading='<div class="search-results-heading"><span>QUICK RESULTS</span><small>'+count+' '+(count===1?'match':'matches')+'</small></div>';
-if(!matches.length)return heading+'<div class="search-result-empty"><span class="search-empty-icon">⌕</span><b>No games found</b><small>Try a different title, keyword or category.</small><button type="button" class="search-browse-all" data-search-clear>Clear search</button></div>';
+if(!matches.length)return heading+'<div class="search-result-empty"><span class="search-empty-icon">⌕</span><b>No games found</b><small>Try a different title, keyword or category.</small><a class="search-browse-all" href="index.html#all-games">Browse all games</a></div>';
 return heading+'<div class="search-results-list">'+matches.map(g=>'<a class="search-result-item" href="game.html?game='+encodeURIComponent(g.id)+'"><span class="search-result-thumb"><img src="'+esc(normalizeImageUrl(g.image_url)||'')+'" alt="" loading="lazy" onerror="this.parentElement.classList.add(\'thumb-fallback\');this.remove()"></span><span class="search-result-copy"><b>'+esc(g.name)+'</b><small>'+esc(g.category||'Game')+'</small></span><span class="search-result-arrow" aria-hidden="true">↗</span></a>').join('')+'</div><div class="search-results-foot"><span>↑ ↓ to navigate</span><span>Enter to search all</span></div>';
 }
 function updateHeaderSearch(query){
