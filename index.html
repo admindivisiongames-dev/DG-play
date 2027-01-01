@@ -36,34 +36,22 @@
 <body data-page="home">
   <!-- EDITABLE HOME PAGE: change headings, text, sections and containers here. -->
   <template id="home-template">
-    <div class="home-discovery">
-      <section class="discovery-hero" aria-labelledby="homeTitle">
-        <div class="hero-copy">
-          <span class="eyebrow"><span class="live-dot"></span> DIVISION ARCADE</span>
-          <h1 id="homeTitle">Find your next game.</h1>
-          <p>Play instantly in your browser. Zero downloads.</p>
+    <main class="home-discovery">
+      <section class="library-section featured-section" id="featured">
+        <div class="section-heading">
+          <div><span class="section-kicker">PLAY SOMETHING GOOD</span><h2>Featured Games</h2></div>
+          <span class="section-count" id="gameCount"></span>
         </div>
-        <div class="hero-search-wrap">
-          <label class="hero-search"><i class="fa-solid fa-magnifying-glass"></i><input id="gameSearch" type="search" placeholder="Search browser games..." autocomplete="off" aria-label="Search games"></label>
-          <span class="hero-search-note">Explore the library</span>
-        </div>
-      </section>
-      <nav class="category-strip" id="categoryFilters" aria-label="Game categories">
-        <button class="category-chip active" data-category="all" type="button" aria-pressed="true"><i class="fa-solid fa-fire"></i> Popular</button>
-      </nav>
-      <section class="library-section" id="popular">
-        <div class="section-heading"><div><span class="section-kicker">PICK UP AND PLAY</span><h2>Popular games <i class="fa-solid fa-chevron-right"></i></h2></div><span class="section-count" id="gameCount"></span></div>
-        <div class="game-grid" id="gameGrid"><!-- ALL_GAMES_CARDS --></div>
-      </section>
-      <section class="collections-section" id="collections">
-        <div class="section-heading"><div><span class="section-kicker">FIND YOUR VIBE</span><h2>Collections <i class="fa-solid fa-chevron-right"></i></h2></div><span class="section-count">Curated for you</span></div>
-        <div class="collection-grid" id="collectionGrid"></div>
+        <div class="game-grid featured-grid" id="gameGrid"><!-- FEATURED_GAME_CARDS --></div>
       </section>
       <section class="library-section full-library" id="all-games">
-        <div class="section-heading"><div><span class="section-kicker">THE FULL LIBRARY</span><h2>Explore all games</h2></div><span class="section-count" id="allGameCount"></span></div>
+        <div class="section-heading">
+          <div><span class="section-kicker">THE DIVISION ARCADE</span><h2>All Games</h2></div>
+          <span class="section-count" id="allGameCount"></span>
+        </div>
         <div class="game-grid compact-grid" id="allGamesGrid"></div>
       </section>
-    </div>
+    </main>
   </template>
 
   <div class="shell" id="division-shell">
