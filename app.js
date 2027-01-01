@@ -53,7 +53,7 @@ function gameCards(list=games,variant=''){
   const featured=index===0&&variant!=='compact'?' game-card-featured':index===3&&variant!=='compact'?' game-card-wide':'';
   return '<a class="game-card'+featured+'" data-explore-id="'+esc(g.id)+'" data-game-category="'+esc(category)+'" href="game.html?game='+encodeURIComponent(g.id)+'" aria-label="Play '+esc(g.name)+'">'+
    '<img class="game-thumb" src="'+esc(image)+'" alt="'+esc(g.name)+'" width="640" height="420" loading="lazy" decoding="async" onerror="this.classList.add(\'image-missing\');this.removeAttribute(\'src\')">'+
-   '<span class="game-card-shade"></span><span class="game-card-top"><span class="game-tag">'+esc(category)+'</span><button class="game-favorite" type="button" tabindex="-1" aria-label="Add '+esc(g.name)+' to favorites"><i class="fa-regular fa-heart"></i></button></span>'+
+   '<span class="game-card-shade"></span><span class="game-card-top"><span class="game-tag">'+esc(category)+'</span><span class="game-favorite" aria-hidden="true"><i class="fa-regular fa-heart"></i></span></span>'+
    '<span class="game-card-caption"><strong class="game-name">'+esc(g.name)+'</strong><span class="game-meta">'+esc(category)+' <span>·</span> '+formatPlays(g.play_count)+' plays</span></span><span class="game-play-button"><i class="fa-solid fa-play"></i></span></a>';
  }).join('');
 }
