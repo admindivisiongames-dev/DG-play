@@ -293,7 +293,7 @@ function updateHomeSearch(query){
  if(main&&main.value!==query)main.value=query;
  if(top&&top.value!==query)top.value=query;
  renderHomeLibrary(q);
- const explore=$('#popular');if(explore)explore.hidden=false;
+ const explore=$('#featured');if(explore)explore.hidden=false;
 }
 function bind(){setupDivisionNotifications();if(page==='admin')setupAdminBroadcast();
 const panic=$('#panicKey');if(panic)panic.onclick=()=>{try{panicGo()}catch{openPanicSetup(true)}};
@@ -308,7 +308,7 @@ top.onfocus=()=>{if(top.value.trim())updateHeaderSearch(top.value)};
  top.onkeydown=e=>{const panel=$('#headerSearchResults'),items=panel?[...panel.querySelectorAll('a.search-result-item')]:[],active=items.indexOf(document.activeElement);
  if(e.key==='ArrowDown'&&items.length){e.preventDefault();items[Math.min(active+1,items.length-1)].focus()}
  else if(e.key==='ArrowUp'&&items.length){e.preventDefault();if(active<=0)top.focus();else items[active-1].focus()}
- else if(e.key==='Enter'){e.preventDefault();const q=top.value.trim();if(page==='home'){updateHomeSearch(q);updateHeaderSearch('');if(q)history.replaceState(null,'',location.pathname+'?search='+encodeURIComponent(q)+'#popular');else history.replaceState(null,'',location.pathname+'#popular');const explore=$('#popular');if(explore)explore.scrollIntoView({block:'start',behavior:'smooth'})}else location.href='index.html'+(q?'?search='+encodeURIComponent(q):'')+'#popular'}
+ else if(e.key==='Enter'){e.preventDefault();const q=top.value.trim();if(page==='home'){updateHomeSearch(q);updateHeaderSearch('');if(q)history.replaceState(null,'',location.pathname+'?search='+encodeURIComponent(q)+'#featured');else history.replaceState(null,'',location.pathname+'#featured');const explore=$('#featured');if(explore)explore.scrollIntoView({block:'start',behavior:'smooth'})}else location.href='index.html'+(q?'?search='+encodeURIComponent(q):'')+'#featured'}
  else if(e.key==='Escape'){top.value='';updateHeaderSearch('');if(page==='home')updateHomeSearch('')}};
 }
 if(clearTop)clearTop.onclick=()=>{if(top){top.value='';updateHeaderSearch('');if(page==='home')updateHomeSearch('');top.focus()}};
