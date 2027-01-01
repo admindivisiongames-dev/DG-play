@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://i.postimg.cc" crossorigin>
   <link rel="preconnect" href="https://abjiexysxihygcbjfkok.supabase.co" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <meta name="theme-color" content="#74ead5">
+  <meta name="theme-color" content="#070312">
   <meta name="google-site-verification" content="GutuiuJX8E5CHEL_tUNdkpGS0PcS2KvTnRPuazjHeUQ">
   <script type="application/ld+json">
   {
@@ -24,7 +24,7 @@
   <meta property="og:url" content="https://divisiongames.vercel.app/">
   <meta property="og:title" content="Division — Free Online Browser Games">
   <meta property="og:description" content="Discover free browser games across action, racing, driving, puzzle, simulation and multiplayer. Find a game and play on Division.">
-  <meta property="og:image" content="https://divisiongames.vercel.app/assets/division-mint-background.jpg">
+  <meta property="og:image" content="https://divisiongames.vercel.app/assets/division-midnight-preview.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Division — Free Online Browser Games">
   <meta name="twitter:description" content="Discover free browser games across action, racing, driving, puzzle, simulation and multiplayer.">
@@ -37,20 +37,31 @@
   <!-- EDITABLE HOME PAGE: change headings, text, sections and containers here. -->
   <template id="home-template">
     <div class="home-discovery">
-      <section class="all-games-section" id="popular">
-        <div class="home-intro">
-          <div class="home-intro-copy">
-            <span class="eyebrow"><span class="eyebrow-dot"></span> THE DIVISION ARCADE</span>
-            <h1>Find your next <span>favourite game.</span></h1>
-            <p>Quick games, big adventures. Pick one and jump straight in.</p>
-          </div>
-          <div class="home-library-stat"><strong id="gameCount">32</strong><span>games to explore</span></div>
+      <section class="discovery-hero" aria-labelledby="homeTitle">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="live-dot"></span> DIVISION ARCADE</span>
+          <h1 id="homeTitle">Find your next game.</h1>
+          <p>Play instantly in your browser. Zero downloads.</p>
         </div>
-        <div class="library-heading-row">
-          <div><span class="section-kicker">THE LIBRARY</span><h2>All games</h2></div>
-          <span class="library-hint">Choose a game to start playing <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></span>
+        <div class="hero-search-wrap">
+          <label class="hero-search"><i class="fa-solid fa-magnifying-glass"></i><input id="gameSearch" type="search" placeholder="Search browser games..." autocomplete="off" aria-label="Search games"></label>
+          <span class="hero-search-note">Explore the library</span>
         </div>
+      </section>
+      <nav class="category-strip" id="categoryFilters" aria-label="Game categories">
+        <button class="category-chip active" data-category="all" type="button" aria-pressed="true"><i class="fa-solid fa-fire"></i> Popular</button>
+      </nav>
+      <section class="library-section" id="popular">
+        <div class="section-heading"><div><span class="section-kicker">PICK UP AND PLAY</span><h2>Popular games <i class="fa-solid fa-chevron-right"></i></h2></div><span class="section-count" id="gameCount"></span></div>
         <div class="game-grid" id="gameGrid"><!-- ALL_GAMES_CARDS --></div>
+      </section>
+      <section class="collections-section" id="collections">
+        <div class="section-heading"><div><span class="section-kicker">FIND YOUR VIBE</span><h2>Collections <i class="fa-solid fa-chevron-right"></i></h2></div><span class="section-count">Curated for you</span></div>
+        <div class="collection-grid" id="collectionGrid"></div>
+      </section>
+      <section class="library-section full-library" id="all-games">
+        <div class="section-heading"><div><span class="section-kicker">THE FULL LIBRARY</span><h2>Explore all games</h2></div><span class="section-count" id="allGameCount"></span></div>
+        <div class="game-grid compact-grid" id="allGamesGrid"></div>
       </section>
     </div>
   </template>
