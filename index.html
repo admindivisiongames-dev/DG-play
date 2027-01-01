@@ -46,6 +46,18 @@
           </div>
           <span class="game-count" id="gameCount"></span>
         </div>
+        <div class="game-library-tools">
+          <div class="category-filters" id="categoryFilters" aria-label="Filter games by category">
+            <button class="library-filter active" type="button" data-category="all" aria-pressed="true">All games</button>
+          </div>
+          <label class="library-sort-label" for="sortGames">Sort by
+            <select id="sortGames" class="library-sort">
+              <option value="newest">Recently added</option>
+              <option value="popular">Most played</option>
+              <option value="az">Name A–Z</option>
+            </select>
+          </label>
+        </div>
         <div class="game-grid" id="gameGrid"><!-- ALL_GAMES_CARDS --></div>
       </section>
     </div>
