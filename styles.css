@@ -5378,3 +5378,14 @@ button,input,textarea,select{font-family:var(--division-body)!important}
  .all-games-heading h1{font-size:27px!important}
 }
 @media(prefers-reduced-motion:reduce){.division-sidebar{transition:none!important}}
+
+@media(min-width:901px){
+ body.division-sidebar-collapsed .division-home-layout{grid-template-columns:62px minmax(0,1fr)!important}
+ body.division-sidebar-collapsed .division-sidebar{padding-inline:8px}
+ body.division-sidebar-collapsed .division-sidebar-label,
+ body.division-sidebar-collapsed .division-sidebar-bottom,
+ body.division-sidebar-collapsed .division-side-link span{display:none}
+ body.division-sidebar-collapsed .division-sidebar-top{justify-content:center}
+ body.division-sidebar-collapsed .division-sidebar-collapse i{transform:rotate(180deg)}
+ body.division-sidebar-collapsed .division-side-link{justify-content:center;padding-inline:6px}
+}
