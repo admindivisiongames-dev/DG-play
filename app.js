@@ -9,7 +9,7 @@ try{divisionTheme=localStorage.getItem('division_theme')==='dark'?'dark':'light'
 document.documentElement.dataset.theme=divisionTheme;
 function syncDivisionThemeButton(){const b=document.getElementById('divisionThemeToggle');if(!b)return;const dark=divisionTheme==='dark';b.innerHTML=dark?FA_SUN_SVG:FA_MOON_SVG;b.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');b.title=dark?'Switch to light mode':'Switch to dark mode';b.setAttribute('aria-pressed',String(dark))}
 function setDivisionTheme(theme){divisionTheme=theme==='dark'?'dark':'light';document.documentElement.dataset.theme=divisionTheme;try{localStorage.setItem('division_theme',divisionTheme)}catch{}syncDivisionThemeButton()}
-const games=[];
+const games=[];let homeCategory='all',homeSort='newest';
 const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
 const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 let currentUser=null,currentProfile=null,favoriteIds=[],likedIds=[],historyIds=[],authReady=false,stateLoadId=0,gamesLoadState='loading',recordedPlayKey='',recordingPlayKey='',notificationBound=false,notificationChannel=null;const sb=window.divisionSupabase;const user=()=>currentUser?{...currentUser,username:currentProfile?.username||currentUser.user_metadata?.username||currentUser.email?.split('@')[0]||'Player',email:currentUser.email,avatar_url:currentProfile?.avatar_url||null}:null;(()=>{let u=read('division_user',null);if(u&&u.password){delete u.password;write('division_user',u)}let a=read('division_accounts',[]);if(a.some(x=>x&&Object.prototype.hasOwnProperty.call(x,'password'))){a=a.map(x=>{let copy={...x};delete copy.password;return copy});write('division_accounts',a)}})();
@@ -20,7 +20,7 @@ function brand(){return '<a class="brand brand-wordmark" href="index.html" aria-
 function header(){let u=user();const fa=(name)=>'<i class="fa-solid '+name+'" aria-hidden="true"></i>';const search=fa('fa-magnifying-glass');const profile=u?'<a class="account-pill header-icon-link" href="profile.html" aria-label="Profile" title="Profile">'+profileAvatarMarkup(u,'avatar')+'</a>':'<a class="btn ghost header-icon-link" href="login.html" aria-label="Log in" title="Log in">'+fa('fa-right-to-bracket')+'</a><a class="btn primary header-icon-link" href="signup.html" aria-label="Join" title="Join">'+fa('fa-user-plus')+'</a>';const admin=currentProfile?.role==='admin'&&u?.email?.toLowerCase()==='admin.division.games@gmail.com'?'<a class="btn ghost header-icon-link" href="admin.html" aria-label="Admin" title="Admin">'+fa('fa-shield-halved')+'</a>':'';const menu=page==='home'?'<button class="division-menu-toggle header-icon-link" id="divisionMenuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" title="Toggle navigation"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>':'';return '<header class="topbar">'+menu+brand()+'<label class="header-search">'+search+'<input id="topSearch" type="search" placeholder="Search games..." aria-label="Search games" autocomplete="off"><button class="search-clear" id="clearTopSearch" type="button" aria-label="Clear search" hidden>×</button><div class="header-search-results" id="headerSearchResults" hidden></div></label><button class="division-theme-toggle header-icon-link" id="divisionThemeToggle" type="button" aria-label="Switch theme" title="Switch theme">'+FA_MOON_SVG+'</button><div class="actions">'+admin+profile+'</div></header>'}
 function footer(){return '<footer class="footer"><span>© 2026 Division. Play different.</span><span><strong class="official-footer-label">Official Division website</strong> · <a href="settings.html">Settings</a></span></footer>'}
 function shell(content){return content}
-function mountPage(markup){const app=$('#app');if(!app)return;app.innerHTML=markup;if(page==='home'){const count=$('#gameCount');if(count)count.textContent=games.length+' games'}const authPage=page==='login'||page==='signup';const head=$('#division-header'),foot=$('#division-footer'),wrapper=$('#division-shell');if(head){head.innerHTML=authPage?'':header();if(!authPage){syncDivisionThemeButton();head.querySelector('#divisionThemeToggle')?.addEventListener('click',()=>setDivisionTheme(divisionTheme==='dark'?'light':'dark'))}if(page==='home'){const source=$('#home-header-search'),generated=head.querySelector('.header-search');if(source&&generated){const search=source.content.firstElementChild.cloneNode(true);generated.replaceWith(search)}}if(currentUser&&!authPage){const actions=head.querySelector('.actions');if(actions&&!actions.querySelector('#divisionNotifications')){const account=actions.querySelector('.account-pill')||actions.querySelector('a[href="signup.html"]')||actions.querySelector('a[href="login.html"]');const notificationMarkup='<div class="division-notification-wrap"><button class="btn ghost icon-link header-icon-link division-notification-bell" id="divisionNotifications" type="button" aria-label="Notifications" title="Notifications"><i class="fa-solid fa-bell" aria-hidden="true"></i><span id="divisionNotificationCount" hidden></span></button><div class="division-notification-panel" id="divisionNotificationPanel" hidden><div class="division-notification-head"><strong>Notifications</strong><button type="button" id="divisionMarkAllRead">Mark all read</button></div><div id="divisionNotificationList"><p class="muted">Loading…</p></div></div></div>';if(account)account.insertAdjacentHTML('beforebegin',notificationMarkup);else actions.insertAdjacentHTML('beforeend',notificationMarkup)}}}if(page==='home'){const toggle=document.getElementById('divisionMenuToggle'),collapse=document.getElementById('divisionSidebarCollapse'),backdrop=document.querySelector('.division-sidebar-backdrop'),sidebar=document.getElementById('divisionSidebar');const setDrawer=open=>{document.body.classList.toggle('division-sidebar-open',open);if(backdrop)backdrop.hidden=!open;toggle?.setAttribute('aria-expanded',String(open));};const closeDrawer=()=>setDrawer(false);toggle?.setAttribute('aria-expanded','false');toggle?.addEventListener('click',()=>{if(window.matchMedia('(max-width: 900px)').matches){setDrawer(!document.body.classList.contains('division-sidebar-open'))}else{document.body.classList.toggle('division-sidebar-collapsed')}});collapse?.addEventListener('click',()=>document.body.classList.toggle('division-sidebar-collapsed'));backdrop?.addEventListener('click',closeDrawer);sidebar?.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeDrawer));}if(foot)foot.innerHTML=authPage?'':footer();if(wrapper)wrapper.classList.toggle('auth-shell',authPage);}
+function mountPage(markup){const app=$('#app');if(!app)return;app.innerHTML=markup;if(page==='home'){renderHomeFilters();renderHomeLibrary($('#topSearch')?.value||'')}const authPage=page==='login'||page==='signup';const head=$('#division-header'),foot=$('#division-footer'),wrapper=$('#division-shell');if(head){head.innerHTML=authPage?'':header();if(!authPage){syncDivisionThemeButton();head.querySelector('#divisionThemeToggle')?.addEventListener('click',()=>setDivisionTheme(divisionTheme==='dark'?'light':'dark'))}if(page==='home'){const source=$('#home-header-search'),generated=head.querySelector('.header-search');if(source&&generated){const search=source.content.firstElementChild.cloneNode(true);generated.replaceWith(search)}}if(currentUser&&!authPage){const actions=head.querySelector('.actions');if(actions&&!actions.querySelector('#divisionNotifications')){const account=actions.querySelector('.account-pill')||actions.querySelector('a[href="signup.html"]')||actions.querySelector('a[href="login.html"]');const notificationMarkup='<div class="division-notification-wrap"><button class="btn ghost icon-link header-icon-link division-notification-bell" id="divisionNotifications" type="button" aria-label="Notifications" title="Notifications"><i class="fa-solid fa-bell" aria-hidden="true"></i><span id="divisionNotificationCount" hidden></span></button><div class="division-notification-panel" id="divisionNotificationPanel" hidden><div class="division-notification-head"><strong>Notifications</strong><button type="button" id="divisionMarkAllRead">Mark all read</button></div><div id="divisionNotificationList"><p class="muted">Loading…</p></div></div></div>';if(account)account.insertAdjacentHTML('beforebegin',notificationMarkup);else actions.insertAdjacentHTML('beforeend',notificationMarkup)}}}if(page==='home'){const toggle=document.getElementById('divisionMenuToggle'),collapse=document.getElementById('divisionSidebarCollapse'),backdrop=document.querySelector('.division-sidebar-backdrop'),sidebar=document.getElementById('divisionSidebar');const setDrawer=open=>{document.body.classList.toggle('division-sidebar-open',open);if(backdrop)backdrop.hidden=!open;toggle?.setAttribute('aria-expanded',String(open));};const closeDrawer=()=>setDrawer(false);toggle?.setAttribute('aria-expanded','false');toggle?.addEventListener('click',()=>{if(window.matchMedia('(max-width: 900px)').matches){setDrawer(!document.body.classList.contains('division-sidebar-open'))}else{document.body.classList.toggle('division-sidebar-collapsed')}});collapse?.addEventListener('click',()=>document.body.classList.toggle('division-sidebar-collapsed'));backdrop?.addEventListener('click',closeDrawer);sidebar?.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeDrawer));}if(foot)foot.innerHTML=authPage?'':footer();if(wrapper)wrapper.classList.toggle('auth-shell',authPage);}
 const PANIC_DEFAULT_URL='https://classroom.google.com/';
 const PANIC_URL_KEY='division_panic_url';
 const PANIC_INTRO_KEY='division_panic_intro_seen';
@@ -169,8 +169,7 @@ sb.rpc('get_public_game_play_counts').then(({data,error})=>{
 if(error||!Array.isArray(data))return;
 const counts={};data.forEach(row=>{counts[row.game_id]=(counts[row.game_id]||0)+1});
 games.forEach(g=>g.play_count=counts[g.id]||0);
-const exploreGrid=document.getElementById('gameGrid');
-if(exploreGrid){const activeQuery=document.getElementById('gameSearch')?.value||'';exploreGrid.innerHTML=gameCards(activeQuery?games.filter(g=>gameMatchesSearch(g,activeQuery)):games,'explore-card')}
+if(page==='home')renderHomeLibrary($('#topSearch')?.value||'');
 }).catch(error=>console.info('Division play counts unavailable:',error?.message||error));
 return true;
 }catch(error){gamesLoadState='error';console.error('Division public games query failed:',error?.message||error);render();return false}
@@ -255,16 +254,37 @@ const q=String(query||'').trim();
 panel.innerHTML=searchResultsMarkup(q);
 panel.hidden=!q;
 }
+function renderHomeLibrary(query){
+ const q=String(query??$('#topSearch')?.value??'').trim();
+ const filtered=games.filter(g=>gameMatchesSearch(g,q)&&(homeCategory==='all'||normalizeSearchText(g.category)===normalizeSearchText(homeCategory)));
+ filtered.sort((a,b)=>{
+  if(homeSort==='popular')return Number(b.play_count||0)-Number(a.play_count||0)||String(a.name||'').localeCompare(String(b.name||''));
+  if(homeSort==='az')return String(a.name||'').localeCompare(String(b.name||''));
+  return new Date(b.created_at||0)-new Date(a.created_at||0);
+ });
+ const grid=$('#gameGrid');
+ if(grid)grid.innerHTML=filtered.length?gameCards(filtered,'explore-card'):(gamesLoadState==='loading'?gameCards([]):'<div class="library-empty"><strong>No games match these filters</strong><p>Try another category or clear your search.</p><button class="btn ghost" type="button" id="clearLibraryFilters">Clear filters</button></div>');
+ const count=$('#gameCount');
+ if(count)count.textContent=(q||homeCategory!=='all'?filtered.length+' results':games.length+' games');
+ const clear=$('#clearLibraryFilters');
+ if(clear)clear.onclick=()=>{homeCategory='all';homeSort='newest';const top=$('#topSearch');if(top)top.value='';const sort=$('#sortGames');if(sort)sort.value='newest';renderHomeFilters();updateHomeSearch('')};
+}
+function renderHomeFilters(){
+ const wrap=$('#categoryFilters');if(!wrap)return;
+ const categories=[...new Set(games.map(g=>String(g.category||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+ const options=['all',...categories];
+ wrap.innerHTML=options.map(category=>'<button class="library-filter'+(homeCategory===category?' active':'')+'" type="button" data-category="'+esc(category)+'" aria-pressed="'+String(homeCategory===category)+'">'+(category==='all'?'All games':esc(category))+'</button>').join('');
+ wrap.querySelectorAll('[data-category]').forEach(button=>button.addEventListener('click',()=>{
+  homeCategory=button.dataset.category||'all';renderHomeFilters();updateHomeSearch($('#topSearch')?.value||'');
+ }));
+ const sort=$('#sortGames');if(sort){sort.value=homeSort;sort.onchange=()=>{homeSort=sort.value;renderHomeLibrary($('#topSearch')?.value||'')}}
+}
 function updateHomeSearch(query){
  const q=String(query||'').trim();
  const main=$('#gameSearch'),top=$('#topSearch');
  if(main&&main.value!==query)main.value=query;
  if(top&&top.value!==query)top.value=query;
- const filtered=games.filter(g=>gameMatchesSearch(g,q));
- const grid=$('#gameGrid');
- if(grid)grid.innerHTML=gameCards(filtered);
- const count=$('#gameCount');
- if(count)count.textContent=q?filtered.length+' results':games.length+' games';
+ renderHomeLibrary(q);
  const explore=$('#popular');if(explore)explore.hidden=false;
 }
 function bind(){setupDivisionNotifications();if(page==='admin')setupAdminBroadcast();
