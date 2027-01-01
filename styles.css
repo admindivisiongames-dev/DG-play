@@ -132,3 +132,28 @@ input,select,textarea,button,.panic-quick-panel,.panic-quick-panel .field{
  .footer-bottom{flex-direction:column;gap:8px}
  .footer-bottom span:last-child{text-align:left}
 }
+
+
+/* Standalone information and policy pages */
+.info-body{min-height:100vh;background:#090a0b;color:#f4f6f8;font-family:Arial,Inter,sans-serif}
+.info-header{width:min(1040px,calc(100% - 40px));margin:0 auto;padding:25px 0;display:flex;align-items:center;justify-content:space-between}
+.info-brand{color:#f7f8fa;text-decoration:none;font-size:17px;font-weight:900;letter-spacing:1.5px}
+.info-brand span{color:#4d85ff}
+.info-home{color:#9ba3ad;text-decoration:none;font-size:12px}
+.info-home:hover{color:#fff}
+.info-page{width:min(820px,calc(100% - 40px));min-height:calc(100vh - 150px);margin:45px auto 75px}
+.info-eyebrow{margin:0 0 14px;color:#82aaff;font-size:10px;font-weight:800;letter-spacing:1.7px}
+.info-page h1{margin:0 0 15px;color:#f7f8fa;font-size:clamp(34px,6vw,54px);font-weight:850;letter-spacing:-1.8px;line-height:1.06}
+.info-lead{max-width:680px;margin:0 0 42px;color:#aeb5bf;font-size:16px;line-height:1.75}
+.info-page section{padding:0 0 23px;margin:0 0 24px;border-bottom:1px solid rgba(255,255,255,.07)}
+.info-page section h2{margin:0 0 10px;color:#f2f4f7;font-size:16px}
+.info-page section p{max-width:760px;margin:0 0 10px;color:#a2aab4;font-size:13px;line-height:1.85}
+.info-page a:not(.info-action){color:#a9c3ff;text-decoration:none}
+.info-page a:not(.info-action):hover{text-decoration:underline}
+.info-action{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:10px;background:#2864e8;color:#fff;text-decoration:none;font-size:12px;font-weight:700}
+.info-note{margin-top:28px;color:#7f8893;font-size:11px;line-height:1.7}
+.info-footer{width:min(1040px,calc(100% - 40px));margin:0 auto;padding:18px 0 25px;border-top:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between;gap:18px;color:#747e89;font-size:10px}
+.info-footer nav{display:flex;flex-wrap:wrap;gap:14px}
+.info-footer nav a{color:#929ba6;text-decoration:none}
+.info-footer nav a:hover{color:#fff}
+@media(max-width:650px){.info-header{width:calc(100% - 28px)}.info-page{width:calc(100% - 32px);margin:32px auto 50px}.info-lead{font-size:14px;margin-bottom:32px}.info-footer{width:calc(100% - 28px);align-items:flex-start;flex-direction:column}.info-footer nav{gap:10px 14px}}
