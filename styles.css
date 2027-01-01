@@ -5326,3 +5326,55 @@ body[data-page="home"] .all-games-section #gameGrid>a.explore-card:hover{border-
 @media(max-width:950px){#gameGrid.game-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
 @media(max-width:680px){.all-games-heading{align-items:center;margin:8px 0 18px}.all-games-heading h1{font-size:30px}#gameGrid.game-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}#gameGrid .game-card{border-radius:12px}#gameGrid .game-name{padding:8px;font-size:11px}}
 @media(max-width:420px){#gameGrid.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}#gameGrid .game-name{font-size:12px;padding:9px}}
+
+
+/* Typography and one-page arcade layout */
+@import url('https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;500;600;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap');
+:root{--division-display:"Wix Madefor Display",sans-serif;--division-body:"Instrument Sans",sans-serif}
+body{font-family:var(--division-body)!important;font-size:14px}
+button,input,textarea,select{font-family:var(--division-body)!important}
+.brand,.page-title,.all-games-heading h1,.all-games-section h2,.division-sidebar{font-family:var(--division-display)!important}
+.brand{font-size:23px!important;letter-spacing:-1px!important}
+.header-search input{font-size:14px!important}
+.all-games-heading h1{font-size:clamp(26px,3vw,34px)!important;letter-spacing:-1px!important}
+.all-games-heading p{font-size:13px!important}
+.game-name{font-family:var(--division-display)!important;font-size:13px!important;font-weight:600!important}
+.division-home-layout{display:grid!important;grid-template-columns:205px minmax(0,1fr)!important;gap:22px!important;align-items:start}
+.division-sidebar{position:sticky;top:94px;min-width:0;min-height:calc(100vh - 112px);max-height:calc(100vh - 112px);overflow:auto;padding:17px 12px;border:1px solid var(--ui-line);border-radius:17px;background:var(--ui-panel);box-shadow:var(--ui-shadow);display:flex;flex-direction:column;z-index:30}
+.division-sidebar-top{display:flex;align-items:center;justify-content:space-between;padding:0 8px 13px;border-bottom:1px solid var(--ui-line)}
+.division-sidebar-label{font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--ui-muted)}
+.division-sidebar-collapse{border:0;background:transparent;color:var(--ui-muted);padding:6px;border-radius:8px;cursor:pointer}
+.division-sidebar-nav{display:grid;gap:5px;padding-top:13px}
+.division-side-link{display:flex;align-items:center;gap:12px;min-height:41px;padding:9px 11px;border-radius:10px;color:var(--ui-muted);font-size:13px;font-weight:600;transition:background .18s,color .18s}
+.division-side-link i{width:17px;text-align:center;font-size:14px}
+.division-side-link:hover,.division-side-link.active{background:var(--ui-blue-soft);color:var(--ui-blue)}
+.division-sidebar-bottom{margin-top:auto;padding:18px 8px 4px;display:grid;gap:5px;color:var(--ui-muted)}
+.division-sidebar-bottom span{font-size:9px;letter-spacing:1.2px;font-weight:800}
+.division-sidebar-bottom small{font-size:11px}
+.division-home-main{min-width:0;width:100%}
+.division-sidebar-backdrop{display:none}
+.division-menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;cursor:pointer}
+#gameGrid.game-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:13px!important}
+#gameGrid .game-name{font-size:12px!important;padding:9px 10px 11px!important;line-height:1.35}
+.all-games-section{padding-top:4px!important}
+.all-games-heading{margin:8px 0 18px!important}
+@media(max-width:1150px){.division-home-layout{grid-template-columns:185px minmax(0,1fr)!important;gap:16px!important}#gameGrid.game-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:900px){
+ .division-home-layout{grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+ .division-sidebar{position:fixed;top:12px;left:12px;bottom:12px;width:min(270px,calc(100vw - 44px));height:auto;min-height:0;max-height:none;transform:translateX(calc(-100% - 20px));transition:transform .22s ease;z-index:220}
+ body.division-sidebar-open .division-sidebar{transform:translateX(0)}
+ .division-sidebar-backdrop{display:block;position:fixed;inset:0;background:rgba(5,12,24,.45);backdrop-filter:blur(2px);z-index:210}
+ .division-sidebar-backdrop[hidden]{display:none}
+ .division-sidebar-collapse{display:none}
+ .division-menu-toggle{display:inline-flex!important}
+}
+@media(max-width:640px){
+ .topbar{gap:9px!important}
+ .brand{font-size:20px!important}
+ .division-menu-toggle{width:36px;height:36px}
+ .header-search input{font-size:13px!important}
+ #gameGrid.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}
+ #gameGrid .game-name{font-size:12px!important;padding:9px!important}
+ .all-games-heading h1{font-size:27px!important}
+}
+@media(prefers-reduced-motion:reduce){.division-sidebar{transition:none!important}}
