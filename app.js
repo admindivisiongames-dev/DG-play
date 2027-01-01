@@ -34,40 +34,10 @@ function openPanicSetup(showIntro=false){const panel=createPanicPanel(showIntro?
 function openPanicQuickPanel(){if(!localStorage.getItem(PANIC_URL_KEY)){openPanicSetup(!localStorage.getItem(PANIC_INTRO_KEY));return}const panel=createPanicPanel('Panic Key', 'Your game is still running behind this panel. Open your saved website in a new tab, or close this panel to continue playing.');const area=panel.querySelector('#panicSetupFormArea'),actions=panel.querySelector('#panicIntroActions');area.hidden=false;actions.hidden=true;area.innerHTML='<div class="panic-quick-actions"><a class="btn primary" id="panicOpenSavedSite" href="'+esc(panicSavedUrl())+'" target="_blank" rel="noopener noreferrer">Open saved website ↗</a><button class="btn ghost" id="panicReturnGame" type="button">Return to game</button><button class="btn ghost" id="panicChangeSite" type="button">Change website</button></div>';panel.querySelector('#panicReturnGame').onclick=()=>panel.remove();panel.querySelector('#panicChangeSite').onclick=()=>openPanicSetup(false);positionPanicPanel(panel)}
 function maybeShowPanicIntro(){try{if(!localStorage.getItem(PANIC_INTRO_KEY)&&!localStorage.getItem(PANIC_URL_KEY))openPanicSetup(true)}catch{openPanicSetup(true)}}
 function gameCards(list=games,variant=''){if(!list.length){if(gamesLoadState==='loading')return '<div class="empty-state"><strong>Loading games…</strong><p>Getting the published games from Division.</p></div>';if(gamesLoadState==='error')return '<div class="empty-state"><strong>Games could not load</strong><p>Check your connection and try again.</p><button class="btn primary" type="button" id="retryGames">Retry</button></div>';return '<div class="empty-state"><strong>No games here yet</strong><p>Games will appear here when they are published.</p></div>';}const ranked=[...list].sort((a,b)=>Number(b.play_count||0)-Number(a.play_count||0));const mostPlayed=ranked.length&&Number(ranked[0].play_count||0)>0?String(ranked[0].id):'';const exploreFeatured=variant==='explore-card'?[...games].sort((a,b)=>Number(b.play_count||0)-Number(a.play_count||0)||Number(!!(b.popular||b.is_hot))-Number(!!(a.popular||a.is_hot))||String(a.name||'').localeCompare(String(b.name||''))).slice(0,3):[];const exploreRanks=new Map(exploreFeatured.map((g,i)=>[String(g.id),i+1]));return list.map(g=>{const rank=exploreRanks.get(String(g.id))||0;const big=(variant==='explore-card'&&rank>0)||((variant==='for-you-card')&&mostPlayed&&String(g.id)===mostPlayed);return '<a class="game-card '+esc(variant)+(big?' explore-most-played'+(variant==='for-you-card'?' for-you-most-played':'')+(variant==='explore-card'?' explore-played-large explore-rank-'+rank:''):'')+'" data-explore-id="'+esc(g.id)+'" href="game.html?game='+encodeURIComponent(g.id)+'" aria-label="Play '+esc(g.name)+'"><img class="game-thumb" src="'+esc(normalizeImageUrl(g.image_url)||'')+'" alt="'+esc(g.name)+'" width="320" height="180" loading="lazy" decoding="async" fetchpriority="low" onerror="this.classList.add(\'image-missing\');this.removeAttribute(\'src\')"><span class="game-name">'+esc(g.name)+'</span></a>'}).join('')}function home(){
-const localRecent=(()=>{try{const value=JSON.parse(localStorage.getItem('division_recent_games')||'[]');return Array.isArray(value)?value:[]}catch{return []}})();
-const recentIds=[...new Set([...localRecent,...historyIds])].slice(0,12);
-const recent=recentIds.map(id=>games.find(g=>String(g.id)===String(id))).filter(Boolean).slice(0,8);
-const recentMarkup=recent.length?gameCards(recent,'recent-card'):'';
-const ranked=[...games].sort((a,b)=>Number(b.play_count||0)-Number(a.play_count||0));
-const forYou=ranked.slice(0,12);
-const hot=games.filter(g=>g.popular===true||g.is_hot===true);
-const popular=(hot.length?hot:ranked).slice(0,12);
-const newest=games.slice(0,12);
-const actualCategories=[...new Set(games.map(g=>String(g.category||'').trim()).filter(Boolean))];
-const preferred=['Adventure','Skill Games','Action','IO Games','Puzzle','Platform','Driving','Racing','Sports','Simulation','Shooting','Fighting'];
-actualCategories.sort((a,b)=>{const ai=preferred.findIndex(x=>x.toLowerCase()===a.toLowerCase()),bi=preferred.findIndex(x=>x.toLowerCase()===b.toLowerCase());return (ai<0?999:ai)-(bi<0?999:bi)||a.localeCompare(b)});
-const featuredGames=ranked.slice(0,5);
-const featuredMarkup=featuredGames.length?'<section class="division-featured-today"><div class="division-featured-heading"><h2>Top games today</h2><a href="#popular">Explore all <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div><div class="division-featured-mosaic">'+featuredGames.map((g,i)=>gameCards([g],'today-featured-card')).join('')+'</div></section>':'';
-const together=games.filter(g=>/multi|co.?op|together/i.test(String(g.category||''))||g.multiplayer===true||g.is_multiplayer===true).slice(0,12);
-const categoryMarkup=actualCategories.filter(cat=>!/multi|co.?op|together/i.test(cat)).map((cat,index)=>{const list=games.filter(g=>String(g.category||'').toLowerCase()===cat.toLowerCase());if(!list.length)return '';const title=cat.replace(/\b\w/g,c=>c.toUpperCase())+(/games?$/i.test(cat)?'':' Games');return '<section class="category-game-section category-band" data-category-section="'+esc(cat)+'"><div class="category-game-head"><h2>'+esc(title)+'</h2><button class="see-all-category" type="button" data-see-category="'+esc(cat)+'">See all →</button></div><div class="game-rail category-game-rail" id="categoryRail'+index+'">'+gameCards(list.slice(0,14),'category-card')+'</div></section>'}).join('');
-const sidebarCategoryMarkup=actualCategories.filter(cat=>!/multi|co.?op|together/i.test(cat)).map((cat,index)=>{const low=cat.toLowerCase();const icon=/action|shoot|fight/.test(low)?'fa-bolt':/driv|racing/.test(low)?'fa-car-side':/sport/.test(low)?'fa-trophy':/puzz|skill|brain/.test(low)?'fa-puzzle-piece':/advent/.test(low)?'fa-compass':/simulat/.test(low)?'fa-gamepad':/platform/.test(low)?'fa-shapes':'fa-dice';return '<a class="division-side-link division-category-link" href="#categoryRail'+index+'" title="'+esc(cat)+'"><i class="fa-solid '+icon+'" aria-hidden="true"></i><span>'+esc(cat)+'</span></a>'}).join('');
-const adminSideLink=currentProfile?.role==='admin'&&user()?.email?.toLowerCase()==='admin.division.games@gmail.com'?'<a class="division-side-link" href="admin.html"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Admin Studio</span></a>':'';
-const sidebarMarkup='<button class="division-sidebar-backdrop" type="button" aria-label="Close navigation" hidden></button><aside class="division-sidebar" id="divisionSidebar" aria-label="Game navigation"><div class="division-sidebar-top"><span class="division-sidebar-label">PLAY</span><button class="division-sidebar-collapse" id="divisionSidebarCollapse" type="button" aria-label="Collapse sidebar" title="Collapse sidebar"><i class="fa-solid fa-angles-left" aria-hidden="true"></i></button></div><nav class="division-sidebar-nav"><a class="division-side-link is-active" href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span></a><a class="division-side-link" href="#popular"><i class="fa-solid fa-compass" aria-hidden="true"></i><span>Discover games</span></a>'+(recent.length?'<a class="division-side-link" href="#recently-played"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i><span>Recently played</span></a>':'')+'<a class="division-side-link" href="leaderboard.html"><i class="fa-solid fa-trophy" aria-hidden="true"></i><span>Leaderboard</span></a><div class="division-sidebar-divider"></div><div class="division-sidebar-label division-sidebar-categories-label">CATEGORIES</div>'+sidebarCategoryMarkup+'</nav><div class="division-sidebar-bottom">'+adminSideLink+'<a class="division-side-link" href="settings.html"><i class="fa-solid fa-gear" aria-hidden="true"></i><span>Settings</span></a><a class="division-side-link" href="profile.html"><i class="fa-solid fa-user" aria-hidden="true"></i><span>Profile</span></a></div></aside>';
 const template=document.getElementById('home-template');
 if(!template)return '<div class="page"><div class="panel"><h1>Division</h1><p>Homepage template is missing.</p></div></div>';
-let markup=template.innerHTML;
-if(!recent.length)markup=markup.replace(/<section class="game-rail-section recently-played-section"[\s\S]*?<\/section>/,'');
-const togetherMarkup=together.length?'<section class="game-rail-section play-together-section" id="play-together"><div class="section-head"><h2>Play Together</h2></div><div class="game-rail" id="playTogetherRail">'+gameCards(together,'category-card')+'</div></section>':'';
-const homeContent=markup
-.replace('<!-- RECENT_CARDS -->',recentMarkup)
-.replace('<!-- FOR_YOU_CARDS -->',gameCards(forYou,'for-you-card'))
-.replace('<!-- POPULAR_CARDS -->',gameCards(popular,'popular-card'))
-.replace('<!-- NEW_CARDS -->',gameCards(newest,'new-release-card'))
-.replace('<!-- PLAY_TOGETHER_SECTION -->',togetherMarkup)
-.replace('<!-- CATEGORY_SECTIONS -->',categoryMarkup)
-.replace('<!-- EXPLORE_CARDS -->',gameCards(games,'explore-card'));
-const discoveryHeader=featuredMarkup;
-return shell('<div class="division-home-layout">'+sidebarMarkup+'<div class="division-home-main">'+discoveryHeader+homeContent+'</div></div>');
+const markup=template.innerHTML.replace('<!-- ALL_GAMES_CARDS -->',gameCards(games));
+return shell('<div class="division-home-layout"><div class="division-home-main">'+markup+'</div></div>');
 }
 function auth(which){
 const template=document.getElementById('auth-template');
@@ -284,15 +254,16 @@ panel.innerHTML=searchResultsMarkup(q);
 panel.hidden=!q;
 }
 function updateHomeSearch(query){
-const q=String(query||'').trim();
-const main=$('#gameSearch'),top=$('#topSearch');
-if(main&&main.value!==query)main.value=query;
-if(top&&top.value!==query)top.value=query;
-const grid=$('#gameGrid');
-if(grid)grid.innerHTML=gameCards(games.filter(g=>gameMatchesSearch(g,q)),'explore-card');
-document.querySelectorAll('.home-discovery>[data-category-section],.home-discovery>.game-rail-section,.home-discovery>.division-about').forEach(section=>{section.hidden=!!q});
-const explore=$('#popular');if(explore)explore.hidden=false;
-
+ const q=String(query||'').trim();
+ const main=$('#gameSearch'),top=$('#topSearch');
+ if(main&&main.value!==query)main.value=query;
+ if(top&&top.value!==query)top.value=query;
+ const filtered=games.filter(g=>gameMatchesSearch(g,q));
+ const grid=$('#gameGrid');
+ if(grid)grid.innerHTML=gameCards(filtered);
+ const count=$('#gameCount');
+ if(count)count.textContent=q?filtered.length+' results':games.length+' games';
+ const explore=$('#popular');if(explore)explore.hidden=false;
 }
 function bind(){setupDivisionNotifications();if(page==='admin')setupAdminBroadcast();
 const panic=$('#panicKey');if(panic)panic.onclick=()=>{try{panicGo()}catch{openPanicSetup(true)}};
